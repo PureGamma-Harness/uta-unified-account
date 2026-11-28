@@ -112,9 +112,13 @@ flowchart TD
     Begin --> Ready{"ready=1？"}
     Ready -->|是| Exists{"既定分片文件全部存在？"}
     Exists -->|否| Fail["StoreError，拒绝构造成功<br/>关闭未提交的 manifest 事务"]
-    Exists -->|是| Open["逐片 Store，create_if_missing=false<br/>SQLite mode=rw，仅打开已有文件"]
-    Open -->|检查后文件消失或打开失败| Fail
-    Open -->|全部成功| Commit["COMMIT manifest 事务"]
+    Exists -->|是| Probe["每片 Store，create_if_missing=False<br/>mode=rw，只读事务探测两表必需列"]
+    Probe -->|空文件、缺表列或打开失败| Fail
+    Probe -->|COMMIT 并关闭读事务| Open["同一片设置 WAL/FULL<br/>mode=rw，BEGIN IMMEDIATE 后 COMMIT<br/>不建表"]
+    Open -->|打开、设置或提交失败| Fail
+    Open -->|成功| More{"仍有分片？"}
+    More -->|是| Probe
+    More -->|否| Commit["COMMIT manifest 事务"]
     Ready -->|否| Initialize["逐片初始化，允许创建缺失文件<br/>SQLite mode=rwc"]
     Initialize -->|失败| Fail
     Initialize -->|全部成功| Mark["写入 ready=1"]
@@ -123,9 +127,11 @@ flowchart TD
     Commit -->|失败| Fail
 ```
 
-依据：[ShardedStore.__init__ / Store.__init__ / _transaction](../uta/store.py)。已就绪布局的存在性检查只是提前报告缺片；实际打开也必须使用 `mode=rw`，保证文件在检查后消失时 SQLite 报错，而非通过 `mode=rwc` 创建空库。`Store(..., create_if_missing=False)` 只禁止创建主数据库文件，仍可读写已有数据库。单库默认创建行为保持不变。
+依据：[ShardedStore.__init__ / Store.__init__ / _transaction](../uta/store.py)。已就绪布局的存在性检查只是提前报告缺片；实际打开也使用 `mode=rw`，文件在检查后消失时 SQLite 报错，不会通过 `mode=rwc` 创建空库。每片先在只读事务中用 `SELECT ... LIMIT 0` 探测 `uta_accounts` 的 `account_id / version / snapshot` 和 `uta_events` 的七个必需列；关闭该事务后才设置 WAL/FULL 并开启该片写事务。缺表列、空文件或无关数据库在这之前拒绝，不补建业务表。
 
-manifest 锁串行化合作初始化者，但各分片使用自己的 SQLite 事务，不构成跨文件原子事务。重开失败不会把 `ready=1` 改回零；程序也不应通过重置布局来掩盖丢失的账户和事件。此处的保证针对缺失路径，不校验已有文件的身份或内容完整性，也不恢复丢失记录。确定性文件删除回归和未完成初始化的恢复范围见 [test_store_reopen.py](../tests/test_store_reopen.py)。
+`Store(..., create_if_missing=False)` 要求已有文件和可读的必需表列，跳过建表，但仍允许正常业务写入；默认 `True` 保留单库创建及 `ready=0` 首次初始化行为。表列齐全而没有账户的分片也可重开。结构探测不检查列类型、约束、索引、记录内容或文件身份，也不锁定外部文件替换；它不能检测所有损坏或恢复丢失记录。
+
+manifest 锁串行化合作初始化者，各分片仍使用自己的 SQLite 事务，不构成跨文件原子事务。重开失败不会把 `ready=1` 改回零；较早打开的健康分片也不受跨文件回滚保证。程序不应通过重置布局掩盖丢失历史。文件删除及未完成初始化回归见 [test_store_reopen.py](../tests/test_store_reopen.py)；空文件、两表和十列缺失、无关数据库拒绝，以及恢复原记录后的幂等重试见 [test_store_schema.py](../tests/test_store_schema.py)。
 
 ## 独立示例与生产化边界
 
@@ -133,7 +139,7 @@ manifest 锁串行化合作初始化者，但各分片使用自己的 SQLite 事
 | --- | --- |
 | `lab`、`scenario`、`replay` | SQLite 持久化模拟主链路，使用六场景 PM |
 | `serve` / `uta.api` | 固定费率无状态计算，未接入账户事务 |
-| `LiquidationController` | 内存动作提议与确认，默认恢复缓冲为 1.10 倍 MM；不负责模拟器清算成交 |
+| [`LiquidationController`](liquidation-controller.md) | 内存动作提议与确认，严格校验完整性和确认布尔标志；默认恢复缓冲为 1.10 倍 MM，精确比较恢复阈值和减仓上限，不负责模拟器清算成交 |
 | `ReservationBook` | 单进程独立预留簿，未用于持久化模拟器的下单路径 |
 | `ShadowMigrationStore` | 只读镜像的独立内存版本与幂等示例，不是持续导入服务 |
 

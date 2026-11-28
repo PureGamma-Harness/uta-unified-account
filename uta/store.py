@@ -121,15 +121,24 @@ class Store:
     the version by one. Callers should retain each command ID, payload, and
     expected version together so retries recover the original result.
 
-    create_if_missing=False requires an existing database file at construction;
-    it does not prevent writes to an existing store.
+    create_if_missing=False requires an existing initialized schema and does
+    not create missing tables. It still permits writes to a valid store.
     """
 
     def __init__(self, path: str | os.PathLike[str], *, create_if_missing: bool = True):
         self.path = _path(path)
         if self.path.with_name(self.path.name + ".shards").exists():
             raise StoreConflict("a shard directory already exists at this path; open with the stored shard count")
+        if not create_if_missing:
+            # A ready shard must already have its account and receipt schema.
+            # Check before WAL setup can modify an incomplete or unrelated DB.
+            with self._connection() as db:
+                db.execute("SELECT account_id, version, snapshot FROM uta_accounts LIMIT 0")
+                db.execute("""SELECT account_id, version, command_id, expected_version, command, result, created_at
+                              FROM uta_events LIMIT 0""")
         with _transaction(self.path, write=True, initialize=create_if_missing, enable_wal=True) as db:
+            if not create_if_missing:
+                return
             db.execute("""
                 CREATE TABLE IF NOT EXISTS uta_accounts (
                     account_id TEXT PRIMARY KEY NOT NULL,

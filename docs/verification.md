@@ -15,6 +15,7 @@
 | 重开数据库后的命令幂等、记录时间回放和快照比较 | [test_store.py](../tests/test_store.py)、[test_simulator.py](../tests/test_simulator.py) | 兼容当前模型和命令历史，不是外部会计真实性证明 |
 | 分片路由固定、丢失分片拒绝、组提交保存点与分片独立失败 | [test_store.py](../tests/test_store.py) | 无跨分片原子事务或在线重新分片 |
 | 就绪分片在存在性检查后、实际打开前消失，拒绝重开且不补空库；未完成布局仍可补齐 | [test_store_reopen.py](../tests/test_store_reopen.py) | 临时目录中真实删除文件，覆盖单库“仅打开已有文件”、就绪分片重开和未完成初始化；不验证文件替换、内容损坏、断电或备份一致性 |
+| 就绪分片的必需表列不可读时拒绝且不补建历史 | [test_store_schema.py](../tests/test_store_schema.py) | 14 种异常配置覆盖空文件、两张缺失表、十个缺失列和无关 SQLite 库；检查目标文件字节及 `ready=1` 保留、无关库不切换 WAL，恢复原文件后旧命令直接返回原回执。只做结构探测，不验证约束、索引、记录真实性、任意文件替换或备份一致性 |
 | HTTP 信封、同源校验、批量逐项回执与过载退避 | [test_server.py](../tests/test_server.py) | 本机 HTTP 测试，不证明互联网服务鉴权或持续容量 |
 
 ## 本地与 CI 验证路径
@@ -50,7 +51,9 @@ flowchart LR
 | 固定案例与订单结果的差分计算 | `tests/test_reference_validation.py` 中黄金案例及固定随机种子的 500 组样例，参考计算使用有理数 | 参考实现和主实现基于同一项目假设；结果一致不能证明模型等同交易所规则 |
 | 输入缺失、不合法值 | 风险、镜像、API 测试 | 不代表所有源头故障均已检测 |
 | 镜像版本、重试、数据字段完整性 | `tests/test_migration.py` | 不保证不同来源接口构成原子快照，本行验证独立镜像。另见模拟器导入及 PM 集成验证 |
-| 清算撤单、再评估、动作确认、过期快照 | `tests/test_liquidation.py` | 内存状态机；无实际执行、成交、重启恢复和跨进程幂等 |
+| 清算撤单、再评估、动作确认、过期快照 | [test_liquidation.py](../tests/test_liquidation.py)、[控制器流程](liquidation-controller.md) | 内存状态机；无实际执行、成交、重启恢复和跨进程幂等 |
+| 独立控制器精确恢复阈值、减仓上限与 Decimal 上下文隔离 | 同一文件的 `test_recovery_threshold_uses_exact_product`、`test_reduction_uses_exact_absolute_position_size`、`test_recovery_comparison_preserves_caller_context`、`test_recovery_threshold_below_context_exponent_range` | 覆盖低精度、严格相等边界、不同舍入方向、窄指数范围、陷阱与标志保留，以及紧凑表示的极小指数；不证明上游风险计算、持久化清算或真实执行正确 |
+| 独立控制器完整性与确认标志必须为原生布尔值 | [test_liquidation_flags.py](../tests/test_liquidation_flags.py) | 14 种非布尔值覆盖健康/待确认快照、撤单/减仓确认及已确认 ID 重试；验证拒绝后待确认动作、时间记录与阶段不被误推进，并检查合法 `False` 重试和 `True` 确认。仅覆盖内存控制器，不证明外部动作成功或持久化模拟器链路正确 |
 | 每个资产的分录平衡、幂等与按序重放 | `tests/test_ledger.py` | 内存账本允许负余额，不提供真实结算或授信约束 |
 | 同进程内重复占用 | `tests/test_reservations.py` 的多线程竞争 | 基于进程内锁；不验证跨进程、数据库隔离或交易网关的原子性 |
 | API 示例和错误输入 | `tests/test_api.py` | 仅本机无认证演示；不是生产 API |
