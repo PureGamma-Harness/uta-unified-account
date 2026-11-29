@@ -381,8 +381,18 @@ class Simulator:
                 raise SimulatorError("event sequence is inconsistent")
             _, command_id, _, command, _ = self._prepare(
                 account_id, event["command_id"], event["expected_version"], command)
-            recorded = datetime.fromisoformat(original["evaluated_at"])
-            # Validate the envelope without invoking the live-clock callback.
+            recorded_text = original.get("evaluated_at")
+            try:
+                if not isinstance(recorded_text, str):
+                    raise ValueError("recorded time must be a string")
+                recorded = datetime.fromisoformat(recorded_text)
+                if recorded.tzinfo is None or recorded.utcoffset() is None:
+                    raise ValueError("recorded time must include a timezone")
+            except ValueError as exc:
+                raise SimulatorError(
+                    f"recorded evaluation time is invalid at version {event['version']}"
+                ) from exc
+            # Use the stored decision time without invoking the live-clock callback.
             state, computed = self._transition(state, command_id, command, now=recorded)
             state["version"] = computed["version"] = event["version"]
             # JSON booleans and numbers must not alias through Python equality.

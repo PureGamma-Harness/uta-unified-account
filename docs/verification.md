@@ -18,6 +18,7 @@
 | 创世事件缺失、元数据或回执不符时拒绝回放，布尔或浮点零不能代替版本整数零 | [test_simulator.py](../tests/test_simulator.py) 的三项 `account_creation` 回归、[test_replay_genesis.py](../tests/test_replay_genesis.py) | 单库与四分片均注入持久化记录差异；覆盖仍有后续命令但缺失创世事件，以及正常建户和经典导入的版本 0、1 回放与无写入检查；不认证初始资金或外部报价 |
 | 后续回执及嵌套快照保留 JSON 类型，字段顺序和空白变化仍可通过 | [test_replay_json_types.py](../tests/test_replay_json_types.py) | 单库与四分片共注入 8 个回执类型差异、2 个嵌套 `closed_version` 差异；正常格式变化核对版本 1、2 个事件，比较回放前后的原始 SQL 行以确认没有改写 |
 | 后续历史命令须通过正常提交的信封校验，继续使用记录时间回放 | [test_replay_commands.py](../tests/test_replay_commands.py) | 单库与四分片共注入 18 个无效命令类型、字段或 ID，逐项确认正常提交和回放均拒绝；实时时钟推进一天后，合法历史仍核对版本 2、3 个事件。比较原始 SQL 行确认拒绝和成功均不改写；不是对任意损坏记录的完整检测保证 |
+| 后续回执时间须可解析且带时区，损坏时间按可预期错误拒绝 | [test_replay_time.py](../tests/test_replay_time.py) | 单库与四分片共 24 个缺失、类型、日期或无时区异常用例，8 个 HTTP 用例核对 400；6 个正常偏移/小数秒对照核对版本 1、2 个事件。比较原始 SQL 行，并禁止调用实时钟；恢复原记录后回放与幂等重试仍成功。不修复历史，不涵盖任意时间或历史模型损坏 |
 | 读取持久记录先拒绝重复 JSON 字段与非有限数，不返回歧义回执或误报回放成功 | [test_store_json.py](../tests/test_store_json.py) | 单库与四分片共注入 16 个快照、14 个回执异常及 8 个重复字段回放用例，另有 4 个 HTTP 用例核对 503；包含嵌套、转义同名键、非有限字面量与浮点溢出。原始 SQL 行无改写；正常有限值、字符串和不同对象内的同名键保留，不构成任意损坏检测保证 |
 | 分片路由固定、丢失分片拒绝、组提交保存点与分片独立失败 | [test_store.py](../tests/test_store.py) | 无跨分片原子事务或在线重新分片 |
 | HTTP 信封、同源校验、批量逐项回执与过载退避 | [test_server.py](../tests/test_server.py) | 本机 HTTP 测试，不证明互联网服务鉴权或持续容量 |
@@ -55,7 +56,9 @@ flowchart LR
 | 固定案例与订单结果的差分计算 | `tests/test_reference_validation.py` 中黄金案例及固定随机种子的 500 组样例，参考计算使用有理数 | 参考实现和主实现基于同一项目假设；结果一致不能证明模型等同交易所规则 |
 | 输入缺失、不合法值 | 风险、镜像、API 测试 | 不代表所有源头故障均已检测 |
 | 镜像版本、重试、数据字段完整性 | `tests/test_migration.py` | 不保证不同来源接口构成原子快照，本行验证独立镜像。另见模拟器导入及 PM 集成验证 |
-| 清算撤单、再评估、动作确认、过期快照 | `tests/test_liquidation.py` | 内存状态机；无实际执行、成交、重启恢复和跨进程幂等 |
+| 清算撤单、再评估、动作确认、过期快照 | [test_liquidation.py](../tests/test_liquidation.py)、[控制器流程](liquidation-controller.md) | 内存状态机；无实际执行、成交、重启恢复和跨进程幂等 |
+| 独立控制器精确恢复阈值、减仓上限与 Decimal 上下文隔离 | 同一文件的 `test_recovery_threshold_uses_exact_product`、`test_reduction_uses_exact_absolute_position_size`、`test_recovery_comparison_preserves_caller_context`、`test_recovery_threshold_below_context_exponent_range` | 覆盖低精度、严格相等边界、不同舍入方向、窄指数范围、陷阱与标志保留，以及紧凑表示的极小指数；不证明上游风险计算、持久化清算或真实执行正确 |
+| 独立控制器完整性与确认标志必须为原生布尔值 | [test_liquidation_flags.py](../tests/test_liquidation_flags.py) | 14 种非布尔值覆盖健康/待确认快照、撤单/减仓确认及已确认 ID 重试；验证拒绝后待确认动作、时间记录与阶段不被误推进，并检查合法 `False` 重试和 `True` 确认。仅覆盖内存控制器，不证明外部动作成功或持久化模拟器链路正确 |
 | 每个资产的分录平衡、幂等与按序重放 | `tests/test_ledger.py` | 内存账本允许负余额，不提供真实结算或授信约束 |
 | 同进程内重复占用 | `tests/test_reservations.py` 的多线程竞争 | 基于进程内锁；不验证跨进程、数据库隔离或交易网关的原子性 |
 | API 示例和错误输入 | `tests/test_api.py` | 仅本机无认证演示；不是生产 API |

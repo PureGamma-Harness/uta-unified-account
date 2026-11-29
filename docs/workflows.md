@@ -109,6 +109,10 @@ sequenceDiagram
         break 命令信封不合法
             R-->>C: SimulatorError，拒绝本次回放
         end
+        R->>R: 校验 evaluated_at 可解析且带时区
+        break 时间缺失、类型错误、非法或无时区
+            R-->>C: SimulatorError，带事件版本，HTTP 400
+        end
         R->>T: 已校验 command_id、command、记录的 evaluated_at
         T-->>R: 重算状态与回执
         R->>R: 按存储 JSON 编码比较回执的值与类型
@@ -125,6 +129,8 @@ sequenceDiagram
 读取中的 [_decode](../uta/store.py) 先拒绝重复字段和非有限数，嵌套对象及数组内的对象也受检查。失败会关闭读事务并抛出 `StoreError`，不会把重复字段的最后一个值当作原始记录继续核对。该检查也用于普通账户/事件读取和幂等旧回执读取；错误映射与合成记录回归见 [API](simulator.md)、[test_store_json.py](../tests/test_store_json.py)。
 
 每个后续命令在重算前复用 [Simulator._prepare](../uta/simulator.py) 的提交校验。未知类型、非字符串类型、多余字段和无效命令 ID 都会拒绝；即使它们携带有效成交字段，也不能直接进入 `_transition` 的成交分支。回放仅使用校验后的 ID 与命令，不执行该方法返回的实时钟闭包。单库与四分片的拒绝、无写入检查，以及实时时钟已推进一天但历史回放仍成功的对照见 [test_replay_commands.py](../tests/test_replay_commands.py)。
+
+时间检查也在读事务关闭后、调用 `_transition` 前进行：后续回执必须含可由 `datetime.fromisoformat` 解析的带时区字符串 `evaluated_at`。缺失、非字符串、非法日期或无时区时报 `recorded evaluation time is invalid at version N`（`SimulatorError`，HTTP 400）。它不回退到当前时间、不补时区、不改写账户或事件。保留原时区偏移和小数秒的正常记录仍可回放及幂等重试；故障注入与正常对照见 [test_replay_time.py](../tests/test_replay_time.py)。
 
 创世检查对应 [Store.create](../uta/store.py) 写入的记录约定，普通建户和经典导入均适用：
 
@@ -149,4 +155,4 @@ python -m uta scenario --db exercise.sqlite3 --account shock-demo --shards 4
 python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 ```
 
-情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其边界见 [风险模型](risk-model.md)。
+情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其决策流程、确认时序与精确边界见 [独立清算控制器](liquidation-controller.md)。

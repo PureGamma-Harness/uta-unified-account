@@ -113,7 +113,9 @@ flowchart TD
 
 回放必须从版本 0 开始；建户事件的命令标识和预期版本应为空，命令只能包含 `type=create` 与版本为整数 0 的状态对象，回执必须恰为 `{"version":0}` 且版本为整数。创世记录缺失或不符合这些约定会先行拒绝，不计入成功核对的事件数。它核对记录的一致性，不认证初始资产与行情来源。
 
-后续事件先检查版本连续，再复用正常提交的 `Simulator._prepare` 校验账户和命令 ID、已知字符串命令类型、精确字段集合及预期版本范围。校验完成后直接调用 `_transition(..., now=recorded)`，不调用 `_prepare` 返回的实时钟转换闭包，也不调用存储写入接口；历史行情按原 `evaluated_at` 判断时效。
+后续事件先检查版本连续，再复用正常提交的 `Simulator._prepare` 校验账户和命令 ID、已知字符串命令类型、精确字段集合及预期版本范围。随后要求回执的 `evaluated_at` 是 `datetime.fromisoformat` 可解析且带时区的字符串；缺失、非字符串、非法日期及无时区时间抛出带事件版本的 `SimulatorError`，HTTP 返回 400。这些语义检查在读事务关闭后完成，不改写记录；存储 JSON 解码错误仍按前述 503 处理。
+
+校验完成后直接调用 `_transition(..., now=recorded)`，不调用 `_prepare` 返回的实时钟转换闭包，也不调用存储写入接口；历史行情按原 `evaluated_at` 判断时效。回放不以当前时间替代坏值，不给无时区记录补 UTC；正常记录的时区偏移和小数秒保留。单库、四分片、HTTP 错误映射与原始 SQL 行不变的回归见 [test_replay_time.py](../tests/test_replay_time.py)。
 
 后续重算回执和最终快照使用存储层 [_encode](../uta/store.py) 的同一套 JSON 编码后比较。对象键顺序和空白不影响结果；布尔值、整数与浮点数的差异会保留，例如 `true`、`1`、`1.0` 各不相同。金额字符串逐字比较，数组保持原顺序。编码与比较在读事务关闭后进行，只影响回放核对。
 
@@ -125,7 +127,7 @@ flowchart TD
 | --- | --- |
 | `lab`、`scenario`、`replay` | SQLite 持久化模拟主链路，使用六场景 PM |
 | `serve` / `uta.api` | 固定费率无状态计算，未接入账户事务 |
-| `LiquidationController` | 内存动作提议与确认，默认恢复缓冲为 1.10 倍 MM；不负责模拟器清算成交 |
+| [`LiquidationController`](liquidation-controller.md) | 内存动作提议与确认，严格校验完整性和确认布尔标志；默认恢复缓冲为 1.10 倍 MM，精确比较恢复阈值和减仓上限，不负责模拟器清算成交 |
 | `ReservationBook` | 单进程独立预留簿，未用于持久化模拟器的下单路径 |
 | `ShadowMigrationStore` | 只读镜像的独立内存版本与幂等示例，不是持续导入服务 |
 
