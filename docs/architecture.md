@@ -109,7 +109,7 @@ flowchart TD
 | `lab`、`scenario`、`replay` | SQLite 持久化模拟主链路，使用六场景 PM |
 | `serve` / `uta.api` | 固定费率无状态计算，未接入账户事务 |
 | [`LiquidationController`](liquidation-controller.md) | 内存动作提议与确认，严格校验完整性和确认布尔标志；默认恢复缓冲为 1.10 倍 MM，精确比较恢复阈值和减仓上限，不负责模拟器清算成交 |
-| `ReservationBook` | 单进程独立预留簿，未用于持久化模拟器的下单路径 |
+| [`ReservationBook`](reservations.md) | 单进程锁内的容量、预占与版本，金额运算隔离调用方 Decimal 上下文；未用于持久化模拟器的下单路径 |
 | `ShadowMigrationStore` | 只读镜像的独立内存版本与幂等示例，不是持续导入服务 |
 
 主链路的导入、清算和审计回放见 [关键业务流程](workflows.md)；输入与重试见 [本地运行与 API](simulator.md)。系统没有真实撮合、资金转移、外部行情认证、多副本共识或跨主机故障恢复。扩容仍需账户写入所有权、热账户与清算队列、行情版本扇出、分片迁移和端到端持续负载验收；当前证据见 [性能测试](performance.md) 与 [验证范围](verification.md)。
