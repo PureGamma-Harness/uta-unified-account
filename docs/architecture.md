@@ -22,7 +22,7 @@ flowchart TD
     DB --> Events["uta_events 创世事件、命令与回执"]
 ```
 
-`import_classic` 先校验与转换，再调用 `Store.create`；图中的导入路径不执行持续同步。`Ledger` 在 `_trade` 中校验分录，分录随命令回执保存为事件 JSON，没有独立的持久化总账表。账户读回与回放也通过 `Simulator` 和存储层进行。
+`import_classic` 先校验与转换，再调用 `Store.create`；图中的导入路径不执行持续同步。`_trade` 为非零分录创建临时 `Ledger`，只取规范分录随命令回执保存为事件 JSON，没有独立的持久化总账表。临时账本事件的 ID 与序号不写入成交 `journal` 数组，也不承担账户命令幂等。内存过账流程、接口和当前回放限制见 [账本说明](ledger.md)。账户读回与命令回放仍通过 `Simulator` 和存储层进行。
 
 | 模块 | 当前职责 | 源码入口 |
 | --- | --- | --- |
@@ -108,6 +108,7 @@ flowchart TD
 | --- | --- |
 | `lab`、`scenario`、`replay` | SQLite 持久化模拟主链路，使用六场景 PM |
 | `serve` / `uta.api` | 固定费率无状态计算，未接入账户事务 |
+| [`Ledger`](ledger.md) | 独立内存逐资产账本；模拟器只临时调用 `post` 校验成交分录，持久回执由 `Store` 提交 |
 | [`LiquidationController`](liquidation-controller.md) | 内存动作提议与确认，严格校验完整性和确认布尔标志；默认恢复缓冲为 1.10 倍 MM，精确比较恢复阈值和减仓上限，不负责模拟器清算成交 |
 | `ReservationBook` | 单进程独立预留簿，未用于持久化模拟器的下单路径 |
 | `ShadowMigrationStore` | 只读镜像的独立内存版本与幂等示例，不是持续导入服务 |
