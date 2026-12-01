@@ -24,6 +24,8 @@ flowchart TD
 
 `import_classic` 先校验与转换，再调用 `Store.create`；图中的导入路径不执行持续同步。`_trade` 为非零分录创建临时 `Ledger`，只取规范分录随命令回执保存为事件 JSON，没有独立的持久化总账表。临时账本事件的 ID 与序号不写入成交 `journal` 数组，也不承担账户命令幂等。内存过账流程、接口和当前回放限制见 [账本说明](ledger.md)。账户读回与命令回放仍通过 `Simulator` 和存储层进行。
 
+独立内存日记簿的 `Ledger.replay(scales, events, unit_digits=...)` 使用调用方保留的币种小数位和整数单位位数上限重建余额及幂等索引；默认上限为 38 位，较宽历史须显式提供原配置。精确回放示例与范围测试见 [验证说明](verification.md)。
+
 | 模块 | 当前职责 | 源码入口 |
 | --- | --- | --- |
 | HTTP 与交易台 | 本机监听、请求形状、同源校验、64 KiB 请求体与并发上限 | [server.py](../uta/server.py)、[dashboard.html](../uta/dashboard.html) |
