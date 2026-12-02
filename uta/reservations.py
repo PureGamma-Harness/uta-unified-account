@@ -7,8 +7,20 @@ persist data, fence multiple processes, or coordinate with fills or liquidations
 Never use it as a production risk gate.
 """
 from dataclasses import dataclass
-from decimal import Context, Decimal, ROUND_HALF_EVEN, localcontext
+from decimal import (Clamped, Context, Decimal, DivisionByZero, FloatOperation,
+                     Inexact, InvalidOperation, Overflow, ROUND_HALF_EVEN,
+                     Rounded, Subnormal, Underflow, localcontext)
 from threading import RLock
+
+
+def _arithmetic_context() -> Context:
+    # Specify every field: omitted Context settings inherit mutable DefaultContext.
+    # Supported amounts fit exactly; unexpected numeric signals must fail before writes.
+    return Context(
+        prec=80, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,
+        capitals=1, clamp=0, flags=[],
+        traps=[Clamped, DivisionByZero, FloatOperation, Inexact, InvalidOperation,
+               Overflow, Rounded, Subnormal, Underflow])
 
 
 class ReservationError(ValueError):
@@ -86,18 +98,20 @@ class ReservationBook:
             raise VersionConflict(f"expected version {expected_version}, current {self._version}")
 
     def snapshot(self) -> BookSnapshot:
-        with self._lock, localcontext(Context(prec=80, rounding=ROUND_HALF_EVEN)):
+        with self._lock, localcontext(_arithmetic_context()):
             return BookSnapshot(self._version, self._capacity, self._reserved,
                                 self._capacity - self._reserved)
 
     def update_capacity(self, capacity: Decimal, *, expected_version: int) -> BookSnapshot:
         """Publish a caller-validated account risk capacity; may become negative."""
         _amount(capacity)
-        with self._lock:
+        with self._lock, localcontext(_arithmetic_context()):
             self._check_version(expected_version)
+            result = BookSnapshot(self._version + 1, capacity, self._reserved,
+                                  capacity - self._reserved)
             self._capacity = capacity
             self._version += 1
-            return self.snapshot()
+            return result
 
     def reserve(self, reservation_id: str, amount: Decimal, *, expected_version: int) -> Reservation:
         """Atomically reserve funds, or replay the same ID and amount.
@@ -108,7 +122,7 @@ class ReservationBook:
         _id(reservation_id)
         _amount(amount, positive=True)
         _version(expected_version)
-        with self._lock, localcontext(Context(prec=80, rounding=ROUND_HALF_EVEN)):
+        with self._lock, localcontext(_arithmetic_context()):
             existing = self._entries.get(reservation_id)
             if existing is not None:
                 if existing.amount != amount:
@@ -117,9 +131,10 @@ class ReservationBook:
             self._check_version(expected_version)
             if amount > self._capacity - self._reserved:
                 raise InsufficientMargin("insufficient available margin")
+            next_reserved = self._reserved + amount
             item = Reservation(reservation_id, amount, True)
             self._entries[reservation_id] = item
-            self._reserved += amount
+            self._reserved = next_reserved
             self._version += 1
             return item
 
@@ -127,15 +142,16 @@ class ReservationBook:
         """Release an entire reservation once; repeated releases are no-ops."""
         _id(reservation_id)
         _version(expected_version)
-        with self._lock, localcontext(Context(prec=80, rounding=ROUND_HALF_EVEN)):
+        with self._lock, localcontext(_arithmetic_context()):
             existing = self._entries.get(reservation_id)
             if existing is None:
                 raise ReservationError("unknown reservation")
             if not existing.active:
                 return existing
             self._check_version(expected_version)
+            next_reserved = self._reserved - existing.amount
             item = Reservation(existing.reservation_id, existing.amount, False)
             self._entries[reservation_id] = item
-            self._reserved -= existing.amount
+            self._reserved = next_reserved
             self._version += 1
             return item

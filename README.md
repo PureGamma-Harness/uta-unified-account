@@ -12,6 +12,7 @@
 | [风险模型](docs/risk-model.md) | 六场景 PM、订单预占及旧版固定费率公式的适用范围 |
 | [独立清算控制器](docs/liquidation-controller.md) | 内存动作提议、布尔标志校验、确认后的新快照与精确恢复边界 |
 | [独立保证金预留簿](docs/reservations.md) | 进程内预占、版本、释放重试与 Decimal 上下文隔离 |
+| [内存账本与成交分录](docs/ledger.md) | 逐资产平衡、过账幂等、账本序号、回放限制及 SQLite 保存边界 |
 | [验证与证据](docs/verification.md) | 可复算案例、测试覆盖和未验证的边界 |
 | [性能测试](docs/performance.md) | 计算、提交、清算成交的不同计数口径 |
 | [有界预占模型](formal/README.md) | 固定容量抽象的状态转换与证明边界 |
@@ -127,7 +128,7 @@ print(result.accepted, result.projected_available_margin)
 
 输入必须由调用方保证来自新鲜且一致的账户和价格快照。订单检查本身不会原子地预留保证金，也不会提交订单。
 
-独立的 [ReservationBook](docs/reservations.md) 可在一个进程内按版本维护容量与预占；金额运算使用独立 Decimal 上下文，释放后保留 ID。该示例未接入 `lab` 的订单或 SQLite 事务，不能单独构成持久化接单入口。
+独立的 [ReservationBook](docs/reservations.md) 可在一个进程内按版本维护容量与预占；金额运算隔离当前 Decimal 上下文及 `DefaultContext`，先完成计算再写入状态，释放后保留 ID。该示例未接入 `lab` 的订单或 SQLite 事务，不能单独构成持久化接单入口。
 
 ## 开源贡献
 

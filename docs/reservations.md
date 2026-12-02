@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    Input["reserve：校验 ID、金额和原生整数版本"] --> Lock["取得 RLock，进入独立 Decimal 上下文"]
+    Input["reserve：校验 ID、金额和原生整数版本"] --> Lock["取得 RLock，进入参数完整的 Decimal 上下文"]
     Lock --> Existing{"预留 ID 已存在？"}
     Existing -->|是| Same{"金额与原记录相同？"}
     Same -->|是| Replay["返回当前预留状态<br/>已释放 ID 保持释放，版本不变"]
@@ -15,25 +15,30 @@ flowchart TD
     Version -->|否| Stale["VersionConflict，状态不变"]
     Version -->|是| Capacity{"金额不超过容量减活动预占？"}
     Capacity -->|否| Reject["InsufficientMargin，状态不变"]
-    Capacity -->|是| Apply["写入活动条目，增加预占总额<br/>版本加一，返回预留状态"]
+    Capacity -->|是| Compute["计算候选活动总额<br/>尚不写条目或版本"]
+    Capacity -->|算术异常| Numeric["抛出数值异常，状态不变"]
+    Compute -->|算术异常| Numeric
+    Compute -->|成功| Apply["写活动条目与已算总额<br/>版本加一，返回预留状态"]
 ```
 
-依据：[ReservationBook.reserve / _check_version](../uta/reservations.py)。图中金额与版本校验早于锁内幂等查找；锁保护所有公开方法的共享状态。这里没有 SQLite 的 BEGIN、COMMIT 或持久化回执。
+依据：[ReservationBook.reserve / _check_version / _arithmetic_context](../uta/reservations.py)。图中金额与版本校验早于锁内幂等查找；锁保护所有公开方法的共享状态。容量减预占和候选总额都在写状态前计算。这里没有 SQLite 的 BEGIN、COMMIT 或持久化回执。
 
 | 方法 | 当前行为 |
 | --- | --- |
 | `snapshot()` | 返回版本、容量、活动预占总额及可用容量；只读 |
 | `reserve(id, amount, expected_version=...)` | 新 ID 须满足版本及余量；同 ID、同金额返回当前条目，预期版本可以过时；不同金额冲突 |
-| `release(id, expected_version=...)` | 活动条目须满足版本，整笔释放并递增版本；已释放条目重复释放不递增版本；未知 ID 拒绝 |
-| `update_capacity(capacity, expected_version=...)` | 版本匹配时更新容量、递增版本并返回快照；允许容量低于已有预占或为负，可用容量随之为负，新预占拒绝 |
+| `release(id, expected_version=...)` | 活动条目须满足版本，先计算减去该笔金额后的总额，再标记释放并递增版本；已释放条目重复释放不递增版本；未知 ID 拒绝 |
+| `update_capacity(capacity, expected_version=...)` | 版本匹配后先构造下一版本的容量快照，计算成功才更新容量和版本；允许容量低于已有预占或为负，可用容量随之为负，新预占拒绝 |
 
 金额必须为有限 `Decimal`，指数在 −18 到 18；非零值的调整后指数须小于 18。预占金额还须严格为正。版本须为非负的原生 `int`，布尔值不能代替版本。释放后保留 ID 和金额，重试不能重新打开原预留。版本和业务拒绝均不推进状态。
 
 ## Decimal 上下文与一致性
 
-`snapshot`、`reserve`、`release` 使用独立的 `Context(prec=80, rounding=ROUND_HALF_EVEN)`；`update_capacity` 在同一可重入锁内调用 `snapshot`。受支持的金额及汇总运算在该上下文中精确计算，不继承调用方当前上下文的指数范围和陷阱，不改变调用方的精度、舍入、指数范围、clamp、陷阱或已有标志。ROUND_HALF_EVEN 是上下文配置，不是新增的资金舍入规则。
+四个入口均在锁内使用 `_arithmetic_context()` 新建的上下文：精度 80、`ROUND_HALF_EVEN`、`Emin=-999999`、`Emax=999999`、`capitals=1`、`clamp=0`、初始标志清空，九种 Decimal 信号均启用陷阱。所有字段都显式给出，不从调用方当前上下文或可变的 `decimal.DefaultContext` 继承，也不改变它们的配置、陷阱或已有标志。受支持的金额及汇总运算在此范围内精确完成；80 位精度和指数范围是内部运算配置，不扩大原输入边界，`ROUND_HALF_EVEN` 也不是新增的资金舍入规则。
 
-仅提高当前上下文的精度不能隔离指数和陷阱。例如调用方设置 `Emin=0`、`Emax=1` 并启用 `Subnormal` 陷阱，容量为 1 时预占 0.1，若沿用该上下文，条目可能在增加总额前已写入，随后加法抛错；释放也可能在减少总额前先标为非活动。容量更新还可能在修改容量与版本后，因返回快照触发溢出而抛错。独立上下文使这些受支持输入正常完成，条目、活动总额和版本保持一致。
+仅提高当前上下文的精度不能隔离指数和陷阱；只给 `Context` 指定精度及舍入方式，也会从 `DefaultContext` 继承其他字段。例如后者设置 `Emin=0`、`Emax=1` 并启用 `Subnormal` 陷阱时，旧实现会先写入 0.1 的活动条目，再在累计总额时抛错，留下总额 0、版本 0。恢复默认值后释放该条目，会得到总额 −0.1、可用容量 1.1。参数完整的独立上下文使这些受支持输入正常完成。
+
+状态更新还有独立的失败边界：`reserve`、`release` 先算出候选总额，再写条目和总额；`update_capacity` 先构造返回快照，再写容量和版本，不再通过更新后的状态调用 `snapshot`。即使注入算术异常，条目、总额、容量和版本也保持原值。这是进程内数值异常的保证，不是任意资源故障或进程崩溃的事务承诺。
 
 以下例子对应当前模块，可在仓库根目录运行：
 
@@ -53,7 +58,7 @@ with localcontext() as context:
     print(snapshot.version, snapshot.reserved, snapshot.available)  # 2 0.0 1.0
 ```
 
-回归见 [test_reservation_context.py](../tests/test_reservation_context.py)：两种舍入方向分别验证预占、释放、只读快照和容量更新，启用窄指数范围、clamp 及数值陷阱，保留已有标志；检查活动条目之和、版本、幂等重试，以及容量不足拒绝后的状态。已有线程竞争和容量下降回归见 [test_reservations.py](../tests/test_reservations.py)。
+回归见 [test_reservation_context.py](../tests/test_reservation_context.py)：两种舍入方向分别验证预占、释放、只读快照和容量更新，启用窄指数范围、clamp 及数值陷阱，保留已有标志；检查活动条目之和、版本、幂等重试，以及容量不足拒绝后的状态。[test_reservation_default_context.py](../tests/test_reservation_default_context.py) 另在当前上下文正常时修改默认上下文的全部字段、陷阱和标志，以两组设置覆盖四个入口，并在清理中恢复；向四个入口注入算术异常，检查失败后的完整状态不变。已有线程竞争和容量下降回归见 [test_reservations.py](../tests/test_reservations.py)。
 
 ## 使用边界
 

@@ -41,6 +41,8 @@ stateDiagram-v2
 
 成交先按 FIFO 处理平仓和可能的新开仓，精确保存有符号入场成本，再计入实现损益与手续费。每笔成交的 `journal` 中，`user_net_usd` 的变化为实现损益减费用，对手科目分别为 `simulated_clearing` 和 `fees`；没有损益和费用时可以没有分录。全部状态、剩余量、PM 和回执一起通过账户事务提交。终态订单快照只保留最近 100 条，已提交事件与命令回执不因该清理被删除。
 
+`_trade` 的临时 `Ledger.post` 只校验一次非零分录；它返回后，账户事务仍须通过后续检查并成功 COMMIT。`JournalEvent.sequence` 与账户 `version` 不互换，内存账本也不代替 SQLite 历史。过账、事件 ID 重试及独立 `Ledger.replay` 的限制见 [内存账本与成交分录](ledger.md)。
+
 依据：[_place / _fill / _trade / _transition](../uta/simulator.py)；验证见 [test_simulator.py](../tests/test_simulator.py)、[test_server.py](../tests/test_server.py)。
 
 ## 清算选择与有界推进
@@ -109,4 +111,4 @@ python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 
 ## 独立内存预占
 
-[ReservationBook](reservations.md) 的容量、预占和释放在进程锁内推进版本，已释放 ID 不能通过重试重新打开。金额计算使用独立 Decimal 上下文，使窄指数范围或陷阱不会在条目更新和总额更新之间引发数值异常。完整流程图、容量下降、重试顺序和可运行例子见该页；它没有接入本页的账户、成交、清算或 SQLite/WAL 链路。
+[ReservationBook](reservations.md) 的容量、预占和释放在进程锁内推进版本，已释放 ID 不能通过重试重新打开。每次运算创建参数完整的 Decimal 上下文，隔离当前上下文和可变的 `DefaultContext`；候选总额或容量快照计算成功后才更新条目、容量和版本，算术异常保留原状态。完整流程图、容量下降、重试顺序和可运行例子见该页；它没有接入本页的账户、成交、清算或 SQLite/WAL 链路。
