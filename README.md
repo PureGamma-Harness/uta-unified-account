@@ -11,6 +11,7 @@
 | [本地运行与 API](docs/simulator.md) | 命令格式、状态、错误码与重试方式 |
 | [风险模型](docs/risk-model.md) | 六场景 PM、订单预占及旧版固定费率公式的适用范围 |
 | [独立清算控制器](docs/liquidation-controller.md) | 内存动作提议、布尔标志校验、确认后的新快照与精确恢复边界 |
+| [内存账本与成交分录](docs/ledger.md) | 逐资产平衡、过账幂等、账本序号、回放限制及 SQLite 保存边界 |
 | [验证与证据](docs/verification.md) | 可复算案例、测试覆盖和未验证的边界 |
 | [性能测试](docs/performance.md) | 计算、提交、清算成交的不同计数口径 |
 | [有界预占模型](formal/README.md) | 固定容量抽象的状态转换与证明边界 |
@@ -41,7 +42,7 @@ python -m uta lab --db data.sqlite3 --port 8765
 
 部署在单台机器时，也可以用固定的 SHA-256 账户路由分到多个 SQLite WAL 文件。使用新的数据库基名，之后以同样的分片数重开。
 
-已就绪布局在分片缺失、检查后消失、文件为空或所需账户/事件表列不可读时拒绝启动，不会自动建库或建表补回历史。表列探测在 WAL 设置前执行；它不验证已有记录或分片身份。首次初始化的补齐规则和重开边界见 [分片创建与重开](docs/architecture.md)。
+已就绪布局在分片缺失、检查后消失、文件为空、所需账户/事件对象是视图或表列不可读时拒绝启动，不会自动建库或建表补回历史。`main` 表类型及列探测在 WAL 设置前执行；它不验证已有记录或分片身份。首次初始化的补齐规则和重开边界见 [分片创建与重开](docs/architecture.md)。
 
 ```bash
 python -m uta lab --db lab-multi.sqlite3 --shards 8

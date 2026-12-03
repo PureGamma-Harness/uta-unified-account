@@ -121,7 +121,7 @@ class Store:
     the version by one. Callers should retain each command ID, payload, and
     expected version together so retries recover the original result.
 
-    create_if_missing=False requires an existing initialized schema and does
+    create_if_missing=False requires existing main tables and columns and does
     not create missing tables. It still permits writes to a valid store.
     """
 
@@ -133,9 +133,14 @@ class Store:
             # A ready shard must already have its account and receipt schema.
             # Check before WAL setup can modify an incomplete or unrelated DB.
             with self._connection() as db:
-                db.execute("SELECT account_id, version, snapshot FROM uta_accounts LIMIT 0")
+                for table in ("uta_accounts", "uta_events"):
+                    if db.execute("""SELECT 1 FROM main.sqlite_master
+                                     WHERE name = ? COLLATE NOCASE AND type = 'table'""",
+                                  (table,)).fetchone() is None:
+                        raise StoreError(f"existing account store requires main.{table} table")
+                db.execute("SELECT account_id, version, snapshot FROM main.uta_accounts LIMIT 0")
                 db.execute("""SELECT account_id, version, command_id, expected_version, command, result, created_at
-                              FROM uta_events LIMIT 0""")
+                              FROM main.uta_events LIMIT 0""")
         with _transaction(self.path, write=True, initialize=create_if_missing, enable_wal=True) as db:
             if not create_if_missing:
                 return

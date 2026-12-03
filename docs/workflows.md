@@ -41,6 +41,8 @@ stateDiagram-v2
 
 成交先按 FIFO 处理平仓和可能的新开仓，精确保存有符号入场成本，再计入实现损益与手续费。每笔成交的 `journal` 中，`user_net_usd` 的变化为实现损益减费用，对手科目分别为 `simulated_clearing` 和 `fees`；没有损益和费用时可以没有分录。全部状态、剩余量、PM 和回执一起通过账户事务提交。终态订单快照只保留最近 100 条，已提交事件与命令回执不因该清理被删除。
 
+`_trade` 的临时 `Ledger.post` 只校验一次非零分录；它返回后，账户事务仍须通过后续检查并成功 COMMIT。`JournalEvent.sequence` 与账户 `version` 不互换，内存账本也不代替 SQLite 历史。过账、事件 ID 重试及独立 `Ledger.replay` 的限制见 [内存账本与成交分录](ledger.md)。
+
 依据：[_place / _fill / _trade / _transition](../uta/simulator.py)；验证见 [test_simulator.py](../tests/test_simulator.py)、[test_server.py](../tests/test_server.py)。
 
 ## 清算选择与有界推进
@@ -109,8 +111,8 @@ python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 
 ## 分片初始化与重开失败
 
-新分片目录先固化路由，再创建各片；只有全部初始化成功，manifest 才提交 `ready=1`。`ready=0` 的中断初始化可继续补齐空分片。就绪布局重开使用原分片数与原文件：逐片在 WAL 设置之前读取两张业务表的必需列，全部可读才继续该片设置；缺失文件、空文件、缺表列或无关库都拒绝。不会通过新建空库或补建业务表把丢失历史伪装成正常启动。
+新分片目录先固化路由，再创建各片；只有全部初始化成功，manifest 才提交 `ready=1`。`ready=0` 的中断初始化可继续补齐空分片。就绪布局重开使用原分片数与原文件：逐片在 WAL 设置之前，先在读事务内检查 `main` 中的两个必需对象均为表，再读取其必需列；通过后才继续该片设置。缺失文件、空文件、缺表列、同名视图或无关库都拒绝，TEMP 表也不能替代 `main` 表。不会通过新建空库或补建业务表把丢失历史伪装成正常启动。
 
 失败保留 `ready=1`，不提供数据修复。恢复历史需另行核对一致性；完整记录恢复后，可用原 ID、版本和载荷取回已提交回执。合成测试会恢复原文件，确认账户版本、事件及回执保持原样，且不会重执行已确认命令。这不验证生产备份恢复或记录真实性。
 
-`ready` 不应被当成可随意重置的修复开关。实际打开模式与 manifest 事务图见 [分片创建与重开](architecture.md)；文件删除与初始化边界见 [test_store_reopen.py](../tests/test_store_reopen.py)，结构缺失和恢复后重试见 [test_store_schema.py](../tests/test_store_schema.py)。
+`ready` 不应被当成可随意重置的修复开关。实际打开模式与 manifest 事务图见 [分片创建与重开](architecture.md)；文件删除与初始化边界见 [test_store_reopen.py](../tests/test_store_reopen.py)，结构缺失和恢复后重试见 [test_store_schema.py](../tests/test_store_schema.py)，视图拒绝与正常表对照见 [test_store_view_schema.py](../tests/test_store_view_schema.py)。
