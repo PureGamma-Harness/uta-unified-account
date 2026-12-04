@@ -11,6 +11,7 @@
 | [本地运行与 API](docs/simulator.md) | 命令格式、状态、错误码与重试方式 |
 | [风险模型](docs/risk-model.md) | 六场景 PM、订单预占及旧版固定费率公式的适用范围 |
 | [独立清算控制器](docs/liquidation-controller.md) | 内存动作提议、布尔标志校验、确认后的新快照与精确恢复边界 |
+| [内存账本与成交分录](docs/ledger.md) | 逐资产平衡、过账幂等、账本序号、回放限制及 SQLite 保存边界 |
 | [验证与证据](docs/verification.md) | 可复算案例、测试覆盖和未验证的边界 |
 | [性能测试](docs/performance.md) | 计算、提交、清算成交的不同计数口径 |
 | [有界预占模型](formal/README.md) | 固定容量抽象的状态转换与证明边界 |
