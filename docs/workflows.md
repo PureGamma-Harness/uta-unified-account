@@ -108,3 +108,11 @@ python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 ```
 
 情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其决策流程、确认时序与精确边界见 [独立清算控制器](liquidation-controller.md)。
+
+## 分片初始化与重开失败
+
+新分片目录先固化路由，再创建各片；只有全部初始化成功，manifest 才提交 `ready=1`。`ready=0` 的中断初始化可继续补齐空分片。就绪布局重开使用原分片数与原文件：逐片在 WAL 设置之前，先在读事务内检查 `main` 中的两个必需对象均为表，再读取其必需列；通过后才继续该片设置。缺失文件、空文件、缺表列、同名视图或无关库都拒绝，TEMP 表也不能替代 `main` 表。不会通过新建空库或补建业务表把丢失历史伪装成正常启动。
+
+失败保留 `ready=1`，不提供数据修复。恢复历史需另行核对一致性；完整记录恢复后，可用原 ID、版本和载荷取回已提交回执。合成测试会恢复原文件，确认账户版本、事件及回执保持原样，且不会重执行已确认命令。这不验证生产备份恢复或记录真实性。
+
+`ready` 不应被当成可随意重置的修复开关。实际打开模式与 manifest 事务图见 [分片创建与重开](architecture.md)；文件删除与初始化边界见 [test_store_reopen.py](../tests/test_store_reopen.py)，结构缺失和恢复后重试见 [test_store_schema.py](../tests/test_store_schema.py)，视图拒绝与正常表对照见 [test_store_view_schema.py](../tests/test_store_view_schema.py)。
