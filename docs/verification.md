@@ -54,6 +54,7 @@ flowchart LR
 | 独立控制器完整性与确认标志必须为原生布尔值 | [test_liquidation_flags.py](../tests/test_liquidation_flags.py) | 14 种非布尔值覆盖健康/待确认快照、撤单/减仓确认及已确认 ID 重试；验证拒绝后待确认动作、时间记录与阶段不被误推进，并检查合法 `False` 重试和 `True` 确认。仅覆盖内存控制器，不证明外部动作成功或持久化模拟器链路正确 |
 | 每个资产的分录平衡、幂等与按序重放 | [test_ledger.py](../tests/test_ledger.py)、[账本接口与边界](ledger.md) | 内存账本允许负余额；当前独立回放固定默认 38 位上限，序号只按值比较，相关修复分别在 #7、#43 待审。不提供真实结算、授信或持久化证明 |
 | 同进程内重复占用 | `tests/test_reservations.py` 的多线程竞争 | 基于进程内锁；不验证跨进程、数据库隔离或交易网关的原子性 |
+| 独立预留簿的 Decimal 上下文隔离及算术失败不留部分状态 | [test_reservation_context.py](../tests/test_reservation_context.py)、[test_reservation_default_context.py](../tests/test_reservation_default_context.py)、[预留簿说明](reservations.md) | 四项当前上下文回归保留；两项新增回归以两组修改后的 `DefaultContext` 覆盖四个入口，并向四个入口注入算术异常，核对条目、总额、容量和版本。检查调用方与默认上下文不被修改，测试在清理中恢复默认值。只验证受支持金额的进程内行为，不覆盖持久化模拟器或外部成交 |
 | API 示例和错误输入 | `tests/test_api.py` | 仅本机无认证演示；不是生产 API |
 
 尚未取得的证据包括真实交易所逐字段对账、第三方独立审计、真实行情历史回放、连续端到端压力验收、业务参数校准、进程崩溃/断电与跨主机故障恢复、形式化证明覆盖真实实现及监管适用性审查。现有有界模型只覆盖 [公开的假设与状态空间](../formal/README.md)，不能把规格文件存在、Python 枚举通过或数据库重开成功描述为这些目标已完成。
