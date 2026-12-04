@@ -104,7 +104,15 @@ flowchart TD
 
 ## 分片创建与重开
 
-`manifest.sqlite3` 保存固定的分片数、`sha256-mod-v1` 路由及 `ready` 标志。首次初始化先提交布局和 `ready=0`，再在另一笔 manifest 写事务内逐片初始化；全部成功后才将 `ready` 置为 1 并提交。中途退出可能留下未补齐的空分片，下一次初始化可继续完成。下面聚焦布局校验、路由提交之后的第二笔 manifest 事务：
+`manifest.sqlite3` 保存固定的分片数、`sha256-mod-v1` 路由及 `ready` 标志。首次初始化先提交布局和 `ready=0`，再在另一笔 manifest 写事务内逐片初始化；全部成功后才将 `ready` 置为 1 并提交。中途退出可能留下未补齐的空分片，下一次初始化可继续完成。构造路径的差别如下：
+
+| 构造路径 | 文件与表的创建规则 | 打开后的权限 |
+| --- | --- | --- |
+| 单库默认 `Store(path)`，也用于 `Simulator(..., shards=1)` | 默认 `create_if_missing=True`，以 `mode=rwc` 打开并执行 `CREATE TABLE IF NOT EXISTS` | 配置 FULL/WAL，允许业务写入；已有单库仍可能补建缺表 |
+| `ready=0` 的首次分片初始化 | 允许创建缺失分片及业务表，全部成功后提交 `ready=1` | 各分片事务独立提交 |
+| `ready=1` 的就绪分片或显式 `Store(..., create_if_missing=False)` | 仅以 `mode=rw` 打开已有文件，要求真实 main 表及必需列；跳过建表 | 探测通过后仍配置 FULL/WAL 并开启写事务，`False` 不表示只读 |
+
+下图聚焦布局校验、路由提交之后的第二笔 manifest 事务：
 
 ```mermaid
 flowchart TD
@@ -138,6 +146,10 @@ flowchart TD
 `Store(..., create_if_missing=False)` 要求已有文件、`main` 中的两张必需表及可读的必需列，跳过建表，但仍允许正常业务写入；默认 `True` 保留单库创建及 `ready=0` 首次初始化行为。表列齐全而没有账户的分片也可重开。结构探测不检查列类型、约束、索引、记录内容或文件身份，也不锁定外部文件替换；它不能检测所有损坏或恢复丢失记录。
 
 manifest 锁串行化合作初始化者，各分片仍使用自己的 SQLite 事务，不构成跨文件原子事务。重开失败不会把 `ready=1` 改回零；较早打开的健康分片也不受跨文件回滚保证。程序不应通过重置布局掩盖丢失历史。文件删除及未完成初始化回归见 [test_store_reopen.py](../tests/test_store_reopen.py)；空文件、两表和十列缺失、无关数据库拒绝，以及恢复原记录后的幂等重试见 [test_store_schema.py](../tests/test_store_schema.py)；视图、TEMP 表遮蔽和真实表大小写兼容见 [test_store_view_schema.py](../tests/test_store_view_schema.py)。
+
+`lab`、`scenario`、`replay` 都会先构造 `Simulator` 并打开存储。命令回放不写账户事件，不代表打开数据库的过程只读；启动结构探测也不证明账户历史完整。
+
+怀疑文件或表丢失时，先停止相关写入并保留完整数据库文件集，在隔离副本上核对 schema、预期账户清单和已有命令回执。逐账户回放只比较该账户现存事件与快照；未提供预期清单的整体账户丢失不能靠回放发现。运行方式见 [本地运行与 API](simulator.md)，测试覆盖及缺口见 [验证范围](verification.md)。
 
 ## 独立示例与生产化边界
 
