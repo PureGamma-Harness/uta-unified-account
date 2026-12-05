@@ -2,6 +2,8 @@
 
 一个可在本地运行和回放的统一交易账户。六场景组合保证金模型覆盖 USD、BTC、ETH 抵押及负债、BTC/ETH 线性永续合约。下单、模拟成交、清算成交和资金分录通过同一账户版本提交到 SQLite。
 
+主要开发来源为 [PureGamma-Harness/uta-unified-account](https://github.com/PureGamma-Harness/uta-unified-account)。个人仓库现为 [PureGammaChris/uta-unified-account](https://github.com/PureGammaChris/uta-unified-account)（旧路径 `xxxxxwater/uta-unified-account`），保留独立分支；仓库身份核对与变更流转见 [贡献约定](CONTRIBUTING.md#仓库与变更流转)。
+
 ## 阅读导航
 
 | 文档 | 解决的问题 |
