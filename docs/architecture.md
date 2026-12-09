@@ -104,17 +104,50 @@ flowchart TD
 
 ## 分片创建与重开
 
-`Store` 构造器同时用于新建和重开；`lab`、`scenario`、`replay` 都会先构造 `Simulator` 并打开存储。命令回放不写账户事件，不代表打开数据库的过程只读。
+`manifest.sqlite3` 保存固定的分片数、`sha256-mod-v1` 路由及 `ready` 标志。首次初始化先提交布局和 `ready=0`，再在另一笔 manifest 写事务内逐片初始化；全部成功后才将 `ready` 置为 1 并提交。中途退出可能留下未补齐的空分片，下一次初始化可继续完成。构造路径的差别如下：
 
-| 入口或阶段 | 当前行为 | 能确认的范围 |
+| 构造路径 | 文件与表的创建规则 | 打开后的权限 |
 | --- | --- | --- |
-| 单库 `Store(path)`，也用于 `Simulator(..., shards=1)` | 以 `mode=rwc` 打开，配置 FULL/WAL，再执行两条 `CREATE TABLE IF NOT EXISTS` | 允许创建缺失文件或补建缺表；构造成功不证明原有历史完整 |
-| 分片 manifest 布局 | 先提交固定分片数、`sha256-mod-v1` 路由及 `ready=0`；后续事务逐片打开，全部成功后置 `ready=1` | `ready` 是初始化完成标志，不是数据完整性证明 |
-| 已就绪布局重开 | 先检查既定分片路径均为文件，再逐片调用同一个 `Store(path)` 构造器 | 检查时缺片会拒绝；已有空文件或缺表仍可能被初始化。存在性检查与实际打开分离，检查后消失的文件也可能被重新创建 |
-| 已有同名对象 | `IF NOT EXISTS` 不主动核验两对象是否为真实表，也不探测全部必需列 | 同名视图或缺列不能保证在启动时拒绝，后续读写可能失败 |
-| 构造完成后的 `read / apply / events` 等普通操作 | 另开连接，使用 `mode=rw` | 此时缺失数据库会报错，不会由普通操作创建替代文件；该保护不等于构造器的重开行为 |
+| 单库默认 `Store(path)`，也用于 `Simulator(..., shards=1)` | 默认 `create_if_missing=True`，以 `mode=rwc` 打开并执行 `CREATE TABLE IF NOT EXISTS` | 配置 FULL/WAL，允许业务写入；已有单库仍可能补建缺表 |
+| `ready=0` 的首次分片初始化 | 允许创建缺失分片及业务表，全部成功后提交 `ready=1` | 各分片事务独立提交 |
+| `ready=1` 的就绪分片或显式 `Store(..., create_if_missing=False)` | 仅以 `mode=rw` 打开已有文件，要求真实 main 表及必需列；跳过建表 | 探测通过后仍配置 FULL/WAL 并开启写事务，`False` 不表示只读 |
 
-依据：[_transaction / Store.__init__ / ShardedStore.__init__](../uta/store.py)。manifest 与每个分片分别提交事务；某片初始化失败时，manifest 的回滚不会撤销较早分片已经提交的 schema 或 WAL 设置。重开检查不核对文件身份、完整约束或历史记录，也不恢复丢失数据。更严格的就绪分片表、列与打开方式检查在 [PR #70](https://github.com/PureGamma-Harness/uta-unified-account/pull/70) 中待合并，本节没有将该 PR 的行为视为默认分支已实现。
+下图聚焦布局校验、路由提交之后的第二笔 manifest 事务：
+
+```mermaid
+flowchart TD
+    Layout["布局校验与固定路由已提交"] --> Begin["manifest BEGIN IMMEDIATE"]
+    Begin --> Ready{"ready=1？"}
+    Ready -->|是| Exists{"既定分片文件全部存在？"}
+    Exists -->|否| Fail["StoreError，拒绝构造成功<br/>关闭未提交的 manifest 事务"]
+    Exists -->|是| Check["每片 Store，create_if_missing=False<br/>mode=rw / FULL / BEGIN 只读事务"]
+    Check -->|打开失败| Fail
+    Check --> Tables{"main 中两个必需对象<br/>均为 table？"}
+    Tables -->|否：空库、缺表或视图| Fail
+    Tables -->|是| Probe["SELECT ... LIMIT 0<br/>探测 main 两表必需列"]
+    Probe -->|缺列或读取失败| Fail
+    Probe -->|COMMIT 并关闭读连接| Open["同一片新连接 mode=rw / FULL / WAL<br/>BEGIN IMMEDIATE 后 COMMIT<br/>不建表"]
+    Open -->|打开、设置或提交失败| Fail
+    Open -->|成功| More{"仍有分片？"}
+    More -->|是| Check
+    More -->|否| Commit["COMMIT manifest 事务"]
+    Ready -->|否| Initialize["逐片初始化，允许创建缺失文件<br/>SQLite mode=rwc"]
+    Initialize -->|失败| Fail
+    Initialize -->|全部成功| Mark["写入 ready=1"]
+    Mark --> Commit
+    Commit -->|成功| Done["返回分片存储"]
+    Commit -->|失败| Fail
+```
+
+依据：[ShardedStore.__init__ / Store.__init__ / _transaction](../uta/store.py)。已就绪布局的存在性检查只是提前报告缺片；实际打开也使用 `mode=rw`，文件在检查后消失时 SQLite 报错，不会通过 `mode=rwc` 创建空库。每片先在同一只读事务内查询 `main.sqlite_master`，要求 `uta_accounts`、`uta_events` 的类型均为 `table`；两者通过后，再用 `SELECT ... LIMIT 0` 探测 `main.uta_accounts` 的 `account_id / version / snapshot` 和 `main.uta_events` 的七个必需列。探测连接也配置 `foreign_keys=ON`、`synchronous=FULL`，但不设置 WAL。读事务提交并关闭连接后，另开同一片的 `mode=rw` 连接，配置 FULL 和 WAL，再开启并提交写事务。空库、缺表列、同名视图或无关数据库在 WAL 设置之前拒绝，不补建业务表。
+
+只检查投影列会接受同名视图，构造成功后才在首次写入时失败，因此对象类型须先于列探测。目录查询与列探测显式限定 `main`，TEMP 表不能替代业务表；名称比较保留 SQLite 对 ASCII 大小写不敏感的语义，合法的 `UTA_ACCOUNTS` / `UTA_EVENTS` 表仍可重开。
+
+`Store(..., create_if_missing=False)` 要求已有文件、`main` 中的两张必需表及可读的必需列，跳过建表，但仍允许正常业务写入；默认 `True` 保留单库创建及 `ready=0` 首次初始化行为。表列齐全而没有账户的分片也可重开。结构探测不检查列类型、约束、索引、记录内容或文件身份，也不锁定外部文件替换；它不能检测所有损坏或恢复丢失记录。
+
+manifest 锁串行化合作初始化者，各分片仍使用自己的 SQLite 事务，不构成跨文件原子事务。重开失败不会把 `ready=1` 改回零；较早打开的健康分片也不受跨文件回滚保证。程序不应通过重置布局掩盖丢失历史。文件删除及未完成初始化回归见 [test_store_reopen.py](../tests/test_store_reopen.py)；空文件、两表和十列缺失、无关数据库拒绝，以及恢复原记录后的幂等重试见 [test_store_schema.py](../tests/test_store_schema.py)；视图、TEMP 表遮蔽和真实表大小写兼容见 [test_store_view_schema.py](../tests/test_store_view_schema.py)。
+
+`lab`、`scenario`、`replay` 都会先构造 `Simulator` 并打开存储。命令回放不写账户事件，不代表打开数据库的过程只读；启动结构探测也不证明账户历史完整。
 
 怀疑文件或表丢失时，先停止相关写入并保留完整数据库文件集，在隔离副本上核对 schema、预期账户清单和已有命令回执。逐账户回放只比较该账户现存事件与快照；未提供预期清单的整体账户丢失不能靠回放发现。运行方式见 [本地运行与 API](simulator.md)，测试覆盖及缺口见 [验证范围](verification.md)。
 
