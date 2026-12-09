@@ -53,7 +53,7 @@ flowchart LR
 | 独立控制器精确恢复阈值、减仓上限与 Decimal 上下文隔离 | 同一文件的 `test_recovery_threshold_uses_exact_product`、`test_reduction_uses_exact_absolute_position_size`、`test_recovery_comparison_preserves_caller_context`、`test_recovery_threshold_below_context_exponent_range` | 覆盖低精度、严格相等边界、不同舍入方向、窄指数范围、陷阱与标志保留，以及紧凑表示的极小指数；不证明上游风险计算、持久化清算或真实执行正确 |
 | 独立控制器完整性与确认标志必须为原生布尔值 | [test_liquidation_flags.py](../tests/test_liquidation_flags.py) | 14 种非布尔值覆盖健康/待确认快照、撤单/减仓确认及已确认 ID 重试；验证拒绝后待确认动作、时间记录与阶段不被误推进，并检查合法 `False` 重试和 `True` 确认。仅覆盖内存控制器，不证明外部动作成功或持久化模拟器链路正确 |
 | 每个资产的分录平衡、幂等与按序重放 | [test_ledger.py](../tests/test_ledger.py)、[账本接口与边界](ledger.md) | 内存账本允许负余额；当前独立回放固定默认 38 位上限，序号只按值比较，相关修复分别在 #7、#43 待审。不提供真实结算、授信或持久化证明 |
-| 同进程内重复占用 | `tests/test_reservations.py` 的多线程竞争 | 基于进程内锁；不验证跨进程、数据库隔离或交易网关的原子性 |
+| 独立预留簿并发、版本与释放幂等 | [test_reservations.py](../tests/test_reservations.py) | 覆盖线程竞争、容量下降和低精度等情景；不验证跨进程、数据库隔离或交易网关原子性，Decimal 算术异常见 [预留簿边界](#独立预留簿的异常与验证边界) |
 | API 示例和错误输入 | `tests/test_api.py` | 仅本机无认证演示；不是生产 API |
 
 尚未取得的证据包括真实交易所逐字段对账、第三方独立审计、真实行情历史回放、连续端到端压力验收、业务参数校准、进程崩溃/断电与跨主机故障恢复、形式化证明覆盖真实实现及监管适用性审查。现有有界模型只覆盖 [公开的假设与状态空间](../formal/README.md)，不能把规格文件存在、Python 枚举通过或数据库重开成功描述为这些目标已完成。
@@ -91,6 +91,21 @@ flowchart LR
 | 清算成交已完成但权益仍为负 | 保留 USD 负债，可出现仓位清零但 `health=INSOLVENT`；没有保险基金或 ADL，不能把处置完成解释为偿付能力恢复。 |
 | API 被公网访问 | 两套本地 HTTP 服务均无用户身份认证；模拟器的 Host/Origin 检查不能替代鉴权，不能通过代理当作生产服务暴露。 |
 | 客户数据、密钥泄露 | 不提供凭据存储；公开测试必须使用合成或获授权脱敏数据，不能提交密钥。 |
+
+## 独立预留簿的异常与验证边界
+
+[ReservationBook](../uta/reservations.py) 是单进程内存示例，未接入 `lab` 的下单与 SQLite 事务。`snapshot`、`reserve`、`release` 建立 `localcontext()` 后只将精度设为 80，舍入方式、指数范围和陷阱等设置仍继承当前线程的 Decimal 上下文。`update_capacity` 最后也通过 `snapshot` 计算余量。
+
+| 入口 | 当前写入与算术顺序 | 算术抛错时的边界 |
+| --- | --- | --- |
+| `snapshot` | 计算容量减总预占，再构造返回值 | 本身不写共享状态，但余量计算可能抛错 |
+| 新的 `reserve` | 检查版本和余量，写入活动条目，再累加总预占，最后递增版本 | 总额累加失败时，活动条目可能已写入，而总额及版本未更新 |
+| 首次 `release` | 检查版本，写入已释放条目，再扣减总预占，最后递增版本 | 总额扣减失败时，条目可能已标为释放，而总额及版本未更新 |
+| `update_capacity` | 写入新容量、递增版本，再调用 `snapshot` | 返回快照失败时，容量和版本可能已经改变 |
+
+进程锁协调并发访问；异常后的状态还取决于上述写入顺序。发生 Decimal 算术异常后，不能仅凭调用抛错判断实例未变化；当前接口没有自动回滚或持久化恢复机制。金额、ID、版本或余量的正常校验拒绝与这些算术异常应分别核对。
+
+现有低精度测试只把调用方精度改为 4，没有覆盖完整的上下文隔离及算术失败后的全部状态。完整指定 Context、先计算候选值再写共享状态的修订及相关回归位于 [PR #71](https://github.com/PureGamma-Harness/uta-unified-account/pull/71)，尚未合并。本节按当前主分支源码说明缺口，没有将待审行为视为已实现。[有界预占模型](../formal/README.md) 使用固定容量和整数抽象，不覆盖这些 Decimal 异常。
 
 ## 官方一手资料与适用性
 
