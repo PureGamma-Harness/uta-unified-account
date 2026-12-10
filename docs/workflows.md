@@ -108,3 +108,7 @@ python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 ```
 
 情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其决策流程、确认时序与精确边界见 [独立清算控制器](liquidation-controller.md)。
+
+## 独立内存预占
+
+[ReservationBook](reservations.md) 的容量、预占和释放在进程锁内推进版本，已释放 ID 不能通过重试重新打开。每次运算创建参数完整的 Decimal 上下文，隔离当前上下文和可变的 `DefaultContext`；候选总额或容量快照计算成功后才更新条目、容量和版本，算术异常保留原状态。完整流程图、容量下降、重试顺序和可运行例子见该页；它没有接入本页的账户、成交、清算或 SQLite/WAL 链路。
