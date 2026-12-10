@@ -13,7 +13,7 @@
 | 独立连接争抢相同账户版本，审计失败时状态回滚 | [test_store.py](../tests/test_store.py) | 本地 SQLite 并发与故障注入；未覆盖断电或跨主机共识 |
 | FIFO 部分成交、反向开仓、撤单和清算分录 | [test_simulator.py](../tests/test_simulator.py) | 人工注入成交与固定滑点，未接入真实撮合 |
 | 重开数据库后的命令幂等、记录时间回放和快照比较 | [test_store.py](../tests/test_store.py)、[test_simulator.py](../tests/test_simulator.py) | 兼容当前模型和命令历史，不是外部会计真实性证明 |
-| 分片路由固定、丢失分片拒绝、组提交保存点与分片独立失败 | [test_store.py](../tests/test_store.py) | 无跨分片原子事务或在线重新分片 |
+| 分片路由固定、检查时缺失的就绪分片拒绝、组提交保存点与分片独立失败 | [test_store.py](../tests/test_store.py) 的 `ShardedStoreTests` | 缺片测试删除整个文件；未覆盖现有空文件、缺表列、同名视图或检查后删除。无跨分片原子事务或在线重新分片 |
 | HTTP 信封、同源校验、批量逐项回执与过载退避 | [test_server.py](../tests/test_server.py) | 本机 HTTP 测试，不证明互联网服务鉴权或持续容量 |
 
 ## 本地与 CI 验证路径
@@ -53,7 +53,7 @@ flowchart LR
 | 独立控制器精确恢复阈值、减仓上限与 Decimal 上下文隔离 | 同一文件的 `test_recovery_threshold_uses_exact_product`、`test_reduction_uses_exact_absolute_position_size`、`test_recovery_comparison_preserves_caller_context`、`test_recovery_threshold_below_context_exponent_range` | 覆盖低精度、严格相等边界、不同舍入方向、窄指数范围、陷阱与标志保留，以及紧凑表示的极小指数；不证明上游风险计算、持久化清算或真实执行正确 |
 | 独立控制器完整性与确认标志必须为原生布尔值 | [test_liquidation_flags.py](../tests/test_liquidation_flags.py) | 14 种非布尔值覆盖健康/待确认快照、撤单/减仓确认及已确认 ID 重试；验证拒绝后待确认动作、时间记录与阶段不被误推进，并检查合法 `False` 重试和 `True` 确认。仅覆盖内存控制器，不证明外部动作成功或持久化模拟器链路正确 |
 | 每个资产的分录平衡、幂等与按序重放 | [test_ledger.py](../tests/test_ledger.py)、[账本接口与边界](ledger.md) | 内存账本允许负余额；当前独立回放固定默认 38 位上限，序号只按值比较，相关修复分别在 #7、#43 待审。不提供真实结算、授信或持久化证明 |
-| 同进程内重复占用 | `tests/test_reservations.py` 的多线程竞争 | 基于进程内锁；不验证跨进程、数据库隔离或交易网关的原子性 |
+| 独立预留簿并发、版本与释放幂等 | [test_reservations.py](../tests/test_reservations.py) | 覆盖线程竞争、容量下降和低精度等情景；不验证跨进程、数据库隔离或交易网关原子性，Decimal 算术异常见 [预留簿边界](#独立预留簿的异常与验证边界) |
 | 独立预留簿的 Decimal 上下文隔离及算术失败不留部分状态 | [test_reservation_context.py](../tests/test_reservation_context.py)、[test_reservation_default_context.py](../tests/test_reservation_default_context.py)、[预留簿说明](reservations.md) | 四项当前上下文回归保留；两项新增回归以两组修改后的 `DefaultContext` 覆盖四个入口，并向四个入口注入算术异常，核对条目、总额、容量和版本。检查调用方与默认上下文不被修改，测试在清理中恢复默认值。只验证受支持金额的进程内行为，不覆盖持久化模拟器或外部成交 |
 | API 示例和错误输入 | `tests/test_api.py` | 仅本机无认证演示；不是生产 API |
 
@@ -86,11 +86,18 @@ flowchart LR
 | 镜像采集并非原子 | 源适配器负责提供一致快照；跨接口数据一致性未经保证。 |
 | 清算数据过期或时间倒退 | 持久化模拟器拒绝过期下单、成交及单独清算，允许撤单或刷新报价；独立控制器还有自己的完整性与严格更新检查。 |
 | 并发订单 | 主链路的版本、PM、预占和接单在同一 SQLite 写事务内；独立 `ReservationBook` 仅提供进程内锁，`check_order` 本身无原子接单能力。 |
-| 服务重启、网络分区或多副本 | 主链路保存快照、命令和清算回执，已验证重开与回放；独立镜像、预留簿和清算控制器仍在内存中。跨主机复制、网络分区和崩溃恢复未验收。 |
+| 服务重启、网络分区或多副本 | 主链路保存快照、命令和清算回执，测试覆盖完整数据库的重开与逐账户回放；构造成功不证明历史完整。独立镜像、预留簿和清算控制器仍在内存中。跨主机复制、网络分区和崩溃恢复未验收。 |
+| 就绪分片文件存在，但为空、缺表列或包含同名视图 | 当前构造器仍可能初始化缺表，且没有启动前的真实表与必需列探测；不能保证拒绝不完整文件。源码、manifest 事务边界与待合并修复见 [分片创建与重开](architecture.md#分片创建与重开)。 |
 | 掉单、撤单结果未知、部分成交 | 主链路支持模拟部分成交及原请求恢复已提交回执；交易台没有持久化重试队列，且所有路径均未连接真实执行系统。 |
 | 清算成交已完成但权益仍为负 | 保留 USD 负债，可出现仓位清零但 `health=INSOLVENT`；没有保险基金或 ADL，不能把处置完成解释为偿付能力恢复。 |
 | API 被公网访问 | 两套本地 HTTP 服务均无用户身份认证；模拟器的 Host/Origin 检查不能替代鉴权，不能通过代理当作生产服务暴露。 |
 | 客户数据、密钥泄露 | 不提供凭据存储；公开测试必须使用合成或获授权脱敏数据，不能提交密钥。 |
+
+## 独立预留簿的异常与验证边界
+
+[ReservationBook 的四个入口](../uta/reservations.py) 在进程锁内使用参数完整的 `_arithmetic_context()`，显式设置精度、舍入、指数范围、陷阱及初始标志；不继承当前线程或 `DefaultContext` 的未指定设置。`reserve`、`release` 先计算候选活动总额，再写条目、总额与版本；`update_capacity` 先构造下一版本的返回快照，再写容量和版本。`snapshot` 只计算返回值，不更新共享状态。
+
+上下文隔离和先算后写分别由上表两组数值回归核对，完整流程与可运行例子见 [独立预留簿](reservations.md)。这些保证限于受支持金额的进程内 Decimal 算术；不覆盖任意资源故障、进程崩溃、持久化恢复或外部成交。预留簿仍未接入 `lab` 的账户与 SQLite 事务。[有界预占模型](../formal/README.md) 使用固定容量和整数抽象，不覆盖 Decimal 上下文及算术异常，不能代替这些运行时回归。
 
 ## 官方一手资料与适用性
 

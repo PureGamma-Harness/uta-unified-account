@@ -102,6 +102,22 @@ flowchart TD
 
 图中 SQLite 失败分支代表整个分片事务期间的数据库错误，包括提交失败。单库或同一分片内按输入顺序处理；分片组可并行提交，最多使用 8 个组工作线程。一个分片失败不会回滚其他分片，批量接口没有跨分片的全局原子性。实现与故障测试分别见 [Store.apply_many / ShardedStore.apply_many](../uta/store.py)、[test_store.py](../tests/test_store.py)。
 
+## 分片创建与重开
+
+`Store` 构造器同时用于新建和重开；`lab`、`scenario`、`replay` 都会先构造 `Simulator` 并打开存储。命令回放不写账户事件，不代表打开数据库的过程只读。
+
+| 入口或阶段 | 当前行为 | 能确认的范围 |
+| --- | --- | --- |
+| 单库 `Store(path)`，也用于 `Simulator(..., shards=1)` | 以 `mode=rwc` 打开，配置 FULL/WAL，再执行两条 `CREATE TABLE IF NOT EXISTS` | 允许创建缺失文件或补建缺表；构造成功不证明原有历史完整 |
+| 分片 manifest 布局 | 先提交固定分片数、`sha256-mod-v1` 路由及 `ready=0`；后续事务逐片打开，全部成功后置 `ready=1` | `ready` 是初始化完成标志，不是数据完整性证明 |
+| 已就绪布局重开 | 先检查既定分片路径均为文件，再逐片调用同一个 `Store(path)` 构造器 | 检查时缺片会拒绝；已有空文件或缺表仍可能被初始化。存在性检查与实际打开分离，检查后消失的文件也可能被重新创建 |
+| 已有同名对象 | `IF NOT EXISTS` 不主动核验两对象是否为真实表，也不探测全部必需列 | 同名视图或缺列不能保证在启动时拒绝，后续读写可能失败 |
+| 构造完成后的 `read / apply / events` 等普通操作 | 另开连接，使用 `mode=rw` | 此时缺失数据库会报错，不会由普通操作创建替代文件；该保护不等于构造器的重开行为 |
+
+依据：[_transaction / Store.__init__ / ShardedStore.__init__](../uta/store.py)。manifest 与每个分片分别提交事务；某片初始化失败时，manifest 的回滚不会撤销较早分片已经提交的 schema 或 WAL 设置。重开检查不核对文件身份、完整约束或历史记录，也不恢复丢失数据。更严格的就绪分片表、列与打开方式检查在 [PR #70](https://github.com/PureGamma-Harness/uta-unified-account/pull/70) 中待合并，本节没有将该 PR 的行为视为默认分支已实现。
+
+怀疑文件或表丢失时，先停止相关写入并保留完整数据库文件集，在隔离副本上核对 schema、预期账户清单和已有命令回执。逐账户回放只比较该账户现存事件与快照；未提供预期清单的整体账户丢失不能靠回放发现。运行方式见 [本地运行与 API](simulator.md)，测试覆盖及缺口见 [验证范围](verification.md)。
+
 ## 独立示例与生产化边界
 
 | 路径 | 状态与职责 |
