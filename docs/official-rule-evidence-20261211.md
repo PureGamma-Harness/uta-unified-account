@@ -2,7 +2,7 @@
 
 本批基于 `6f4cdf42efc9cc8cb3593a6c11742599c62a84df`，只更新文档与证据数据。没有修改运行时、本系统政策、产品开关、规则参数或真实人员签字。真实账户、行情与事故数据没有授权；现有本地规则案例继续仅指合成数据，生产状态仍为 **NO_GO**。
 
-## 新授权 scope 已完成，独立 RAW/语义复核待审
+## 新授权 scope 已完成，独立 RAW/语义有限接受
 
 修正后的 collector `33b54e2b` 通过[独立 CODE 审查](official-collector-33b54e2b-independent-code-review.md)后，root 授权另建一次公开文档采集范围。新 [GO plan](../evidence/sources/official-20261211-new-scope/request-plan-go.json) 先提交为 `c45c8cd3`，再使用相同 reviewed 源码 hash、相同 8 个 URL 与限额，向全新 private/output 路径执行**一次**；此前首轮与 v2/v3 NO_GO 提案均未改写。
 
@@ -10,7 +10,9 @@
 
 七个终端 body 完整，但作者本地正文检查仍保留**六项有限文档观察、两项内容 GAP**：Binance PM 仍到达 2MiB，SHA 只标识截断前缀；Binance SPAN 专页仍为无目标 marker 的 HTTP200 泛页面。marker、标题、正文 hash 与窄解读见[作者评估](../evidence/sources/official-20261211-new-scope/assessment.json)，所有外部真实参数仍为 `UNDETERMINED`。八份提取可见正文与首轮一致；CME 两份 raw HTML 各增加 1B，不证明风险规则或参数改变。
 
-新 scope 的 22 个 private 对象均有[独立 size/hash 清单](../evidence/sources/official-20261211-new-scope/raw-object-manifest.json)，raw 和全文不进 Git，目录 0700、文件 0600。公开仅新增短解读和 hash，没有新增第三方引文。[新追溯表](../evidence/sources/official-20261211-new-scope/traceability.csv)绑定同一套本地政策与既有 test ID；本次没有运行金融测试。当前为作者结果，**独立 RAW/语义复核待审**，CODE 审查不代替 RAW 验收。此次一次性 GO 已消费，不能再次调用该计划；没有重试或额外 HTTP。
+新 scope 的 22 个 private 对象均有[独立 size/hash 清单](../evidence/sources/official-20261211-new-scope/raw-object-manifest.json)，raw 和全文不进 Git，目录 0700、文件 0600。公开仅新增短解读和 hash，没有新增第三方引文。[新追溯表](../evidence/sources/official-20261211-new-scope/traceability.csv)绑定同一套本地政策与既有 test ID；本次没有运行金融测试。随后[独立 RAW/语义复核](official-new-scope-ba82-independent-raw-review.md)接受冻结数据 `ba82d5b6`，保留两项内容 GAP 与全部声明边界：22 对象 size/hash/mode 匹配，8 raw 求和与 10 requests/10 unique 一致，八份旧 visible 逐字节相等。原作者 assessment 的待审标记及 collector 的 UNREVIEWED 字段按原始记录保留，终验结论只在独立报告中另记。独立审也注明无法从 dechunked snapshots 重放 headers/parser 状态、逐 read 长度或 wire traffic。此次一次性 GO 已消费，不能再次调用该计划；没有重试或额外 HTTP。
+
+公开交付以集成基线 PR75 分支为 base，只增加文档、证据、取证工具及其离线测试；本系统 `uta/`、`tests/`、`tools/`、配置、workflow 和 `evidence/rules.csv` 不变。CODE 接受仅指源码 `33b54e2b`，RAW 接受仅指数据 `ba82d5b6`；后续交付 head 的文档提交不能冒称另一次源码或采集验收。人类金融和生产负责人签字仍 pending，生产 NO_GO；远端 CI 没有新的测试执行证明，提供者元数据不代表远端验证。
 
 ## 首轮冻结：预算验收 BLOCKED
 
@@ -66,7 +68,7 @@ v3 仅接受 exact stdlib `HTTPResponse`，先核对 Content-Length、chunked �
 
 原始 HTML 和提取的全文只放在本次新建的私有目录（0700），不提交 Git。公开目录只包含计划、接收元数据、短摘录、摘要和追溯资料；未发布完整网页、追踪 token、客户记录或凭据。SHA 用于识别实际捕获的字节，不是第三方时间戳或永久网页存档。本文未取得金融、流动性/保险或生产负责人的签字。
 
-首轮 [README](../evidence/sources/official-20261211/README.md) 的复跑文字是被冻结的历史提案，本次不授权执行。新 scope 须先通过独立静态 review 与 root GO，使用全新 private/output 路径；不得覆盖旧结果、运行页面中的客户 API 或 profile 命令。任何后续观察中的正文空壳、HTTP 错误、超限或日期变化均须另记，不能自动更改 `evidence/rules.csv` 或运行时配置。
+首轮 [README](../evidence/sources/official-20261211/README.md) 的复跑文字是被冻结的历史提案，本次不授权执行。上述一次性新 scope 已消费；未来如另建范围，仍须独立静态 review 与 root GO，使用全新 private/output 路径。不得覆盖旧结果、运行页面中的客户 API 或 profile 命令。任何后续观察中的正文空壳、HTTP 错误、超限或日期变化均须另记，不能自动更改 `evidence/rules.csv` 或运行时配置。
 
 资料撤回时先在新的文档提交把对应 assessment 标为 `WITHDRAWN`，记录 UTC、来源 ID、原因及受影响追溯行；保留原 URL/响应状态/hash 和本次失败历史。停止把该来源用于后续参数依据，检查引用它的规则/测试说明；外部行为仍未核验的部分维持 `UNDETERMINED`，不以解释补齐。若需改变任何金融政策，另走负责人和独立审查流程。
 

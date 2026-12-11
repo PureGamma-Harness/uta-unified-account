@@ -2,7 +2,7 @@
 
 2026-12-11 补充观察：[本轮报告与边界更正](official-rule-evidence-20261211.md) 和 [复核追溯表](../evidence/sources/official-20261211-review/traceability-reviewed.csv) 基于交付提交 `6f4cdf42`。首轮 8 个目标、10 个 unique URL 的终端正文合计 3,799,636B，八个 private 原文均与 receipt hash 相符；但默认 redirect handler 对两个中间响应执行未计数的无界 `fp.read()`，**首轮整体读取预算为 UNDETERMINED，预算验收 BLOCKED**。六项完整目标正文仅可作披露此缺口的窄文字观察；Binance PM 前缀截断和 SPAN 专页泛页面两项内容缺口保留。原 collector/receipts/原文冻结不改；新 collector 与同 8 目标计划仅供静态复核，**NO_GO、没有新 HTTP**。本次不改金融政策、不运行金融测试、不开启 PM、不取得负责人签字；所有未知外部参数为 `UNDETERMINED`。
 
-随后独立 CODE 接受修正源码 `33b54e2b`，root 授权全新一次性 scope，先提交 GO plan `c45c8cd3` 再执行：02:26:33–02:26:40 UTC、10 requests/10 unique、显式 returned body 3,799,638B、无 Budget poison；collector1/记录器0。作者仍判六项有限文档观察、Binance PM prefix 和 SPAN generic 两项 GAP；[新原始数据与追溯](../evidence/sources/official-20261211-new-scope/README.md)**等待独立 RAW/语义复核**。旧首轮与 v2 BLOCKED 历史保留，v3 原始 NO_GO 提案不改；一次性新 GO 不授权额外 HTTP、金融政策变更或生产上线。
+随后独立 CODE 接受修正源码 `33b54e2b`，root 授权全新一次性 scope，先提交 GO plan `c45c8cd3` 再执行：02:26:33–02:26:40 UTC、10 requests/10 unique、显式 returned body 3,799,638B、无 Budget poison；collector1/记录器0。六项有限文档观察、Binance PM prefix 和 SPAN generic 两项 GAP 均经[独立 RAW/语义复核](official-new-scope-ba82-independent-raw-review.md)确认，冻结数据为 `ba82d5b6`，只在声明边界内接受。旧首轮与 v2 BLOCKED 历史保留，v3 原始 NO_GO 提案不改；一次性新 GO 已消费，不授权额外 HTTP、金融政策变更或生产上线。
 
 ## 2026-11-14 原有观察（按原记录保留）
 
