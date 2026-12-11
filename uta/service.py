@@ -1292,3 +1292,9 @@ class ExchangeService:
                         "reason": "trading_halted" if halted else "ready", **self._policy_versions()}
         except (ServiceError, sqlite3.DatabaseError, LedgerError):
             return {"ready": False, "reason": "storage_or_market_unavailable"}
+
+
+# Capture the definition here, before any importing caller can extend the class.
+# Matching must not learn its native baseline from the class's later live state.
+# Keep raw descriptors (including properties), so checking never calls a getter.
+_MATCHING_NATIVE_EXCHANGE_DEFINITION = (ExchangeService, tuple(vars(ExchangeService).items()))

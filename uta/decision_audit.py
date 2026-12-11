@@ -602,3 +602,8 @@ class DecisionAudit:
                 "values": replayed, "operation": operation, "differences": differences, "matches": not differences,
                 "valuation_matches": not differences, "admission": admission,
                 "scope": "numerical valuation plus separately scoped admission predicates; no historical re-execution or live freshness claim"}
+
+
+# Retain original descriptors before matching (or a caller's extension) imports
+# this class. Identity checks must not execute arbitrary property getters.
+_MATCHING_NATIVE_AUDIT_DEFINITION = (DecisionAudit, tuple(vars(DecisionAudit).items()))

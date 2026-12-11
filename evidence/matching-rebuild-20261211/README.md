@@ -1,5 +1,7 @@
 # 本轮撮合合成证据
 
+此目录是已阻断候选 `c97e74da` 的历史作者结果。其 41 项通过未覆盖首次导入前类扩展；[独审首反例](../../docs/matching-preimport-independent-finding.md)证实旧新选择不等价。原 JSON 保留，不覆盖失败或宣称该候选可启用。后续[定义时身份修复证据](../matching-native-definition-fix-20261211/README.md)单独记录四文件运行时变化与新回归。
+
 [`synthetic-result.json`](synthetic-result.json) 是这次重建的精简公开结果，包含新环境版本、精确命令、源码 SHA-256、13 个新增用例、27 个撮合测试与 14 个独立重放测试的结果、首次失败与修正历史，以及私有原始日志/SQL trace/完整合成数据库状态的文件摘要。
 
 执行来源必须区分：

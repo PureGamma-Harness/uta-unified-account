@@ -1,0 +1,385 @@
+{
+  "schema": "matching-native-definition-fix-local-result-v1",
+  "status": "AUTHOR_FIX_PENDING_INDEPENDENT_REVIEW",
+  "base_public_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "blocked_candidate": "c97e74dae74c81e4ab841be34a7a1fec26860e85",
+  "preserved_independent_evidence_ancestor": "2b82bc3eae905733fbbfe669a6caf35e2d5fe056",
+  "blocked_first_result": {
+    "path": "evidence/reviews/matching-rebuild-independent/c97e74da-first-preimport/first-result.json",
+    "sha256": "1bee137f3421da162788f3e9b4fe013274cc1d498e85c2fb5868fc9ebcd10fd5",
+    "old_scan_confirmed": 2,
+    "blocked_snapshot_confirmed": 1,
+    "both_verify_and_reconcile_passed": true,
+    "meaning": "the earlier 41 passing tests did not prove first-import extension compatibility; this failed candidate remains blocked"
+  },
+  "fix": "capture original whole class namespace/raw descriptors in each defining module; compare keys/identities and instance shadows without getattr; derive clock code from original saved constructor",
+  "execution_provenance": {
+    "head_at_execution": "2b82bc3eae905733fbbfe669a6caf35e2d5fe056",
+    "working_tree_dirty": true,
+    "source_sha256": {
+      "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+      "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+      "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+      "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+      "tests/test_matching_preimport.py": "55b12504b9bf7b935e3ad141f26418c14a526d93900a7cc35935904235965bfb",
+      "tests/fixtures/matching_preimport_case.py": "91344ca84e1493b48f416fdcc4b8fc0b4f2f58ab03ac5f11bbc0a28bbc7b5bff",
+      "tests/test_matching_snapshot.py": "00453ac9ac4b3221b29ea1564670aaa03ec1eac715c5cf4d2f22c11e252b9f38",
+      "tests/fixtures/matching_scan_reference.py": "9bf026402ee2cf3b69d62fc49564350b2634548084d7aec80729ce4db0d96a56"
+    },
+    "note": "commands ran before the author fix commit on dirty source identified by these hashes; no claim that these executions ran at a later commit SHA"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "sqlite": "3.53.1"
+  },
+  "first_new_regression_run": {
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_matching_preimport.py",
+      "-v"
+    ],
+    "head_before": "2b82bc3eae905733fbbfe669a6caf35e2d5fe056",
+    "working_tree_dirty": true,
+    "started_utc": "2026-12-11T01:08:39.666442+00:00",
+    "source_sha256": {
+      "uta/matching.py": "061c51efeca07fdc85199714a0c1536323137e3d0b019bf2b082ac799eae5729",
+      "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+      "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+      "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+      "tests/test_matching_preimport.py": "55b12504b9bf7b935e3ad141f26418c14a526d93900a7cc35935904235965bfb",
+      "tests/fixtures/matching_preimport_case.py": "91344ca84e1493b48f416fdcc4b8fc0b4f2f58ab03ac5f11bbc0a28bbc7b5bff"
+    },
+    "returncode": 0,
+    "finished_utc": "2026-12-11T01:08:41.274354+00:00"
+  },
+  "targeted_verification": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching*.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T01:09:50.578347+00:00",
+      "finished_utc": "2026-12-11T01:09:54.354475+00:00",
+      "returncode": 0,
+      "tests": 33,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8717edd7e786e3bd62e79e67bbf50918ef9490ee1fd3195accd0482737541d75"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reconciliation.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T01:09:54.354665+00:00",
+      "finished_utc": "2026-12-11T01:09:55.039338+00:00",
+      "returncode": 0,
+      "tests": 14,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d11281300139b73c3b82a6811c997de1f9c805cbbd377ad36b8681113312bbd5"
+    }
+  ],
+  "results": {
+    "new_fresh_interpreter_tests": 6,
+    "matching_tests_including_new_regressions": 33,
+    "reconciliation_tests": 14,
+    "targeted_total": 47,
+    "new_regression_initial_run_passed": true,
+    "fullsuite_executed": false,
+    "benchmark_executed": false,
+    "production_approved": false,
+    "independent_re_review": "pending"
+  },
+  "fresh_class_fill_artifact": {
+    "final_complete_states_equal": true,
+    "initial_complete_states_equal": true,
+    "results_equal": true,
+    "runs": [
+      {
+        "after_sha256": "12c8e8bce9cb7c6c60b9dd59a76346c66445ade614166aad56dd71e81ab574cc",
+        "before_sha256": "749b510e8ec5ab95df9960f2ce5531b4c73666bcb8aaa3d913b92b3a40db2401",
+        "name": "scan",
+        "reconcile_status": "passed",
+        "result": {
+          "attempts": 2,
+          "batch_exhausted": false,
+          "blocked": [],
+          "cancelled_orders": [],
+          "confirmed_trades": 2,
+          "market_version": 1,
+          "symbol": "BTC-PERP",
+          "trades": [
+            {
+              "buy_account_id": "alice",
+              "buy_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:b",
+              "buy_filled_before": "0",
+              "buy_order_id": "bid",
+              "buy_version": 3,
+              "created_at": "2026-12-11T00:00:00+00:00",
+              "market_version": 1,
+              "price": "100",
+              "quantity": "1",
+              "sell_account_id": "bob",
+              "sell_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:s",
+              "sell_filled_before": "0",
+              "sell_order_id": "first-ask",
+              "sell_version": 3,
+              "sequence": 1,
+              "symbol": "BTC-PERP",
+              "trade_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431"
+            },
+            {
+              "buy_account_id": "alice",
+              "buy_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:b",
+              "buy_filled_before": "1",
+              "buy_order_id": "bid",
+              "buy_version": 4,
+              "created_at": "2026-12-11T00:00:00+00:00",
+              "market_version": 1,
+              "price": "100",
+              "quantity": "1",
+              "sell_account_id": "carol",
+              "sell_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:s",
+              "sell_filled_before": "0",
+              "sell_order_id": "new-ask",
+              "sell_version": 3,
+              "sequence": 2,
+              "symbol": "BTC-PERP",
+              "trade_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d"
+            }
+          ]
+        },
+        "snapshot_supported": false,
+        "verification": {
+          "ledger_events": 7,
+          "matches": 2,
+          "paired_fills": 4,
+          "unpaired_fills": 0
+        }
+      },
+      {
+        "after_sha256": "12c8e8bce9cb7c6c60b9dd59a76346c66445ade614166aad56dd71e81ab574cc",
+        "before_sha256": "749b510e8ec5ab95df9960f2ce5531b4c73666bcb8aaa3d913b92b3a40db2401",
+        "name": "candidate",
+        "reconcile_status": "passed",
+        "result": {
+          "attempts": 2,
+          "batch_exhausted": false,
+          "blocked": [],
+          "cancelled_orders": [],
+          "confirmed_trades": 2,
+          "market_version": 1,
+          "symbol": "BTC-PERP",
+          "trades": [
+            {
+              "buy_account_id": "alice",
+              "buy_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:b",
+              "buy_filled_before": "0",
+              "buy_order_id": "bid",
+              "buy_version": 3,
+              "created_at": "2026-12-11T00:00:00+00:00",
+              "market_version": 1,
+              "price": "100",
+              "quantity": "1",
+              "sell_account_id": "bob",
+              "sell_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:s",
+              "sell_filled_before": "0",
+              "sell_order_id": "first-ask",
+              "sell_version": 3,
+              "sequence": 1,
+              "symbol": "BTC-PERP",
+              "trade_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431"
+            },
+            {
+              "buy_account_id": "alice",
+              "buy_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:b",
+              "buy_filled_before": "1",
+              "buy_order_id": "bid",
+              "buy_version": 4,
+              "created_at": "2026-12-11T00:00:00+00:00",
+              "market_version": 1,
+              "price": "100",
+              "quantity": "1",
+              "sell_account_id": "carol",
+              "sell_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:s",
+              "sell_filled_before": "0",
+              "sell_order_id": "new-ask",
+              "sell_version": 3,
+              "sequence": 2,
+              "symbol": "BTC-PERP",
+              "trade_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d"
+            }
+          ]
+        },
+        "snapshot_supported": false,
+        "verification": {
+          "ledger_events": 7,
+          "matches": 2,
+          "paired_fills": 4,
+          "unpaired_fills": 0
+        }
+      }
+    ]
+  },
+  "artifact_command": {
+    "argv": [
+      "python",
+      "tests/fixtures/matching_preimport_case.py",
+      "class-fill"
+    ],
+    "started_utc": "2026-12-11T01:11:29.818637+00:00",
+    "finished_utc": "2026-12-11T01:11:30.034745+00:00",
+    "exit_code": 0,
+    "head_at_execution": "2b82bc3eae905733fbbfe669a6caf35e2d5fe056",
+    "working_tree_dirty": true,
+    "purpose": "capture compact fresh-process state differential artifact after targeted regressions",
+    "source_sha256": {
+      "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+      "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+      "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+      "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+      "tests/test_matching_preimport.py": "55b12504b9bf7b935e3ad141f26418c14a526d93900a7cc35935904235965bfb",
+      "tests/fixtures/matching_preimport_case.py": "91344ca84e1493b48f416fdcc4b8fc0b4f2f58ab03ac5f11bbc0a28bbc7b5bff",
+      "tests/test_matching_snapshot.py": "00453ac9ac4b3221b29ea1564670aaa03ec1eac715c5cf4d2f22c11e252b9f38",
+      "tests/fixtures/matching_scan_reference.py": "9bf026402ee2cf3b69d62fc49564350b2634548084d7aec80729ce4db0d96a56"
+    }
+  },
+  "first_fix_historical_capture_note": "the first author rerun of the preserved independent script passed before a later formatting-only matching edit; its source hashes and raw result are retained separately and are not mislabeled as the final tested content",
+  "runtime_inventory": {
+    "count": 67,
+    "changed_count": 4,
+    "changed": [
+      {
+        "path": "uta/decision_audit.py",
+        "base_sha256": "0046dc943ddb1e075841e81e3c58c939c7468cfd8e0c5595c8a4d4d7ac27e514",
+        "new_sha256": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e"
+      },
+      {
+        "path": "uta/matching.py",
+        "base_sha256": "d94c31a760e17faaaea64da89ba3a181e3c48e44094a5ecf2af126515264786d",
+        "new_sha256": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff"
+      },
+      {
+        "path": "uta/service.py",
+        "base_sha256": "15a927e9feffc05d49991d5191c0aec19b1d2de30f922c13a3cb2b5dd8bc8a48",
+        "new_sha256": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d"
+      },
+      {
+        "path": "uta/storage.py",
+        "base_sha256": "0ba11910d2b4896da60024dfad785c68f27b059d1110f2df46b8023bb71b23e3",
+        "new_sha256": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813"
+      }
+    ],
+    "added": [],
+    "removed": [],
+    "full_private_inventory_sha256": "3769a44db85a9747eaa5be40608f08571d70bfa84ae1b6254af4c09588bef084",
+    "authority": "four current runtime hashes must be reviewed; old one-file inventory and financial-authority binding do not transfer"
+  },
+  "private_artifact_hashes": [
+    {
+      "name": "before-source.json",
+      "bytes": 1144,
+      "sha256": "6af39ab0199621c28d7e0c3e228b12baad3fcc802e399d3efc4908fa851504b1"
+    },
+    {
+      "name": "verification-result.json",
+      "bytes": 2221,
+      "sha256": "df2f95c9f7b7b368a08ad7dbefb3fd30bee23b1a52a681decfa0a3b06b4c97bd"
+    },
+    {
+      "name": "matching.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "matching.stderr",
+      "bytes": 5881,
+      "sha256": "8717edd7e786e3bd62e79e67bbf50918ef9490ee1fd3195accd0482737541d75"
+    },
+    {
+      "name": "reconciliation.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "reconciliation.stderr",
+      "bytes": 2657,
+      "sha256": "d11281300139b73c3b82a6811c997de1f9c805cbbd377ad36b8681113312bbd5"
+    },
+    {
+      "name": "class-fill-artifact.stdout",
+      "bytes": 3535,
+      "sha256": "4de130eb43f8a37102c7dfd13a2803447bd231f0ef9feba588494de467c46d4e"
+    },
+    {
+      "name": "class-fill-artifact.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "class-fill-artifact-command.json",
+      "bytes": 1265,
+      "sha256": "df8dd93a4b042320207b698806850ea512a44784c8a2e63f51e8c5f8eb251b0e"
+    },
+    {
+      "name": "runtime-inventory-67-four-files.json",
+      "bytes": 11421,
+      "sha256": "3769a44db85a9747eaa5be40608f08571d70bfa84ae1b6254af4c09588bef084"
+    },
+    {
+      "name": "first-command-before.json",
+      "bytes": 1033,
+      "sha256": "4f6ce430c2d9d8e3cbb0f9f69d11c44e8a1da4b47859cdba964318c9b78c5fad"
+    },
+    {
+      "name": "first-command-result.json",
+      "bytes": 1106,
+      "sha256": "b0349859b31b12d0915e9c910517915192d03d8b083e0b6b60289528d5cf06d7"
+    },
+    {
+      "name": "first-unittest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "first-unittest.stderr",
+      "bytes": 1254,
+      "sha256": "c68c87913d6b4dfbdc2932caa06e92ad98283e8d1e1e6d1332235a7ab7b25862"
+    },
+    {
+      "name": "first-result.json",
+      "bytes": 5194,
+      "sha256": "75de63c9f82bd7685e6bd519ae20dfd3ea95fee5179e099042094c5b0bbb80b7"
+    },
+    {
+      "name": "author-first-fix-provenance.json",
+      "bytes": 1451,
+      "sha256": "436c89107bdf2f0efffd2da1610af25926ca3a2a16c2d98def63dd24c0963408"
+    }
+  ],
+  "limits": [
+    "no startup, lease/PID fault, existing authority probe, actual venue or benchmark",
+    "no old manifest edits, financial authority adoption/reseal, deployment or push",
+    "prior blocked candidate and first-result evidence retained as ancestors",
+    "numeric/order/state equivalence is tested locally; independent review and authority qualification remain required"
+  ]
+}

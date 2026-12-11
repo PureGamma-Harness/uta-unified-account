@@ -15,12 +15,14 @@ from hashlib import sha256
 import json
 import sqlite3
 import time
-from types import CodeType, FunctionType, MethodType
+from types import CodeType, FunctionType
 from uuid import uuid4
 
-from .decision_audit import DecisionAudit
-from .service import ExchangeService, ServiceError, _exact, _key, _name, _text
-from .storage import Database, DurableLedger
+from .decision_audit import DecisionAudit, _MATCHING_NATIVE_AUDIT_DEFINITION
+from .service import (ExchangeService, ServiceError, _exact, _key, _name, _text,
+                      _MATCHING_NATIVE_EXCHANGE_DEFINITION)
+from .storage import (Database, DurableLedger, _MATCHING_NATIVE_DATABASE_DEFINITION,
+                      _MATCHING_NATIVE_LEDGER_DEFINITION)
 
 
 _LIVE = ("OPEN", "PARTIALLY_FILLED")
@@ -36,34 +38,30 @@ _BOOK_FIXED_FIELDS = ("book_sequence", "account_id", "order_id", "symbol", "quan
                       "limit_price", "reduce_only", "created_at")
 
 
-def _native_bindings(cls):
-    return tuple((name, getattr(cls, name), type(value) is staticmethod)
-                 for name, value in vars(cls).items()
-                 if type(value) in (FunctionType, staticmethod))
-
-
-_BOOK_SERVICE_BINDINGS = _native_bindings(ExchangeService)
-_BOOK_DATABASE_BINDINGS = _native_bindings(Database)
-_BOOK_LEDGER_BINDINGS = _native_bindings(DurableLedger)
-_BOOK_AUDIT_BINDINGS = _native_bindings(DecisionAudit)
-_BOOK_CLOCK_CODES = tuple(value for value in ExchangeService.__init__.__code__.co_consts
+_BOOK_SERVICE_BINDINGS = _MATCHING_NATIVE_EXCHANGE_DEFINITION
+_BOOK_DATABASE_BINDINGS = _MATCHING_NATIVE_DATABASE_DEFINITION
+_BOOK_LEDGER_BINDINGS = _MATCHING_NATIVE_LEDGER_DEFINITION
+_BOOK_AUDIT_BINDINGS = _MATCHING_NATIVE_AUDIT_DEFINITION
+_BOOK_NATIVE_CONSTRUCTOR = dict(_BOOK_SERVICE_BINDINGS[1])["__init__"]
+_BOOK_CLOCK_CODES = tuple(value for value in _BOOK_NATIVE_CONSTRUCTOR.__code__.co_consts
                          if type(value) is CodeType and value.co_name == "<lambda>"
                          and value.co_names == ("datetime", "now", "timezone", "utc")
                          and not value.co_freevars)
 
 
 def _has_native_bindings(instance, cls, bindings):
-    if type(instance) is not cls:
+    original_class, descriptors = bindings
+    if cls is not original_class or type(instance) is not original_class:
         return False
-    for name, original, static in bindings:
-        current = getattr(instance, name)
-        if static:
-            if current is not original:
-                return False
-        elif (type(current) is not MethodType or current.__self__ is not instance
-              or current.__func__ is not original):
-            return False
-    return True
+    current = vars(original_class)
+    if len(current) != len(descriptors):
+        return False
+    if any(name not in current or current[name] is not original for name, original in descriptors):
+        return False
+    # Inspect instance overrides without attribute lookup: property getters and
+    # custom descriptors must not execute merely to decide selection eligibility.
+    attributes = vars(instance)
+    return not any(name in attributes for name, _ in descriptors)
 
 
 def _snapshot_supported(matcher):
@@ -92,7 +90,7 @@ def _snapshot_supported(matcher):
         return False
     clock = exchange.clock
     return (type(clock) is FunctionType and any(clock.__code__ is code for code in _BOOK_CLOCK_CODES)
-            and clock.__globals__ is ExchangeService.__init__.__globals__
+            and clock.__globals__ is _BOOK_NATIVE_CONSTRUCTOR.__globals__
             and clock.__closure__ is None and clock.__defaults__ is None
             and clock.__kwdefaults__ is None and exchange.database._fence_clock_ns is None)
 
@@ -422,7 +420,7 @@ class Matcher:
                     "ledger_events": ledger_events}
 
 
-_BOOK_MATCHER_BINDINGS = _native_bindings(Matcher)
+_BOOK_MATCHER_BINDINGS = (Matcher, tuple(vars(Matcher).items()))
 
 
 def main(argv: list[str] | None = None) -> int:

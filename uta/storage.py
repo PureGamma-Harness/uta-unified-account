@@ -554,3 +554,9 @@ class DurableLedger:
             if stored != projected:
                 raise LedgerError("materialized balances differ from journal replay")
             return len(rows)
+
+
+# Definition-time identities for matching's conservative scan fallback. These
+# include every raw class descriptor and cannot be recaptured by a later import.
+_MATCHING_NATIVE_DATABASE_DEFINITION = (Database, tuple(vars(Database).items()))
+_MATCHING_NATIVE_LEDGER_DEFINITION = (DurableLedger, tuple(vars(DurableLedger).items()))

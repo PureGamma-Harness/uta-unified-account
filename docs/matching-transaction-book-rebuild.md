@@ -4,15 +4,17 @@
 
 先前未推送的 `63b3a3a1` 源码与私有证据在环境更换后丢失。本轮没有继承旧测试数量或旧查询次数，没有修改旧 sealed manifest，也没有自动 adopt、reseal 或启用旧 financial authority。
 
+首个候选 `c97e74da` 已被[独审导入前扩展反例](matching-preimport-independent-finding.md)阻断：其导入时原生身份采样会误认事先替换的服务类方法，漏掉扩展新增订单；原 41 项通过不足以证明扩展兼容。首失败与该候选保留在祖先提交。当前修复改为定义时身份记录，新增 fresh interpreter 回归，结果与来源另见[修复证据](../evidence/matching-native-definition-fix-20261211/README.md)，须再次独审。
+
 ## 选择与扩展边界
 
 原生路径在已经取得 `BEGIN IMMEDIATE` 写锁后读取一次盘口，使用 Fraction 价格和权威 rowid 排序，双侧 deque 仅存身份及不可变字段。每次候选通过复合主键重读。终态/零剩余量直接出队；rowid、账户、订单、symbol、原数量、限价、reduce-only、created_at 改变、候选消失或剩余量增加/反向时 fail closed。没有 SQLite 浮点、REAL、NUMERIC 排价，也没有跨事务盘口缓存。
 
 原生 `_apply_fill` 只更新既有订单累计量、状态与费用，并可能通过 `_invalidate_reductions` 取消 sibling 订单。队列不绕过 `_apply_fill`，两侧的实时风险授权、maker 价、成交 ID、保存点、整批异常回滚、分录和事件代码保持原路径。
 
-只有 exact `Matcher`、`ExchangeService`、`Database`、`DurableLedger` 及可选 `DecisionAudit` 的原生函数/staticmethod 绑定、同一 database authority、默认 clock、无配置产品/组合模型、无自定义 fence clock 才使用队列。与旧实验相比，当前版本检查这些类的全部函数绑定，覆盖当前新增的服务函数。子类、实例/类方法替换、自定义 clock、配置 Cross 模型等全部使用旧 scan 路径，不抛新增的 unsupported 错误。没有新增公开参数或 CLI 选项。
+只有 exact `Matcher`、`ExchangeService`、`Database`、`DurableLedger` 及可选 `DecisionAudit` 的原生类定义、同一 database authority、默认 clock、无配置产品/组合模型、无自定义 fence clock 才使用队列。每个模块在其类定义完成时保存整个原始 namespace 的键与 raw descriptor 身份；matching 不再把首次导入时的可变类现态当作原生。修改/新增/删除类属性、替换方法或 property、实例覆盖、子类、自定义 clock、配置 Cross 模型均使用旧 scan 路径。检查只读类 namespace 与实例字典，不执行 property getter；clock code 从保存的原始构造器提取，因此导入前非 function 构造器替换也不会造成 matching 导入期 `__code__` 错误。没有新增公开参数或 CLI 选项。
 
-这是受信任 Python 进程内的原生调用图兼容边界，不是 Python 沙箱。任意同进程全局 monkeypatch、可变 SQL 回调或自定义触发器在结算中插单/改价不属于 native 路径的支持范围；这与旧 snapshot 实验的闭包限制一致。增加原生 amend/insert 功能时必须重新审查选择契约。
+定义时身份记录用于保持公开类/实例扩展的 scan 兼容，包括首次导入 matching 之前安装的扩展。它不是 Python 沙箱；直接篡改私有身份记录、替换模块级外部函数、可变 SQL 回调或自定义触发器在结算中插单/改价不属于 native 路径的支持范围。增加原生 amend/insert 功能时必须重新审查选择契约。
 
 ## 本轮验证
 
@@ -27,12 +29,14 @@ python -m unittest discover -s tests -p 'test_matching*.py' -v
 python -m unittest discover -s tests -p 'test_reconciliation.py' -v
 ```
 
-可公开的精简结果、命令、源码摘要与首次结果历史见 [本轮合成证据](../evidence/matching-rebuild-20261211/README.md)。首次原始失败、完整数据库状态及 SQL trace 保存在当前环境本轮独立的私有证据目录；公开 JSON 记录其摘要，不复制私有绝对路径或完整数据库。这些作者证据不替代独立审查或长期存储。
+首次重建的历史结果、命令与源码摘要见 [原候选合成证据](../evidence/matching-rebuild-20261211/README.md)；该候选已被导入前反例阻断，不能凭其测试通过启用。定义时身份修复的 fresh interpreter 回归与后续正常合成验证单独保存在 [修复证据](../evidence/matching-native-definition-fix-20261211/README.md)。首次原始失败、完整数据库状态及 SQL trace 的摘要均保留，不复制私有绝对路径或覆盖旧失败。这些作者证据不替代独立审查或长期存储。
 
 ## 部署兼容与回滚
 
-只改变 `uta/matching.py` 这一运行时文件；运行时 inventory 仍为 `uta/` 的 67 个受跟踪文件（66 个 Python 文件及 dashboard），没有增删运行时文件。新 inventory 必须记录修改后的 matching hash，并重新绑定整个当前 source tree；本轮独立目录记录 67 文件的新摘要，旧 inventory/旧 financial binding 不可自动继承。
+当前源代码相对于公开基线改变四个运行时文件：`uta/matching.py`、`uta/service.py`、`uta/storage.py`、`uta/decision_audit.py`。后三个模块增加定义时身份记录，避免 matching 首次导入前扩展被采为原生。运行时 inventory 仍为 `uta/` 的 67 个受跟踪文件（66 个 Python 文件及 dashboard），没有增删运行时文件。新 inventory 必须记录四个新 hash，并重新核验整个当前 source tree；旧候选的“仅 matching 一个文件改变”只属于旧证据，不能套用当前修复。
+
+service/storage/decision_audit 的源摘要参与审计 engine/artifact 与 authority 绑定。虽然没有数据/schema 迁移，也不能据此自动复用旧 financial capability、seal 或历史 engine 身份；新 source 必须独立审查并按既有交接规则重新核验，历史记录继续绑定其原始 artifact。当前修复不自动采用、重封或部署旧 authority。
 
 API、CLI、数据库 schema、事件类型、journal 格式、撮合回执和版本号均未改变。已配置 Cross 或使用扩展回调的部署保持 scan 行为，因此不应把原生选择查询的减少外推到该部署。此作者提交没有部署、启动 actor 或更改真实 venue 连接，也没有查询/操作旧受保护 actor 或 H1 authority 数据库。
 
-回滚软件前停写并保留一致数据库备份、当前 source 与 inventory，按既有 writer fencing/交接程序核验写入者唯一性；恢复基线 `03741af` 或该变更的正常反向提交即可恢复扫描选择，无数据库降级步骤。禁止删除已提交 fills、matches、journals 或事件来回滚财务结果。本轮只交作者提交和验证证据，由独立组审查后再决定 PR 与部署。
+回滚软件前停写并保留一致数据库备份、当前 source 与 inventory，按既有 writer fencing/交接程序核验写入者唯一性；恢复基线 `03741af` 的扫描版本或相应完整变更反向提交，无数据库降级步骤。不要把已阻断的 `c97e74da` 作为已修复回滚目标。禁止删除已提交 fills、matches、journals 或事件来回滚财务结果。本轮只交作者提交和验证证据，由独立组审查后再决定 PR 与部署。
