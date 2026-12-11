@@ -1,0 +1,66 @@
+{
+  "source": "d9aaac9942ccae40091cb9c216cf5cc490fe9587",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 4024182526
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reconciliation.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 615375930
+    }
+  ],
+  "sources_unchanged": true,
+  "after_pins": {
+    "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+    "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+    "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+    "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+    "uta/credit_artifact.py": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f"
+  },
+  "outputs": {
+    "1.stderr": {
+      "bytes": 2657,
+      "sha256": "9dccda214ad65c7d548c6fa563d7e5d76cce942f1310abd6e872ba72a0c1dedb"
+    },
+    "1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "0.stderr": {
+      "bytes": 7167,
+      "sha256": "eb9dbe4e2fae94d5c29de42cd60d301d413d60c3be248e892b3d14e1246b81db"
+    },
+    "0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "First unified final-source matching/artifact39 and reconciliation14 tests; no benchmark or production qualification",
+  "command_spelling": "python denotes the actual Python3.12.14 executable; exact original result bytes retained privately with the recorded hash",
+  "original_result_sha256": "f5d12e8c921d3647ca6b31696a579861f6233c0a95f67873b9ac172b3da4fe1e"
+}

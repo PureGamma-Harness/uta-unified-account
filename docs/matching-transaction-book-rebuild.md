@@ -46,3 +46,20 @@ decision artifact 仍保存全部 66 个 Python 源码摘要，但其 loaded-eng
 API、CLI、数据库 schema、事件类型、journal 格式、撮合回执和版本号均未改变。已配置 Cross 或使用扩展回调的部署保持 scan 行为，因此不应把原生选择查询的减少外推到该部署。此作者提交没有部署、启动 actor 或更改真实 venue 连接，也没有查询/操作旧受保护 actor 或 H1 authority 数据库。
 
 回滚软件前停写并保留一致数据库备份、当前 source 与 inventory，按既有 writer fencing/交接程序核验写入者唯一性；恢复基线 `03741af` 的扫描版本或相应完整变更反向提交，无数据库降级步骤。不要把已阻断的 `c97e74da` 作为已修复回滚目标。禁止删除已提交 fills、matches、journals 或事件来回滚财务结果。本轮只交作者提交和验证证据，由独立组审查后再决定 PR 与部署。
+
+## 独立闭合与最终源码统一回归
+
+独立审查 `d9aaac99` 关闭了两轮阻断，旧反例与 artifact build 首失败仍为
+祖先。`1e41bd4f` 的47项撮合相关验证、`aeed6cde` 的33项artifact/兼容验证
+按源码分开记录，不互相覆盖；五个runtime的新身份和有限支持范围均在
+[最终独审](matching-rebuild-final-independent-review.md)中核定。
+
+由于最后又改变credit serializer，随后对最终审查源码 `d9aaac99` 进行了
+一次统一正常回归：39项 `test_matching*.py`（含artifact新测试）和14项
+reconciliation全部通过，五个runtime源码hash前后相同。该独立后续运行
+的[命令、完整输出和结果](../evidence/matching-final-regression-20261211/result.json)
+与较早两轮分别保留。它验证当前结算/产物组合，不新增吞吐量或模式资格。
+
+本交付仍是工程Draft；首次远端CI另记，近期仓库有未启动的billing锁定
+记录。原生查询减少不能推广到configured Cross或sharded扫描回退路径，
+不能据此宣称10,000/s、长稳、复制恢复或真实资金上线。
