@@ -1,0 +1,126 @@
+{
+  "scope": {
+    "label": "startup-fixture",
+    "pr": 74,
+    "sha": "51a93fb3b85faee49da86f03da320c94b4f12a9a"
+  },
+  "items": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "startup-fixture",
+        "key": "pr",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/74",
+            "number": 74,
+            "state": "open",
+            "merged": false,
+            "mergeable": true,
+            "draft": true,
+            "body": "原 PR65 正例使用400ms真实 lease，但公开失败日志中 writer 退出区间约300ms，renew_return 到 lease_expired 约511ms。该观察不足以区分 COMMIT、关闭连接或调度原因；运行时到期拒绝应保留。\n\n本改动仅为测试准备：协调 writer 正例从首次 acquire 起使用线程安全的受控整数纳秒 clock；真实 SQLite 持锁、keeper thread、80ms pause、400ms TTL、约33ms busy timeout和全部断言保留。增加精确到期边界，仍由原守卫拒绝并回滚。原 native-clock 550ms expiry 和 producer真实BUSY负例的测试体字节不变。其他 fixture 默认 clock=None；real gate/startup deadline/等待和清理预算仍生效，未承诺任意停顿下成功。\n\n源码72e86c1ef2e3a81cb67e478bed8b549f81c10fab，独立评审3983fab1aea32a94ef739579a48c8cfa4c803be9。授权的普通 unittest 两组首次21项全部通过（Python3.12.14、零失败/错误/跳过），精确命令、输出和限制在 docs/reviews/startup-ordering-72e86c1-independent.md。发布头51a93fb3b85faee49da86f03da320c94b4f12a9a / tree f5cd14637b802b56df53381f92c0751d1f8742d5。首次远端结果待记录，近期 CI 有账户 billing lock 导致未启动的实证，未继承远端通过结论。\n\n所有 uta blob 与03741基线一致；无数据库、运行代码身份、权限、金融配置或生产lease规则变化。部署/回滚仅增加或撤回测试/说明，原经济历史不变。规则追溯 STARTUP-TEST-CLOCK-001，说明 docs/startup-ordering-test-clock.md。\n\n生产、物理lease SLO、持续容量及真实资金批准继续 NO_GO。",
+            "title": "Isolate startup writer ordering tests from fixture lease time",
+            "base": "delivery/funding-hold-v3-independent",
+            "base_sha": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+            "head": "delivery/startup-ordering-clock-fixture",
+            "head_sha": "51a93fb3b85faee49da86f03da320c94b4f12a9a",
+            "head_repo_id": 1457814529,
+            "head_repo_full_name": "PureGamma-Harness/uta-unified-account",
+            "merge_commit_sha": "7194289ae0e94baf36ac286dfcf7a8ea365a8780",
+            "user": {
+              "login": "PureGammaChris",
+              "name": "PureGammaChris",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/48395094?v=4",
+              "id": 48395094
+            },
+            "requested_reviewers": null,
+            "requested_team_reviewers": null,
+            "diff": null,
+            "comments": null,
+            "created_at": "2026-12-11T01:24:35Z",
+            "updated_at": "2026-12-11T01:24:35Z",
+            "closed_at": null,
+            "merged_at": null,
+            "commits": 3,
+            "changed_files": 11,
+            "additions": 398,
+            "deletions": 5,
+            "display_url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/74",
+            "display_title": "Isolate startup writer ordering tests from fixture lease time"
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.349Z"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "startup-fixture",
+        "key": "push",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "workflow_runs": [
+              {
+                "id": 48689817222,
+                "name": "Verify exchange foundation",
+                "status": "completed",
+                "conclusion": "failure",
+                "run_number": 335,
+                "jobs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689817222/jobs",
+                "logs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689817222/logs",
+                "workflow_id": 418343148
+              }
+            ]
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.243Z"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "startup-fixture",
+        "key": "pull_request",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "workflow_runs": [
+              {
+                "id": 48689897490,
+                "name": "Verify exchange foundation",
+                "status": "completed",
+                "conclusion": "failure",
+                "run_number": 336,
+                "jobs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689897490/jobs",
+                "logs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689897490/logs",
+                "workflow_id": 418343148
+              }
+            ]
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.316Z"
+      }
+    }
+  ]
+}
