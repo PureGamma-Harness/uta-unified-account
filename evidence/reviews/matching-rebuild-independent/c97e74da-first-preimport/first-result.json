@@ -1,0 +1,118 @@
+{
+  "final_complete_states_equal": false,
+  "initial_complete_states_equal": true,
+  "manual_expectation": "class override must select scan and observe newly admitted sell",
+  "manual_expected_confirmed_trades": 2,
+  "matching_source_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63",
+  "production_approved": false,
+  "result_equal": false,
+  "runs": [
+    {
+      "after_sha256": "12c8e8bce9cb7c6c60b9dd59a76346c66445ade614166aad56dd71e81ab574cc",
+      "before_sha256": "749b510e8ec5ab95df9960f2ce5531b4c73666bcb8aaa3d913b92b3a40db2401",
+      "name": "scan",
+      "reconcile_status": "passed",
+      "result": {
+        "attempts": 2,
+        "batch_exhausted": false,
+        "blocked": [],
+        "cancelled_orders": [],
+        "confirmed_trades": 2,
+        "market_version": 1,
+        "symbol": "BTC-PERP",
+        "trades": [
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:b",
+            "buy_filled_before": "0",
+            "buy_order_id": "bid",
+            "buy_version": 3,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "100",
+            "quantity": "1",
+            "sell_account_id": "bob",
+            "sell_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "first-ask",
+            "sell_version": 3,
+            "sequence": 1,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431"
+          },
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:b",
+            "buy_filled_before": "1",
+            "buy_order_id": "bid",
+            "buy_version": 4,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "100",
+            "quantity": "1",
+            "sell_account_id": "carol",
+            "sell_fill_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "new-ask",
+            "sell_version": 3,
+            "sequence": 2,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:5a57d121fb611eba0cfe4f1ff3b32bf4170fa7186de028d58febe4673e6cb75d"
+          }
+        ]
+      },
+      "snapshot_eligible": false,
+      "verify": {
+        "ledger_events": 7,
+        "matches": 2,
+        "paired_fills": 4,
+        "unpaired_fills": 0
+      }
+    },
+    {
+      "after_sha256": "4923df925aed765911c8561ed668131edd0a2cf5e3a04252ac5425e3ab4cf165",
+      "before_sha256": "749b510e8ec5ab95df9960f2ce5531b4c73666bcb8aaa3d913b92b3a40db2401",
+      "name": "candidate",
+      "reconcile_status": "passed",
+      "result": {
+        "attempts": 1,
+        "batch_exhausted": false,
+        "blocked": [],
+        "cancelled_orders": [],
+        "confirmed_trades": 1,
+        "market_version": 1,
+        "symbol": "BTC-PERP",
+        "trades": [
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:b",
+            "buy_filled_before": "0",
+            "buy_order_id": "bid",
+            "buy_version": 3,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "100",
+            "quantity": "1",
+            "sell_account_id": "bob",
+            "sell_fill_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "first-ask",
+            "sell_version": 3,
+            "sequence": 1,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:9e6dcb4bec24aab435c942b26bb38b65b44d468c1df0be9291388177aacfb431"
+          }
+        ]
+      },
+      "snapshot_eligible": true,
+      "verify": {
+        "ledger_events": 5,
+        "matches": 1,
+        "paired_fills": 2,
+        "unpaired_fills": 0
+      }
+    }
+  ],
+  "scope": "first-import class extension; private temporary synthetic SQLite twins",
+  "source_commit": "c97e74dae74c81e4ab841be34a7a1fec26860e85"
+}
