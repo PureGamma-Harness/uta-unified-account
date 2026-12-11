@@ -40,13 +40,17 @@
 
 ## 新 collector 提案：NO_GO，没有新 HTTP
 
-[新源码](../evidence/sources/official-20261211-v2-proposed/collector_v2.py) 和 [同 8 目标的新计划提案](../evidence/sources/official-20261211-v2-proposed/request-plan-proposed.json) 仅供独立静态审查。提案的 `execution_status=NO_GO`、`network_authorized=false`，入口在创建 opener 或输出目录前拒绝；须由 root 与独立组审查后另建授权 scope，不能原地改写此提案或首轮材料。
+原 v2 候选 `b033c7f9` 已由[独立审查](official-collector-b033-independent-code-review.md)判 **BLOCKED**：标准库 `read1` 可在 Content-Length 未满足时返回空值，被误判全文；计数契约异常后，共享 Budget 未阻止下一目标继续 open/read。原 v2 源码、NO_GO 计划及 19-PASS 作者日志原样保留，它们未发现这两项问题，不能当作 v2 验收。
+
+[v3 新源码](../evidence/sources/official-20261211-v3-proposed/collector_v3.py) 和 [同 8 目标的新计划提案](../evidence/sources/official-20261211-v3-proposed/request-plan-proposed.json) 仅供独立静态审查。提案的 `execution_status=NO_GO`、`network_authorized=false`，入口在创建 opener 或输出目录前拒绝；须由 root 与独立组审查后另建授权 scope，不能原地改写此提案或首轮材料。
 
 新实现覆写 301/302/303/307/308 handler，直接返回当前响应。manual redirect 关闭中间响应而不读正文，下一次请求单独记账；不经过原 handler 的隐式 drain。上限为 8 个目标、**总请求和 unique URL 各最多 10**、每目标最多 3 次重定向、终端每页 2MiB、显式终端读取总计 16MiB、零重试。仅三个官方主机的 HTTPS 文档路径；保留默认 TLS 验证与系统 proxy，不新增客户认证、Cookie handler 或客户 API 调用，不读取或记录 proxy 值。
 
 计数只覆盖显式 `HTTPResponse.read1(n)` 返回的 body bytes，迟返数据先计数再判超时。它不覆盖 OS、wire、TLS、HTTP header/parser 缓冲区的全层 bytes。每目标在首次请求前建立绝对 monotonic 30 秒逻辑 deadline，open/read/close 前后检查并禁止继续推进；传给 socket 的 remaining timeout 不能中断已在执行的 native call，**不证明硬 wall-time deadline**。未知 transport、编码、类型、HTTP 错误、正文到顶或超时均保留 GAP。
 
-[19 项惰性合成测试原始输出](../evidence/sources/official-20261211-v2-proposed/offline-tests.stderr.txt) 全部通过，包括万亿字节虚拟中间正文绝不读取、默认 handler 不会先 read、重复 URL 仍消耗 request budget、终端/总量最后一次 bounded read、跨重定向绝对 deadline、迟返记账与 NO_GO 入口。测试使用内存 fake opener/clock，禁止 socket connection，没有 HTTP server 或真实网络执行。它们验证控制逻辑，不构成 native 总时限或 wire byte cap 证明。
+v3 仅接受 exact stdlib `HTTPResponse`，先核对 Content-Length、chunked 或 close-delimited framing；EOF 后还须满足已知长度和 parser 完成状态，不能仅凭空返回称全文。未知 transport/framing、read 异常、未知返回类型或 oversized 返回会 poison 共享 Budget，后续目标在 open/read 前拒绝；超长返回的已知实际 bytes 仍先记账。正文完整性不自动关闭 generic 页面等内容缺口。
+
+[25 项离线测试原始输出](../evidence/sources/official-20261211-v3-proposed/offline-tests.stderr.txt) 全部通过，覆盖真实 stdlib HTTPResponse + BytesIO 的三类完整 framing、Content-Length 提前 EOF、chunked 截断，以及 poison 后第二目标零 open/read；同时保留 redirect、计数、deadline 与 NO_GO 断言。首轮新 fixture 缺 flush 导致的三项失败日志另保留，修正 test stream 后通过。没有 HTTP server 或真实网络执行；这些测试不构成 native 总时限或 wire byte cap 证明。
 
 ## 原文保管、撤回与回退
 
