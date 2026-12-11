@@ -313,7 +313,9 @@ def phase_work(stage, root, directory, plan):
                     exchange.submit_order(account, "order-" + str(index), "BTC-PERP", quantity, D(100))
                     data_bound(root, plan)
             result["wall_setup_ns"] = perf_counter_ns() - started
+            quote_started = perf_counter_ns()
             observed = quote(exchange, api)
+            result["quote_before_profile_wall_ns"] = perf_counter_ns() - quote_started
             profile = Profile(directory, "service-risk.prof")
             for index in range(64):
                 risk = profile.call(str(index), exchange.risk, "buyer" if index % 2 == 0 else "seller")
@@ -327,7 +329,9 @@ def phase_work(stage, root, directory, plan):
             exchange = exchange_at(root/"matching.sqlite3", api)
             matcher = api["Matcher"](exchange, initialize=False)
             result["sqlite"] = settings(exchange)
+            quote_started = perf_counter_ns()
             observed = quote(exchange, api)
+            result["quote_before_profile_wall_ns"] = perf_counter_ns() - quote_started
             result["wall_setup_ns"] = perf_counter_ns() - started
             profile = Profile(directory, "matching.prof")
             receipt = profile.call("match_once-8", matcher.match_once, "BTC-PERP", 8)
