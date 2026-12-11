@@ -41,6 +41,8 @@ stateDiagram-v2
 
 成交先按 FIFO 处理平仓和可能的新开仓，精确保存有符号入场成本，再计入实现损益与手续费。每笔成交的 `journal` 中，`user_net_usd` 的变化为实现损益减费用，对手科目分别为 `simulated_clearing` 和 `fees`；没有损益和费用时可以没有分录。全部状态、剩余量、PM 和回执一起通过账户事务提交。终态订单快照只保留最近 100 条，已提交事件与命令回执不因该清理被删除。
 
+`_trade` 的临时 `Ledger.post` 只校验一次非零分录；它返回后，账户事务仍须通过后续检查并成功 COMMIT。`JournalEvent.sequence` 与账户 `version` 不互换，内存账本也不代替 SQLite 历史。过账、事件 ID 重试及独立 `Ledger.replay` 的限制见 [内存账本与成交分录](ledger.md)。
+
 依据：[_place / _fill / _trade / _transition](../uta/simulator.py)；验证见 [test_simulator.py](../tests/test_simulator.py)、[test_server.py](../tests/test_server.py)。
 
 ## 清算选择与有界推进
@@ -105,4 +107,4 @@ python -m uta scenario --db exercise.sqlite3 --account shock-demo --shards 4
 python -m uta replay --db exercise.sqlite3 --account shock-demo --shards 4
 ```
 
-情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其边界见 [风险模型](risk-model.md)。
+情景会创建新账户；同名账户已存在时不会覆盖，需选择新账户 ID。纯内存 `LiquidationController` 的动作确认和 1.10 倍恢复缓冲不属于上述流程，其决策流程、确认时序与精确边界见 [独立清算控制器](liquidation-controller.md)。

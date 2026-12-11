@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal as D, Inexact, ROUND_UP, localcontext
+from decimal import Decimal as D, Inexact, Rounded, ROUND_UP, Subnormal, Underflow, localcontext
 
 from uta.liquidation import LiquidationController, PositionReduction, TimedRisk
 from uta.reservations import ReservationBook
@@ -19,6 +19,24 @@ class DecimalContextTests(unittest.TestCase):
             self.assertEqual(book.snapshot().available, D("899.876544"))
             book.release("order", expected_version=1)
             self.assertEqual(book.snapshot().available, D("1000"))
+
+    def test_reservation_operations_preserve_caller_context_and_flags(self):
+        with localcontext() as ctx:
+            ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax = 2, ROUND_UP, -1, 1
+            for signal in (Inexact, Rounded, Subnormal, Underflow):
+                ctx.traps[signal] = True
+            ctx.clear_flags()
+            ctx.flags[Inexact] = True
+            before = (ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax,
+                      dict(ctx.traps), dict(ctx.flags))
+            book = ReservationBook(D("1000"))
+            book.reserve("order", D("100.123456"), expected_version=0)
+            self.assertEqual(book.snapshot().available, D("899.876544"))
+            book.update_capacity(D("1200"), expected_version=1)
+            book.release("order", expected_version=2)
+            self.assertEqual(book.snapshot().available, D("1200"))
+            self.assertEqual((ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax,
+                              dict(ctx.traps), dict(ctx.flags)), before)
 
     def test_low_precision_cannot_round_position_up_and_allow_over_reduction(self):
         now = datetime(2026, 11, 14, tzinfo=timezone.utc)

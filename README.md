@@ -4,6 +4,22 @@
 
 **当前是合成数据的单节点工程验收版本，尚未通过生产验收。** 第一批产品、万笔持续吞吐、多节点容灾和真实资金启用各有独立门槛；PM、期权、反向及交割产品默认禁止启用。参见 [验收门槛](docs/acceptance-gates.md)、[差距分析](docs/gap-analysis.md) 和 [产品矩阵](docs/product-support.md)。
 
+主要开发来源为 [PureGamma-Harness/uta-unified-account](https://github.com/PureGamma-Harness/uta-unified-account)。个人仓库现为 [PureGammaChris/uta-unified-account](https://github.com/PureGammaChris/uta-unified-account)（旧路径 `xxxxxwater/uta-unified-account`），保留独立分支；仓库身份核对与变更流转见 [贡献约定](CONTRIBUTING.md#仓库与变更流转)。
+
+## 阅读导航
+
+| 文档 | 解决的问题 |
+| --- | --- |
+| [事务与分片架构](docs/architecture.md) | 模块依赖、账户事务、版本与回执如何一起提交 |
+| [关键业务流程](docs/workflows.md) | 经典账户如何导入，下单和清算如何推进，重启后如何回放 |
+| [本地运行与 API](docs/simulator.md) | 命令格式、状态、错误码与重试方式 |
+| [风险模型](docs/risk-model.md) | 六场景 PM、订单预占及旧版固定费率公式的适用范围 |
+| [独立清算控制器](docs/liquidation-controller.md) | 内存动作提议、布尔标志校验、确认后的新快照与精确恢复边界 |
+| [内存账本与成交分录](docs/ledger.md) | 逐资产平衡、过账幂等、账本序号、回放限制及 SQLite 保存边界 |
+| [验证与证据](docs/verification.md) | 可复算案例、测试覆盖和未验证的边界 |
+| [性能测试](docs/performance.md) | 计算、提交、清算成交的不同计数口径 |
+| [有界预占模型](formal/README.md) | 固定容量抽象的状态转换与证明边界 |
+
 ## 已实现的工程主链路
 
 - **持久账本**：逐币双分录、精确 minor units、幂等事件、不可改流水、哈希链及独立回放。账户、订单占用、仓位、费用和 outbox 在同一 SQLite WAL/FULL 事务提交。
@@ -41,6 +57,9 @@ python formal/explore_group_commit.py
 
 `acceptance` 在临时目录使用合成资金，不访问外部账户；输出明确包含 `production_approved: false`。完整测试包含真实 loopback HTTP 和子进程故障，需要运行环境允许本地 socket。
 
+`demo` 只展示独立 `LiquidationController` 的撤单建议。完整性标志仅接受原生 `True`；动作确认的 `success` 必须是原生布尔值，字符串 `"false"` 会被拒绝。确认流程、严格恢复阈值和减仓上限见 [独立清算控制器](docs/liquidation-controller.md)；该控制器没有接入 `lab` 的 SQLite 清算事务。
+
+
 安装与认证服务：
 
 ```sh
@@ -69,6 +88,8 @@ python -m uta.matching --database /var/lib/uta/exchange.sqlite3 \
 并发 main 新增的研究功能也完整保留：`python -m uta lab --db research.sqlite3` 启动本机模拟控制台，`python -m uta scenario --shards 4` 执行并重开回放，`python -m uta replay --db research.sqlite3` 验证模拟事件。研究库与认证交易库是两个不同权威，禁止混用同一路径，程序会拒绝不符的库。场景 PM 参考能力不授予生产 PM 权限；见 [研究说明](docs/research-lab.md) 和 [原口径基准复跑](docs/main-baseline-rerun.md)。
 
 ## 证据与验收
+
+本轮 public main 与 advanced 的来源、冲突、验证 scope、差距及回滚见 [2026-12-11 恢复集成](docs/main-integration-20261211.md)。
 
 独立 D1 资金费预占参考的模块边界、等待/查询区别及完整拒绝分类见 [参考契约与回归](docs/funding-hold-reference-contract.md)。该纯数据模型未连接金融执行；原首轮失败和新候选验证分别记录。
 

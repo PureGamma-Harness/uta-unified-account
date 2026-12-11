@@ -8,6 +8,20 @@
 4. 运行 `python -m unittest discover -s tests -v`、`python -m uta demo`、`python -m uta scenario --shards 4` 和 `python formal/explore_reservation.py`，与当前 CI 保持一致；在 PR 中记录结果与未验证的范围。
 5. 不提交 API 密钥、真实客户记录、私人流水或可识别账户的示例；使用合成数据。
 
+## 仓库与变更流转
+
+| 角色 | 当前仓库 | GitHub 仓库 ID |
+| --- | --- | --- |
+| 企业主仓库，主要开发来源 | [PureGamma-Harness/uta-unified-account](https://github.com/PureGamma-Harness/uta-unified-account) | `1457814529` |
+| 个人仓库，保留独立分支与可复用实现 | [PureGammaChris/uta-unified-account](https://github.com/PureGammaChris/uta-unified-account) | `1457823654` |
+
+个人仓库旧路径为 `xxxxxwater/uta-unified-account`，GitHub 已将其重定向至上表当前地址，仓库 ID 保持不变。旧地址返回重定向时，先核对当前仓库信息中的 ID、完整名称及目标分支提交，再继续读取；重定向响应不代表仓库为空或文件已丢失。
+
+1. 固定企业仓库默认分支的提交作为阅读和验证基线，先检查相关未合并 PR、评审与当前头 CI，复用已有工作。
+2. 复用个人分支前比较具体差异，并在 PR 中记录来源仓库、分支和提交 SHA。个人独立工作不自动覆盖、重置或强制同步；仓库改名也不表示两边代码已同步。
+3. 业务修复使用独立分支及对应 PR；只属于未合并实现的文档随代码留在同一 PR。自动维护不合并未经审阅的业务代码。
+4. 纯文档更新遵循目标分支规则。推送前重新读取目标头，以预期 SHA 或非强制更新防止覆盖并发提交；头部变化或冲突时重新阅读并调整。
+
 ## 文档与图表
 
 文档应反映当前源码。修改模块职责、风险规则或执行流程时，同步核对 [阅读导航](README.md)、[架构](docs/architecture.md)、[业务流程](docs/workflows.md)、[风险模型](docs/risk-model.md) 和 [验证范围](docs/verification.md)。保持中文正文与源码中的接口名称一致。
