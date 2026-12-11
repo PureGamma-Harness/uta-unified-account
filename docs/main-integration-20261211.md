@@ -50,3 +50,25 @@ Runtime tree SHA256 为 `6586867dfce973df7340df3d5a9ab93e8149014a3bfe7994b77398b
 本任务不部署服务、不执行数据迁移，也不发布或合并 GitHub PR。审阅前只在独立 worktree 运行临时合成验收。若后续经授权部署审阅环境，应使用独立目录与合成数据库，记录精确版本，按 [运维手册](operations.md) 和 [managed CLI](durable-cli.md) 的权威/认证流程初始化，保持产品和资金启用门槛。
 
 本批没有 schema 变化；资金费修复的独立边界及回退注意事项见 [历史派发截止时间](funding-historical-dispatch-deadline.md)。本轮 main merge 的源码回退点为第一父提交 `03741af89c7848e18d29f0b4848f2098d00a7d97`；保留此 merge 与证据记录，后续通过独立 revert 提交退回行为。若使用了审阅环境，先按原有排空与一致备份流程停止其自有 writer，再切换审核过的版本；不得因代码可回退而推断金融状态可直接倒退，也不得让旧版本接管新版权威库。
+
+## 集成交付验收记录
+
+完整检出后的冻结测试提交 `8af7584c0a2fb184246a492b1913c17301966bd8`
+在 Python3.12.14 / SQLite3.53.1 上完成2321项测试，零失败/错误/跳过；
+unittest正文358.796秒、runner总用时359.517099秒，二者口径分列。
+demo、四分片 scenario 和 reservation2628状态有界检查通过。
+第一稀疏检出环境的2321项、1F/7E记录永久保留，不改为通过；完整输入
+检出是明确的测试准备修正，两个环境的输入清单/摘要分别保存。
+
+代码独立审查 `d226af4c` 与 RAW 独立复核 `6675fbe1` 已合入。RAW核对
+94项manifest、原始复制件、67项runtime字节和8029项tracked身份；
+外层Python退出1与内部Git129的元数据歧义已更正，原始日志未改。
+见[RAW报告](main-integration-raw-independent-review-20261211.md)和
+[代码审查](reviews/main-integration-39d0875-independent.md)。此后提交仅为
+文档与证据，测试及运行代码仍保持该冻结源码。
+
+本批包括最新main修复与独立资金费历史deadline校验，不包含另行审查的
+队列health、撮合snapshot、startup测试clock改动。完整集成是单机合成
+工程基线，无自动迁移/真实资金启用。新远端CI及安装验证单独记录；
+近期远端CI因账户billing锁定未启动，不能把本地全套测试代为远端通过。
+分布式提交/恢复、真实产品校准、持续万笔容量和金融上线审批仍为NO_GO。
