@@ -165,6 +165,10 @@ class Database:
         with self._role_transaction("read") as connection:
             yield connection
 
+    def _read_progress_handler(self):
+        """Existing read deadline hook for temporary additional SQL budgets."""
+        return None
+
     @contextmanager
     def inbox_transaction(self) -> Iterator[sqlite3.Connection]:
         """Create/enqueue in the fixed inbox only; no terminal or financial DML."""

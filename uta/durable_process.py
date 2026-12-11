@@ -122,6 +122,9 @@ class _DiagnosticDatabase(Database):
         self._deadline = deadline
         self._identity_check = getattr(source, "_check_read_identity", None)
 
+    def _read_progress_handler(self):
+        return lambda: int(monotonic() >= self._deadline)
+
     def _connect(self):
         _diagnostic_remaining(self._deadline)
         # A raw close of this published inode would release other SQLite
@@ -141,7 +144,7 @@ class _DiagnosticDatabase(Database):
             connection.row_factory = sqlite3.Row
             # Install before Database's persistent-guard validation, not merely
             # after yielding a connection. Many small guard queries are bounded.
-            connection.set_progress_handler(lambda: int(monotonic() >= self._deadline), 1)
+            connection.set_progress_handler(self._read_progress_handler(), 1)
             connection.execute("PRAGMA query_only=ON")
             connection.execute("PRAGMA foreign_keys=ON")
             # SQLite busy handlers are per-statement; a short contention cap
