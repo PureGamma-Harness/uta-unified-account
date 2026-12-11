@@ -38,7 +38,7 @@ class OpsQueueHealthTests(unittest.TestCase):
     def submit(self):
         return self.queue.enqueue_submit("alice", "submit", "order", "X", "1", "100")
 
-    def corrupt(self, assignments):
+    def corrupt(self, assignments, *, text_bytes=False):
         # Deliberate damage of this test's new database only. Restore the exact
         # original trigger SQL so read-role integrity checks still execute.
         with closing(sqlite3.connect(self.database.path)) as connection, connection:
@@ -46,7 +46,8 @@ class OpsQueueHealthTests(unittest.TestCase):
             for name, _ in triggers:
                 connection.execute('DROP TRIGGER "' + name + '"')
             connection.execute("PRAGMA ignore_check_constraints=ON")
-            connection.execute("UPDATE uta_command_inbox SET " + ",".join(name + "=?" for name in assignments), tuple(assignments.values()))
+            connection.execute("UPDATE uta_command_inbox SET " + ",".join(
+                name + ("=CAST(? AS TEXT)" if text_bytes else "=?") for name in assignments), tuple(assignments.values()))
             for _, sql in triggers:
                 connection.execute(sql)
 
@@ -179,6 +180,19 @@ class OpsQueueHealthTests(unittest.TestCase):
         self.assertEqual(report["pending"]["status"], "UNKNOWN")
         self.assertEqual(report["pending"]["oldest"], {"status": "UNKNOWN", "sequence": None, "age_seconds": None})
         self.assertNotIn("private", json.dumps(report))
+
+    def test_invalid_utf8_metadata_is_degraded_without_python_decode_failure(self):
+        self.submit()
+        for field in ("kind", "state", "account_id", "enqueued_at", "next_attempt_at", "completed_at"):
+            with self.subTest(field=field):
+                self.corrupt({"kind": "SUBMIT_ORDER", "state": "PENDING", "account_id": "alice",
+                    "enqueued_at": self.now.isoformat(timespec="microseconds"),
+                    "next_attempt_at": None, "completed_at": None})
+                self.corrupt({field: b"\x80" + b"0" * 31}, text_bytes=True)
+                report = self.health()
+                self.assertEqual((report["status"], report["pending"]["status"]), ("DEGRADED", "UNKNOWN"))
+                self.assertTrue(report["counts"]["unknown_kind"] or report["counts"]["unknown_state"]
+                    or report["counts"]["invalid_metadata"])
 
     def test_schema_and_existing_integrity_fail_closed_503(self):
         with self.database.inbox_transaction() as connection:

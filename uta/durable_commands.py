@@ -61,20 +61,26 @@ _QUEUE_HEALTH_SQL = """WITH metadata AS (
             ('PENDING','SUCCEEDED','REJECTED','QUARANTINED')
             THEN c.state ELSE 'UNKNOWN' END AS state_bucket,
         uta_queue_health_time(CASE WHEN typeof(c.enqueued_at)='text'
-            AND length(c.enqueued_at)=32 THEN c.enqueued_at ELSE '' END) AS enqueued_us,
+            AND length(CAST(c.enqueued_at AS BLOB))=32 THEN CAST(c.enqueued_at AS BLOB) ELSE X'' END) AS enqueued_us,
         uta_queue_health_time(CASE WHEN typeof(c.next_attempt_at)='text'
-            AND length(c.next_attempt_at)=32 THEN c.next_attempt_at ELSE '' END) AS next_us,
+            AND length(CAST(c.next_attempt_at AS BLOB))=32 THEN CAST(c.next_attempt_at AS BLOB) ELSE X'' END) AS next_us,
         uta_queue_health_meta(c.sequence,
-            CASE WHEN c.account_id IS NULL OR (typeof(c.account_id)='text' AND length(c.account_id)<=128)
-                THEN c.account_id ELSE X'00' END,
-            CASE WHEN typeof(c.kind)='text' AND length(c.kind)<=32 THEN c.kind ELSE '' END,
-            CASE WHEN typeof(c.state)='text' AND length(c.state)<=32 THEN c.state ELSE '' END,
-            CASE WHEN typeof(c.enqueued_at)='text' AND length(c.enqueued_at)=32 THEN c.enqueued_at ELSE '' END,
-            CASE WHEN c.completed_at IS NULL OR (typeof(c.completed_at)='text' AND length(c.completed_at)=32)
-                THEN c.completed_at ELSE '' END,
+            CASE WHEN c.account_id IS NULL THEN NULL
+                WHEN typeof(c.account_id)='text' AND length(CAST(c.account_id AS BLOB))<=128
+                THEN CAST(c.account_id AS BLOB) ELSE X'00' END,
+            CASE WHEN typeof(c.kind)='text' AND c.kind IN
+                ('SUBMIT_ORDER','CANCEL_ORDER','PUBLISH_MARKET','SET_HALT','REPAY') THEN c.kind ELSE '' END,
+            CASE WHEN typeof(c.state)='text' AND c.state IN
+                ('PENDING','SUCCEEDED','REJECTED','QUARANTINED') THEN c.state ELSE '' END,
+            CASE WHEN typeof(c.enqueued_at)='text' AND length(CAST(c.enqueued_at AS BLOB))=32
+                THEN CAST(c.enqueued_at AS BLOB) ELSE X'' END,
+            CASE WHEN c.completed_at IS NULL THEN NULL
+                WHEN typeof(c.completed_at)='text' AND length(CAST(c.completed_at AS BLOB))=32
+                THEN CAST(c.completed_at AS BLOB) ELSE X'' END,
             CASE WHEN typeof(c.attempts)='integer' THEN c.attempts ELSE -1 END,
-            CASE WHEN c.next_attempt_at IS NULL OR (typeof(c.next_attempt_at)='text' AND length(c.next_attempt_at)=32)
-                THEN c.next_attempt_at ELSE '' END) AS valid_metadata,
+            CASE WHEN c.next_attempt_at IS NULL THEN NULL
+                WHEN typeof(c.next_attempt_at)='text' AND length(CAST(c.next_attempt_at AS BLOB))=32
+                THEN CAST(c.next_attempt_at AS BLOB) ELSE X'' END) AS valid_metadata,
         CASE WHEN c.state!='PENDING' THEN 0
             WHEN c.account_id IS NULL THEN EXISTS (
                 SELECT 1 FROM uta_command_inbox p INDEXED BY uta_command_account_pending
@@ -108,13 +114,18 @@ SELECT kind_bucket,state_bucket,COUNT(*) AS records,
     SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='UNKNOWN' THEN 1 ELSE 0 END) AS dispatch_unknown
 FROM classified GROUP BY kind_bucket,state_bucket"""
 _QUEUE_HEALTH_OLDEST_SQL = """SELECT sequence,uta_queue_health_time(CASE WHEN typeof(enqueued_at)='text'
-        AND length(enqueued_at)=32 THEN enqueued_at ELSE '' END) AS enqueued_us
+        AND length(CAST(enqueued_at AS BLOB))=32 THEN CAST(enqueued_at AS BLOB) ELSE X'' END) AS enqueued_us
     FROM uta_command_inbox INDEXED BY uta_command_pending
     WHERE state='PENDING' ORDER BY sequence LIMIT 1"""
 
 
 def _queue_health_time(value):
     """Read only bounded canonical UTC metadata; never parse customer content."""
+    if type(value) is bytes and len(value) == 32:
+        try:
+            value = value.decode("ascii")
+        except UnicodeDecodeError:
+            return None
     if type(value) is not str or len(value) != 32:
         return None
     try:
@@ -135,8 +146,10 @@ def _queue_health_metadata(sequence, account, kind, state, enqueued, completed, 
         return 0
     if kind in (SUBMIT_ORDER, CANCEL_ORDER, REPAY):
         try:
+            if type(account) is bytes:
+                account = account.decode("ascii")
             _name(account, "account_id")
-        except ServiceError:
+        except (ServiceError, UnicodeDecodeError):
             return 0
     elif kind in _CONTROL and account is not None:
         return 0

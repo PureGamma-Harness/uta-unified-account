@@ -52,7 +52,9 @@ canonical microsecond UTC encoding. Attempts must be integer 0 through 100;
 sequence and enqueue time must be nonnegative with sequence positive. Pending
 completion must be null; terminal completion must be at/after enqueue and have
 no retry timestamp. Invalid metadata has explicit unknown timing/dispatch and
-never claims eligibility. SQL bounds values before passing them to Python UDFs.
+never claims eligibility. SQL bounds values before passing them to Python UDFs;
+timestamps/account names cross as bounded bytes with explicit ASCII validation,
+so invalid UTF-8 TEXT metadata also degrades without a Python decode failure.
 The projection never selects payload, result, error, last_error or command ID,
 and returns no account IDs, arbitrary stored strings, database paths or native
 error messages. Schema `LIMIT 0` checks inspect column descriptions only.
