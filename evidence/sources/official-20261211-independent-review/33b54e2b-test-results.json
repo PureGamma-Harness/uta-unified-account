@@ -1,0 +1,53 @@
+{
+  "reviewed_commit": "33b54e2bac034c082de92629c94a9e9f61cffb9c",
+  "network_execution": "NOT_RUN",
+  "author_suite_independent_reexecution": {
+    "command": "python evidence/sources/official-20261211-v3-proposed/test_collector_v3.py",
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "logged_seconds": 0.035,
+    "tool_wall_seconds": 0.065546642,
+    "tool_chunk_id": "44929f",
+    "output": "33b54e2b-author-suite-reexecution.txt"
+  },
+  "independent_framing_first_run": {
+    "command": "python evidence/sources/official-20261211-independent-review/framing_regression_tests.py",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "logged_seconds": 0.004,
+    "tool_wall_seconds": 0.050223823,
+    "tool_chunk_id": "7f7b98",
+    "output": "33b54e2b-independent-framing-first7.txt"
+  },
+  "independent_final": {
+    "command": "python evidence/sources/official-20261211-independent-review/framing_regression_tests.py",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "logged_seconds": 0.004,
+    "tool_wall_seconds": 0.037946328,
+    "tool_chunk_id": "afbd3c",
+    "reason_for_followup": "Added independent accounting/unknown-transport cases to verify F2 beyond the author's test suite",
+    "cases": [
+      "known Content-Length premature EOF remains captured prefix GAP",
+      "known Content-Length exact body completes",
+      "known Content-Length zero body completes",
+      "close-delimited EOF completes",
+      "chunked terminal chunk completes",
+      "chunked premature data EOF remains prefix",
+      "chunked missing terminator remains prefix",
+      "oversized read1 return counted then poisons shared Budget; next open/read blocked",
+      "unknown terminal transport closed without read; next open/read blocked",
+      "missing read1 closed without unbounded fallback; next open/read blocked"
+    ]
+  },
+  "source_changed_during_tests": false,
+  "fixtures": "Exact stdlib HTTPResponse over BytesIO; fake openers; socket.socket and socket.create_connection forbidden in independent suite",
+  "financial_tests_executed": false,
+  "result": "PASS"
+}

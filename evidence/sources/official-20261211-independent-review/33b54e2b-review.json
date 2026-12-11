@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "review_type": "SAFE CODE: static local source, stdlib call graph and memory-only synthetic correctness review",
+  "reviewed_commit": "33b54e2bac034c082de92629c94a9e9f61cffb9c",
+  "reviewed_tree": "1a6f3dc9a3b1f9c6eddb01cb348e8c1b38b601b3",
+  "independent_cherry_pick_commit": "e1491865",
+  "decision": "PASS_WITH_DECLARED_LIMITS_FOR_CODE_REVIEW",
+  "unresolved_static_blockers": [],
+  "network_execution": "NOT_RUN",
+  "network_go_granted": false,
+  "new_scope_recommendation": "Root may separately freeze and decide a fresh scope using this reviewed source, the same eight source records and limits, and fresh private/public output paths. This report does not authorize execution; both v2 and v3 proposal plans stay NO_GO.",
+  "previous_blocked_candidate": {
+    "commit": "b033c7f9e6af86401f994d59dd2c4f9276fd9301",
+    "independent_review": "3991fee549889a513ed9c80b21654fe4556f1a30",
+    "status": "BLOCKED history preserved; v2 source, plan, 19-PASS log and metadata unchanged"
+  },
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED_IN_NEW_CANDIDATE",
+      "source_locations": [
+        "collector_v3.py:113",
+        "collector_v3.py:152",
+        "collector_v3.py:227",
+        "collector_v3.py:250"
+      ],
+      "fix": "Accept exact stdlib HTTPResponse only; validate one supported unambiguous framing mode before reads and verify parser completion at EOF. Content-Length 10 with body abc is an incomplete 3-byte prefix, not a full body.",
+      "independent_validation": "Seven in-memory real-stdlib framing cases pass, including known-length and chunked truncations plus normal complete framing."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED_IN_NEW_CANDIDATE",
+      "source_locations": [
+        "collector_v3.py:73",
+        "collector_v3.py:77",
+        "collector_v3.py:233",
+        "collector_v3.py:245"
+      ],
+      "fix": "Unknown transport/framing, read exceptions, invalid return type or oversized read1 return poison the shared Budget; reserve rejects all later targets before opener/read use. Oversized bytes already returned are counted before rejection.",
+      "independent_validation": "Oversized, unknown-transport and missing-read1 fixtures each prevent a second target from opening; no unbounded fallback."
+    }
+  ],
+  "validation": {
+    "author_suite_independent_reexecution": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "logged_seconds": 0.035
+    },
+    "independent_first_framing_run": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "logged_seconds": 0.004
+    },
+    "independent_final_framing_and_fail_stop": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "logged_seconds": 0.004
+    },
+    "test_artifact": "33b54e2b-test-results.json",
+    "static_metadata": {
+      "result": "PASS",
+      "v3_named_paths": 9,
+      "manifest_members": 8,
+      "author_and_independent_tracked_trees_equal": true,
+      "same_eight_sources_and_limits": true,
+      "original_v2_boundary_directories_unchanged": true,
+      "artifact": "33b54e2b-metadata-checks.json"
+    }
+  },
+  "accepted_static_facts": [
+    "All five redirect aliases return fp directly; build_opener suppresses default HTTPRedirectHandler via subclass rule; manual redirect close has no body drain on the inspected stdlib path",
+    "HTTPS is restricted to exact first-party hosts, allowed document path prefixes, no userinfo/query/fragment/unexpected port/encoded traversal; redirect targets are validated before the next request",
+    "Default ProxyHandler and verified HTTPS behavior remain; explicit headers add no customer Authorization/Cookie and proxy values are not inspected or logged by collector code",
+    "Shared request and unique-URL counters each cap at 10; redirects also consume requests, max three follows per target; no retries",
+    "Terminal reads request at most 65536 bytes and remaining per-target/total capacity; normal reviewed read1 contract caps captured prefixes at 2MiB each and 16MiB total",
+    "Cap equality without observed valid EOF stays incomplete; an oversized contract-violating return cannot be accepted as bounded-capture evidence",
+    "Each target has an absolute monotonic 30s logical deadline across redirects, with guards before and after open/read/close; expired cleanup still closes",
+    "Late returned bytes count before deadline failure; failed/late records remain incomplete",
+    "NO_GO gate runs before opener/output creation and immutable proposal status remains false",
+    "body_complete is transport/framing completeness only; semantic_status remains UNREVIEWED_MANUAL_CONTENT_REVIEW_REQUIRED and content_gaps_automatically_closed is false"
+  ],
+  "reviewed_named_path_scope": {
+    "source_directory": "evidence/sources/official-20261211-v3-proposed",
+    "source_sha256": "c22bfdd60375c28b2906aaad5d0450424cd0ebc17d592d3736767bf81c238790",
+    "plan_sha256": "eb78b9c1263504ac74fcb47c71748e3aab0bd78fb7abb8bbf8ed0b6f31edff20",
+    "source_and_metadata_files": "All nine named v3 files are individually size/hash/blob bound in 33b54e2b-metadata-checks.json",
+    "documentation": "docs/official-rule-evidence-20261211.md reviewed diff",
+    "archive_or_whole_source_capture_identity_proof": false
+  },
+  "retained_limits": {
+    "native_hard_deadline_proven": false,
+    "os_tls_proxy_parser_or_wire_byte_cap_proven": false,
+    "byte_counter_scope": "only bytes returned by explicit terminal read1 calls; excludes intermediate/parser/header/socket/TLS/proxy buffering",
+    "strict_http_framing_certification": false,
+    "semantic_content_requires_manual_review": true,
+    "shell_or_collector_exit_zero_closes_content_gaps": false,
+    "old_whole_attempt_body_budget": "UNDETERMINED",
+    "old_budget_acceptance": "BLOCKED",
+    "old_terminal_receipt_byte_sum": 3799636,
+    "private_raw_objects_independently_read": false,
+    "old_receipt_completeness_flags_reinterpreted": false,
+    "old_content_gaps": [
+      "BINANCE-PM 2MiB captured prefix",
+      "BINANCE-PRO-SPAN dedicated URL returned generic page"
+    ],
+    "external_parameters": "UNDETERMINED",
+    "external_financial_behavior_validated": false,
+    "financial_policy_changed": false,
+    "production_approved": false,
+    "author_v3_first_attempt": {
+      "logged_failures": 3,
+      "original_log_retained": true,
+      "cause_scope": "Author attributes three AttributeError outcomes to missing flush in LazyFile; original log read; corrected current fixture contains flush and current suite passes"
+    }
+  },
+  "forbidden_actions_not_performed": [
+    "No HTTP/network/server execution",
+    "No old collector execution",
+    "No PID/proc/actor query or signal",
+    "No SQL or financial tests",
+    "No public raw HTML/fulltext",
+    "No push or publication"
+  ]
+}
