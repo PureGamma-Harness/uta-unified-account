@@ -303,6 +303,10 @@ class DurableLedger:
     back its own savepoint without discarding the caller's other changes.
     """
 
+    # Native ledgers have no slots and are shallow-copied for read-only replay.
+    # Defining this copy cache now preserves the frozen raw class namespace.
+    __slotnames__ = []
+
     def __init__(self, database: Database, scales: Mapping[str, int], *, _existing_connection=None):
         if not isinstance(database, Database):
             raise StorageError("database must be a Database")

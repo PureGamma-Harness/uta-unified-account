@@ -231,3 +231,45 @@ class MatchingNativeArtifactTests(unittest.TestCase):
         self.assertEqual(tuple(vars(Database)), tuple(name for name, _ in namespace))
         self.assertTrue(all(vars(Database)[name] is value for name, value in namespace))
         self.assertFalse(_snapshot_supported(native_matcher(cloned)))
+
+    def test_read_only_service_ledger_copies_preserve_native_loaded_identity(self):
+        matcher = native_matcher()
+        self.assertTrue(_snapshot_supported(matcher))
+        namespaces = {cls: tuple(vars(cls).items()) for cls in (ExchangeService, DurableLedger)}
+        loaded = _loaded_modules(("service", "storage", "matching"))
+        original = matcher.exchange
+        view = copy(original)
+        self.assertEqual(vars(view), vars(original))
+        view.ledger = copy(view.ledger)
+        self.assertEqual(vars(view.ledger), vars(original.ledger))
+        self.assertIsNot(view, original)
+        self.assertIsNot(view.ledger, original.ledger)
+        for cls, namespace in namespaces.items():
+            self.assertEqual(tuple(vars(cls)), tuple(name for name, _ in namespace))
+            self.assertTrue(all(vars(cls)[name] is value for name, value in namespace))
+        self.assertEqual(_loaded_modules(("service", "storage", "matching")), loaded)
+        matcher.exchange = view
+        self.assertTrue(_snapshot_supported(matcher))
+
+    def test_service_ledger_subclass_copies_preserve_slots_and_scan_fallback(self):
+        for base in (ExchangeService, DurableLedger):
+            with self.subTest(base=base.__name__):
+                class Slotted(base):
+                    __slots__ = ("synthetic_slot",)
+                matcher = native_matcher()
+                original = object.__new__(Slotted)
+                source = matcher.exchange if base is ExchangeService else matcher.exchange.ledger
+                vars(original).update(vars(source))
+                original.synthetic_slot = "preserved-slot"
+                namespace = tuple(vars(base).items())
+                cloned = copy(original)
+                self.assertIs(type(cloned), Slotted)
+                self.assertEqual(vars(cloned), vars(original))
+                self.assertEqual(cloned.synthetic_slot, "preserved-slot")
+                self.assertEqual(tuple(vars(base)), tuple(name for name, _ in namespace))
+                self.assertTrue(all(vars(base)[name] is value for name, value in namespace))
+                if base is ExchangeService:
+                    matcher.exchange = cloned
+                else:
+                    matcher.exchange.ledger = cloned
+                self.assertFalse(_snapshot_supported(matcher))

@@ -100,6 +100,10 @@ class ExchangeService:
     system. The global halt starts enabled and survives process restarts.
     """
 
+    # Read-only reconciliation copies the native service without constructing
+    # financial state. Keep copy's list cache inside the original definition.
+    __slotnames__ = []
+
     @property
     def product_catalog(self) -> ProductCatalog | None:
         return self._product_catalog
