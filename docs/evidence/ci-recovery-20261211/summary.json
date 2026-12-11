@@ -1,0 +1,4737 @@
+{
+  "schema": 1,
+  "collected_utc": "2026-12-11T00:53:07.492308+00:00",
+  "repository": "PureGamma-Harness/uta-unified-account",
+  "scope": "New recovery on restored workspace; no prior local evidence was read or preserved here.",
+  "production_approved": false,
+  "current_matrix": {
+    "success": 7,
+    "failure": 1,
+    "overall_passed": false
+  },
+  "source_identity": {
+    "head": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+    "pr_merge": "91cb9580f74e27f18404050bab8194a2c65f0cf4",
+    "git_tree": "7679291ce075a819b1c88975db574a74d6c304e2",
+    "merge_parents": [
+      "27e9442d4939465482f191fef318380dd131a2e2",
+      "03741af89c7848e18d29f0b4848f2098d00a7d97"
+    ],
+    "unit_source_manifest_entries": 421,
+    "unit_source_manifests_all_equal": true,
+    "unit_source_manifest_hash_scheme": "SHA-256 of UTF-8 json.dumps(source_sha256, sort_keys=True, separators=(comma,colon)); no newline",
+    "unit_source_manifest_sha256": "e4f439b50a2d7709ec22357bdf5eb637b9ef0a60034959f9e7ee39ae10a1e0f4",
+    "startup_test_path": "tests/test_startup_write_contention.py",
+    "startup_test_sha256": "4cdeec91fd4f722097e771dcf6f0e3e756311b6589f32e32c717f4e9709ab706",
+    "startup_test_matches_parent": true
+  },
+  "matrices": [
+    {
+      "name": "pr65-current-push",
+      "pr": 65,
+      "head_commit_query": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+      "event": "push",
+      "run_id": 44629996781,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44629996781",
+      "jobs": [
+        {
+          "id": 135933769880,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44629996781,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933770387,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44629996781,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933770489,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44629996781,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933770492,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44629996781,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly downloaded unit artifacts and job metadata"
+    },
+    {
+      "name": "pr65-current-pr",
+      "pr": 65,
+      "head_commit_query": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+      "event": "pull_request",
+      "run_id": 44630006363,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44630006363",
+      "jobs": [
+        {
+          "id": 135933800791,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44630006363,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933801207,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44630006363,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933801369,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44630006363,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135933801493,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 44630006363,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly downloaded unit artifacts and job metadata"
+    },
+    {
+      "name": "pr65-original-push",
+      "pr": 65,
+      "head_commit_query": "7a4f41a6c676e2da6f63f42f30fafd5f62adfcaf",
+      "event": "push",
+      "run_id": 44374507297,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44374507297",
+      "jobs": [
+        {
+          "id": 135049916753,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374507297,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135049917339,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374507297,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135049917388,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374507297,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135049917413,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374507297,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly queried job metadata only"
+    },
+    {
+      "name": "pr65-original-pr",
+      "pr": 65,
+      "head_commit_query": "7a4f41a6c676e2da6f63f42f30fafd5f62adfcaf",
+      "event": "pull_request",
+      "run_id": 44374579916,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44374579916",
+      "jobs": [
+        {
+          "id": 135050174164,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374579916,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135050174534,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374579916,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135050174553,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374579916,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135050174596,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44374579916,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly queried job metadata only"
+    },
+    {
+      "name": "pr67-push",
+      "pr": 67,
+      "head_commit_query": "8f173cef3878a16148ae896df44843d6c1cce683",
+      "event": "push",
+      "run_id": 44375846527,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44375846527",
+      "jobs": [
+        {
+          "id": 135054697214,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44375846527,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135054697939,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44375846527,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135054698027,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44375846527,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135054698175,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44375846527,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly queried job metadata only"
+    },
+    {
+      "name": "pr67-pr",
+      "pr": 67,
+      "head_commit_query": "8f173cef3878a16148ae896df44843d6c1cce683",
+      "event": "pull_request",
+      "run_id": 44376070432,
+      "run_url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/44376070432",
+      "jobs": [
+        {
+          "id": 135055462798,
+          "name": "test (3.13)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44376070432,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135055463222,
+          "name": "test (3.12)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44376070432,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135055463399,
+          "name": "test (3.10)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44376070432,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        },
+        {
+          "id": 135055463409,
+          "name": "test (3.11)",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 44376070432,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record actual runtime and SQLite build before tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run unit tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve complete unit validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile source",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Run demo",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve and replay research scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Run transactional acceptance scenario",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Explore bounded reservation model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Explore bounded paired settlement model",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12
+            },
+            {
+              "name": "Explore bounded grouped receipt protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Explore bounded shard scheduling and commit retry models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Explore durable command receipt and recovery protocol",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Explore bounded managed writer and liquidation receipt models",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Explore proposed market epoch and financial batch protocols",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Build installable wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Build and verify exact source distribution and wheel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Verify installed package outside source tree",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Preserve exact package and installed validation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Retain installable review artifact",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            }
+          ]
+        }
+      ],
+      "evidence_level": "newly queried job metadata only"
+    }
+  ],
+  "units": [
+    {
+      "artifact_id": 14581621095,
+      "artifact_name": "uta-unit-validation-python-3.10",
+      "run_id": 44629996781,
+      "zip_bytes": 99684,
+      "zip_sha256": "0e5e9ebc79438dda5892a47187e821b9103aae3dfbc768aadda303342a0d802c",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "summary.json",
+          "bytes": 92622,
+          "sha256": "26a68151f3c17c3fee993495888eba1fce5aa42eaef412f1d3e2c62963f08b73",
+          "crc32": "17b09dd9",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 301406,
+          "sha256": "3bf18a94f9bc414598f7f3ec79923b3068ea04356cc1ebc93409b86158dee0f0",
+          "crc32": "5d1e0f83",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+        "started_at": "2026-11-19T22:35:17.375518+00:00",
+        "finished_at": "2026-11-19T22:41:28.612042+00:00",
+        "python": "3.10.22 (main, Oct  1 2026, 14:32:29) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 371.109753092,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "3bf18a94f9bc414598f7f3ec79923b3068ea04356cc1ebc93409b86158dee0f0",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14582245932,
+      "artifact_name": "uta-unit-validation-python-3.11",
+      "run_id": 44629996781,
+      "zip_bytes": 111685,
+      "zip_sha256": "d3d94da438fec59b13c02119960d75c165984ca53809e59ec122b7c06695762f",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "summary.json",
+          "bytes": 92627,
+          "sha256": "d613d21a32c01f93a918a9571fc41f1f4853b6c2126af06d34a3cb0231f021cc",
+          "crc32": "ad7dbc2a",
+          "crc_verified": true
+        },
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 445497,
+          "sha256": "6a81243cf9aabe95e619875cb1465e46cfdc9a38604c7b67b492f8528167a106",
+          "crc32": "dd2917fb",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+        "started_at": "2026-11-19T22:35:13.731942+00:00",
+        "finished_at": "2026-11-19T22:41:48.678630+00:00",
+        "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 394.86654075800004,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "6a81243cf9aabe95e619875cb1465e46cfdc9a38604c7b67b492f8528167a106",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14582425607,
+      "artifact_name": "uta-unit-validation-python-3.12",
+      "run_id": 44629996781,
+      "zip_bytes": 111652,
+      "zip_sha256": "53e09db6963d7240353e78b86d5f545a706d4af13112dfdcae4de84697364c9a",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "summary.json",
+          "bytes": 92622,
+          "sha256": "67c8b4cf5ed3a4df5973ff98eaf6800d9043451fb80947f61af81c8a03e12efb",
+          "crc32": "caedb0dd",
+          "crc_verified": true
+        },
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 444786,
+          "sha256": "09469d967fba36197ebf221ff638f1ae5ce2afd39897a9170da84a3d932b9a7f",
+          "crc32": "bf4bce34",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+        "started_at": "2026-11-19T22:35:13.060008+00:00",
+        "finished_at": "2026-11-19T22:42:21.099478+00:00",
+        "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 427.883193302,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "09469d967fba36197ebf221ff638f1ae5ce2afd39897a9170da84a3d932b9a7f",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14582605145,
+      "artifact_name": "uta-unit-validation-python-3.13",
+      "run_id": 44629996781,
+      "zip_bytes": 111862,
+      "zip_sha256": "dac11a08ed040b5b5c3b5ea0a4a9938b1c3e8a42e6e3a176aca01b20eba295c9",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "summary.json",
+          "bytes": 92622,
+          "sha256": "7d58ff34f1252140e61ac09aaf2bc73789b15acb65750c81209f905c96069949",
+          "crc32": "f47e62f3",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 446659,
+          "sha256": "1b8c20a594886d490ef5eb25cd58d74c1499950c16399f43a8b572b54183f5cb",
+          "crc32": "b1e6a253",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+        "started_at": "2026-11-19T22:35:12.892820+00:00",
+        "finished_at": "2026-11-19T22:42:16.901872+00:00",
+        "python": "3.13.18 (main, Oct 26 2026, 14:19:33) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 423.924678869,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "1b8c20a594886d490ef5eb25cd58d74c1499950c16399f43a8b572b54183f5cb",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14582036138,
+      "artifact_name": "uta-unit-validation-python-3.10",
+      "run_id": 44630006363,
+      "zip_bytes": 99636,
+      "zip_sha256": "363ebde11f7241aec609ada92170a8dbd7d7b8b048c522736bbcf0fe2fd7c810",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 300540,
+          "sha256": "54cca6644985c72efa2eaea12cab0f4590f114023bf49382fbc78d3b034dca9d",
+          "crc32": "f7d5a1a1",
+          "crc_verified": true
+        },
+        {
+          "path": "summary.json",
+          "bytes": 92622,
+          "sha256": "58438fb72578f450e81962ff0e15a90c2e8d72a0b62a25912cedfdd683635241",
+          "crc32": "01d891eb",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "91cb9580f74e27f18404050bab8194a2c65f0cf4",
+        "started_at": "2026-11-19T22:35:26.442554+00:00",
+        "finished_at": "2026-11-19T22:40:58.749340+00:00",
+        "python": "3.10.22 (main, Oct  1 2026, 14:32:29) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 332.246418762,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "54cca6644985c72efa2eaea12cab0f4590f114023bf49382fbc78d3b034dca9d",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14581436388,
+      "artifact_name": "uta-unit-validation-python-3.11",
+      "run_id": 44630006363,
+      "zip_bytes": 112880,
+      "zip_sha256": "c11ef9b0f28f9544e91f9696d5012aeb79378e8585820ae4f05ab148f0d07f7d",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "summary.json",
+          "bytes": 92624,
+          "sha256": "bfe93e7de10e68bb508172104f7231e6cf18ee06ff44b433f8a8cc48d843e968",
+          "crc32": "84c82760",
+          "crc_verified": true
+        },
+        {
+          "path": "worker-result.json",
+          "bytes": 224,
+          "sha256": "7f963f67742c206337322414f1669c87ee4e51a8a70495907bbc3a402ae7bbe4",
+          "crc32": "21687a19",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 453380,
+          "sha256": "c7fd1f0c955c8ecd56b0a16d4e18918a4ddf9d3b3ed4fae1a862295981a60be9",
+          "crc32": "0d62f32b",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "91cb9580f74e27f18404050bab8194a2c65f0cf4",
+        "started_at": "2026-11-19T22:35:18.428272+00:00",
+        "finished_at": "2026-11-19T22:42:40.453829+00:00",
+        "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": false,
+        "duration_seconds": 441.954323671,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "c7fd1f0c955c8ecd56b0a16d4e18918a4ddf9d3b3ed4fae1a862295981a60be9",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14581885626,
+      "artifact_name": "uta-unit-validation-python-3.12",
+      "run_id": 44630006363,
+      "zip_bytes": 111750,
+      "zip_sha256": "3629a8654aea675bc416d04ad087ae1e73a47a12f310edd465a3189888767597",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 445929,
+          "sha256": "12007e3da7a15aa8c765c90f5c98cd5f6ef4c9330125b6fcbb5c60ba5b011dea",
+          "crc32": "9277e4ae",
+          "crc_verified": true
+        },
+        {
+          "path": "summary.json",
+          "bytes": 92622,
+          "sha256": "5b68dfe5f23ca41e4c843357c23069b3a7a0523181a34216e9cf2cf21b09f4d3",
+          "crc32": "50db96c2",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "91cb9580f74e27f18404050bab8194a2c65f0cf4",
+        "started_at": "2026-11-19T22:35:15.105733+00:00",
+        "finished_at": "2026-11-19T22:40:42.143720+00:00",
+        "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 326.923391292,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "12007e3da7a15aa8c765c90f5c98cd5f6ef4c9330125b6fcbb5c60ba5b011dea",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    },
+    {
+      "artifact_id": 14582565163,
+      "artifact_name": "uta-unit-validation-python-3.13",
+      "run_id": 44630006363,
+      "zip_bytes": 111860,
+      "zip_sha256": "7dde27518ac88b2e57de962d524cb27b4659ab82413c572fa0b66d9687a071b8",
+      "matches_provider_size_and_digest": true,
+      "members": [
+        {
+          "path": "summary.json",
+          "bytes": 92627,
+          "sha256": "552c5c3f5a892136d68cbc1f0aeda78977838d28d5b4ae0f8bd23aa350579bd4",
+          "crc32": "f0e7ea0f",
+          "crc_verified": true
+        },
+        {
+          "path": "unittest.txt",
+          "bytes": 446652,
+          "sha256": "cc4a569326d4dc03bd695b0f9d147024af01a5b9eeee3663360c89d9b2590b82",
+          "crc32": "0fb03358",
+          "crc_verified": true
+        },
+        {
+          "path": "worker-result.json",
+          "bytes": 223,
+          "sha256": "b4587f1f822a7d3cd03a03ff8ae5b9a3da081eddf53c39635cabe689069cc7b6",
+          "crc32": "f07a2dae",
+          "crc_verified": true
+        }
+      ],
+      "summary": {
+        "code_commit": "91cb9580f74e27f18404050bab8194a2c65f0cf4",
+        "started_at": "2026-11-19T22:35:16.707708+00:00",
+        "finished_at": "2026-11-19T22:41:29.784794+00:00",
+        "python": "3.13.18 (main, Oct 26 2026, 14:19:33) [GCC 15.2.0]",
+        "sqlite": "3.46.1",
+        "tests_run": 2306,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "unittest_passed": true,
+        "duration_seconds": 373.00174524199997,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "test_log_sha256": "cc4a569326d4dc03bd695b0f9d147024af01a5b9eeee3663360c89d9b2590b82",
+        "production_approved": false
+      },
+      "funding_hold_plain_ok_methods": 112,
+      "funding_full_field_record": {
+        "D2": "BLOCKED",
+        "activation_permission": false,
+        "capacity_claim": false,
+        "completed": 1024,
+        "declared_statuses": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "families": {
+          "aggregate": 128,
+          "backing": 128,
+          "bounds": 128,
+          "decompose": 128,
+          "identity": 128,
+          "shared_action": 128,
+          "stage": 128,
+          "wait": 128
+        },
+        "operations": [
+          "action_identity",
+          "aggregate",
+          "decompose",
+          "duty_identity",
+          "payment_precondition",
+          "policy_identity",
+          "stage_advance",
+          "unsupported",
+          "wait_preview",
+          "wait_records"
+        ],
+        "partitions": {
+          "negative": 512,
+          "valid": 512
+        },
+        "reference_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+        "schema": 1,
+        "target_observed": {
+          "OK": 512,
+          "REJECT": 414,
+          "UNSUPPORTED": 98
+        },
+        "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+        "unique_cases": 1024
+      }
+    }
+  ],
+  "limitations": [
+    "GitHub connector jobs wrapper returns latest-attempt first page only. The public PR body labels these frozen run IDs as first runs; no run_attempt field is exposed by this connector, so the attempt counter is not independently attested here. All four jobs returned for each run are retained.",
+    "Only the current PR65 eight unit ZIPs and one provider-decoded failed job log were downloaded. Successful package, wheel, source archive and installed component evidence was not downloaded or audited. Metadata success does not independently close those gates.",
+    "Original PR65 7a4f and PR67 were recovered as metadata only; their raw logs, ZIPs and failure stacks were not audited in this recovery.",
+    "Timeline is test observation overhead, without lease-clock or COMMIT attestation.",
+    "No rerun, cancel, push, production access or real-funds action was performed."
+  ]
+}
