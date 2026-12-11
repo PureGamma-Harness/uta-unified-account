@@ -25,7 +25,7 @@ main 自共同基线只修改一个运行时文件 `uta/liquidation.py`；其余
 
 ## 本轮验证与证据
 
-验证采用新的本地 scope，每次保存命令、工作目录、提交 SHA、Python/平台及首轮 stdout/stderr。仅运行合成输入、测试自行创建的临时库和其拥有的子进程；不访问旧 DB/PID。必要的 tracked legacy fixtures 仅为现有 checksum/历史格式拒绝测试读取，不是本候选新结果。定向回归、一次完整 suite 及贡献命令的最终结果将在独立证据提交记录；任何首次失败均保留，修复另立提交，不扩大 lease/TTL 求通过。
+验证采用新的本地 scope，每次保存命令、工作目录、提交 SHA、Python/平台及首轮 stdout/stderr。仅运行合成输入、测试自行创建的临时库和其拥有的子进程；不访问旧 DB/PID。必要的 tracked legacy fixtures 仅为现有 checksum/历史格式拒绝测试读取，不是本候选新结果。首轮资金费定向 118 项、40 errors 均为 sparse 漏检 adapter-v2/v3 wire 及 exact-reference-v3 wire/manual fixtures；原始失败与修正 scope 见 [本轮证据](../evidence/integrations/main-20261211/README.md)。fixture 恢复工具首次不支持 `add --no-cone` 的 exit 129 同样保留，修正为已有 non-cone 配置的 `add --stdin`。定向回归、一次完整 suite 及贡献命令的最终结果将在独立证据提交记录；任何首次失败均保留，修复另立提交，不扩大 lease/TTL 求通过。
 
 ## 差距、部署与回滚
 
