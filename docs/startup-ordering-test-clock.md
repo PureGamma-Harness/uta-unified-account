@@ -20,3 +20,15 @@ BUSY 负例原字节保留。共享 fixture 的默认 clock 仍为 None，其他
 之后才能报告通过，本说明提交时 NOT_RUN。部署及回滚仅增加/撤回测试与
 说明，无金融配置、schema、权限或运行代码身份变化。已有经济历史不变。
 生产、真实时间 SLO、容量与资金上线门槛继续 NO_GO。
+
+## 独立常规单测结果
+
+源码 `72e86c1ef2e3a81cb67e478bed8b549f81c10fab` 已完成另一组静态审查，
+其正常仓库命令 `python -m unittest -v tests.test_startup_write_contention
+tests.test_owned_startup` 首次运行21项通过、零失败/错误/跳过，Python3.12.14。
+具体命令与完整输出见[独立报告](reviews/startup-ordering-72e86c1-independent.md)。
+所有 uta blob 与基线相同；原 real-clock expiry 与 BUSY 两个负例的测试体
+字节未改变。后续合入审查/说明也不改变已测测试代码。
+
+此结果不诊断原 CI 的存储或调度根因，不表示真实 lease 时间保障。
+远端验证单独记录；最近的仓库 CI 有账户账单锁定导致作业未启动的记录。
