@@ -6,6 +6,9 @@ performed. Every retained execution created a distinct directory and opened its
 invocation, stdout, stderr and actual result with exclusive creation. The
 external originals under `/workspace/uta-ops-queue-health-evidence-20261211`
 remain intact; [copies.json](copies.json) binds every copied byte and input.
+The [public duplicate search](public-duplicate-search.json) found no health
+implementation name in 86 recovered public remote-tip/baseline commits; the new
+local candidate was excluded from that search.
 
 ## Final source results
 
