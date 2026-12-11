@@ -27,12 +27,26 @@ main 自共同基线只修改一个运行时文件 `uta/liquidation.py`；其余
 
 ## 本轮验证与证据
 
-验证采用新的本地 scope，每次保存命令、工作目录、提交 SHA、Python/平台及首轮 stdout/stderr。仅运行合成输入、测试自行创建的临时库和其拥有的子进程；不访问旧 DB/PID。必要的 tracked legacy fixtures 仅为现有 checksum/历史格式拒绝测试读取，不是本候选新结果。首轮资金费定向 118 项、40 errors 均为 sparse 漏检 adapter-v2/v3 wire 及 exact-reference-v3 wire/manual fixtures；原始失败与修正 scope 见 [本轮证据](../evidence/integrations/main-20261211/README.md)。fixture 恢复工具首次不支持 `add --no-cone` 的 exit 129 同样保留，修正为已有 non-cone 配置的 `add --stdin`。定向回归、一次完整 suite 及贡献命令的最终结果将在独立证据提交记录；任何首次失败均保留，修复另立提交，不扩大 lease/TTL 求通过。
+本批随后以 merge 保留祖先的方式合入独立 SAFE 资金费截止时间修复 `42084c9a3f7c3132d331deda2bfcf713fc5dbd23`（含作者 `9644e62c`）和 CI 恢复证据 `8f1054f495219ca2aaefb8b2d0cac0182c828c6b`。资金费 merge 仅在规则表的追加行冲突，保留两条规则；当前批运行时相对 advanced 只改 `uta/liquidation.py` 和 `uta/funding_hold_pure.py`。撮合快照、运维队列及被阻断的启动任务不纳入此批。
+
+最终测试固定 source `8af7584c0a2fb184246a492b1913c17301966bd8`、tree `b050e7d90935435c8bd0b03e31de7d9b8cab49d7`。Python 3.12.14、SQLite 3.53.1、CPU quota 4；全部为新 scope 的合成输入、临时 DB 与测试持有的子进程。每轮保存首 stdout/stderr、命令、SHA、环境与源码清单，详见 [完整证据](../evidence/integrations/main-20261211/README.md)。
+
+| 检查 | 实际结果与范围 |
+| --- | --- |
+| main 安全定向 | 清算/布尔 14 项及 Context/API/server/预留簿/序号 24 项通过 |
+| funding 首轮与恢复 | 首轮 118 项、40 errors，因 sparse 缺 wire/manual fixture；保留原失败。准确恢复后 118 项通过，1024 full-field 响应完整匹配 |
+| 首轮完整 suite | 2321 项、1 failure / 7 errors，364.810s；两组 benchmark archive 目录与 stability profile 缺失，原日志永久保留 |
+| 完整 checkout suite | 全部 8029 tracked 路径物化且 missing=0；同一 source/tree 下 2321 项通过，零 failure/error/skip，359.517s；运行前后源码干净且字节不变 |
+| 最终 source 的贡献命令 | demo、scenario --shards 4、预留模型枚举均 exit 0；安全抽象 2628 可达状态 |
+
+连续发现动态 fixture 依赖后修正了测试准备计划：首轮保持固定输入至结束，再关闭 sparse 并完整物化同一 public 提交，第二轮使用新输出 scope；没有通过重复同一失败、改金融代码或放宽 TTL/lease 求绿。两轮 standard runner 输入清单范围不同，不能混用；UTA runtime tree 与完整 decision/credit artifact JSON 在两轮间完全相同。必要历史 fixture 仅作现有测试输入，不是新性能结果。
+
+Runtime tree SHA256 为 `6586867dfce973df7340df3d5a9ab93e8149014a3bfe7994b77398b85b064b2c`，66 个 Python 文件的 code-bound source digest 为 `cb25bfc448d35e55a3c748f6c917cde98363bc230dab5085e7a1fb46632eaff8`。完整 checkout 的标准验证输入 digest 为 `1ad70824a69b1657bbeed1e5c9e3b6043ff766c639b5764a9fd9df2fbb6c245a`。结果不授予 lease、自动 reseal、权限或产品启用；旧 SHA 的审核、安装包和 code-bound 证书不能替代本 SHA 的资格。
 
 ## 差距、部署与回滚
 
-[验收门槛](acceptance-gates.md)、[差距分析](gap-analysis.md)、[产品矩阵](product-support.md) 和 [故障验收](fault-acceptance.md) 继续约束本候选。当前验证不代替跨版本 CI、安装包验收、长时容量/故障试验、独立金融签核或真实资金审批。
+[验收门槛](acceptance-gates.md)、[差距分析](gap-analysis.md)、[产品矩阵](product-support.md) 和 [故障验收](fault-acceptance.md) 继续约束本候选。当前验证不代替跨版本 CI、安装包验收、长时容量/故障试验、独立金融签核或真实资金审批。恢复的 [CI 历史证据](reviews/ci-recovery-20261211.md) 仍按原 SHA 与原失败解释，当前本地通过不会改写其结论。
 
 本任务不部署服务、不执行数据迁移，也不发布或合并 GitHub PR。审阅前只在独立 worktree 运行临时合成验收。若后续经授权部署审阅环境，应使用独立目录与合成数据库，记录精确版本，按 [运维手册](operations.md) 和 [managed CLI](durable-cli.md) 的权威/认证流程初始化，保持产品和资金启用门槛。
 
-本轮无 schema 变化，源码回退点为第一父提交 `03741af89c7848e18d29f0b4848f2098d00a7d97`；保留此 merge 与证据记录，后续通过独立 revert 提交退回行为。若使用了审阅环境，先按原有排空与一致备份流程停止其自有 writer，再切换审核过的版本；不得因代码可回退而推断金融状态可直接倒退，也不得让旧版本接管新版权威库。
+本批没有 schema 变化；资金费修复的独立边界及回退注意事项见 [历史派发截止时间](funding-historical-dispatch-deadline.md)。本轮 main merge 的源码回退点为第一父提交 `03741af89c7848e18d29f0b4848f2098d00a7d97`；保留此 merge 与证据记录，后续通过独立 revert 提交退回行为。若使用了审阅环境，先按原有排空与一致备份流程停止其自有 writer，再切换审核过的版本；不得因代码可回退而推断金融状态可直接倒退，也不得让旧版本接管新版权威库。
