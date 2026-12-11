@@ -8,22 +8,145 @@ reference matching service, not a replicated matching engine or venue adapter.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, deque
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 import json
 import sqlite3
 import time
+from types import CodeType, FunctionType, MethodType
 from uuid import uuid4
 
+from .decision_audit import DecisionAudit
 from .service import ExchangeService, ServiceError, _exact, _key, _name, _text
+from .storage import Database, DurableLedger
 
 
 _LIVE = ("OPEN", "PARTIALLY_FILLED")
 _TRANSIENT = {"market_unavailable", "invalid_clock", "storage_unavailable", "trading_halted"}
 _CANCEL_REJECTIONS = {"account_frozen", "insufficient_margin", "reduce_only_violation",
                       "unsafe_reduction", "position_limit", "order_closed", "invalid_fill"}
+
+_BOOK_QUERY = """SELECT rowid AS book_sequence,* FROM uta_orders
+                    WHERE symbol=? AND status IN ('OPEN','PARTIALLY_FILLED')"""
+_BOOK_POINT_QUERY = """SELECT rowid AS book_sequence,* FROM uta_orders
+                    WHERE account_id=? AND order_id=?"""
+_BOOK_FIXED_FIELDS = ("book_sequence", "account_id", "order_id", "symbol", "quantity",
+                      "limit_price", "reduce_only", "created_at")
+
+
+def _native_bindings(cls):
+    return tuple((name, getattr(cls, name), type(value) is staticmethod)
+                 for name, value in vars(cls).items()
+                 if type(value) in (FunctionType, staticmethod))
+
+
+_BOOK_SERVICE_BINDINGS = _native_bindings(ExchangeService)
+_BOOK_DATABASE_BINDINGS = _native_bindings(Database)
+_BOOK_LEDGER_BINDINGS = _native_bindings(DurableLedger)
+_BOOK_AUDIT_BINDINGS = _native_bindings(DecisionAudit)
+_BOOK_CLOCK_CODES = tuple(value for value in ExchangeService.__init__.__code__.co_consts
+                         if type(value) is CodeType and value.co_name == "<lambda>"
+                         and value.co_names == ("datetime", "now", "timezone", "utc")
+                         and not value.co_freevars)
+
+
+def _has_native_bindings(instance, cls, bindings):
+    if type(instance) is not cls:
+        return False
+    for name, original, static in bindings:
+        current = getattr(instance, name)
+        if static:
+            if current is not original:
+                return False
+        elif (type(current) is not MethodType or current.__self__ is not instance
+              or current.__func__ is not original):
+            return False
+    return True
+
+
+def _snapshot_supported(matcher):
+    """Use scans for existing extension hooks which can insert/amend a book.
+
+    This is a native call-graph compatibility check, not a Python sandbox.
+    Arbitrary same-process global mutation and mutating SQLite callbacks remain
+    outside the native contract. The public snapshot experiment at 112e5444
+    established this boundary; the scan fallback preserves existing extensions.
+    """
+    if not _has_native_bindings(matcher, Matcher, _BOOK_MATCHER_BINDINGS):
+        return False
+    exchange = matcher.exchange
+    if not _has_native_bindings(exchange, ExchangeService, _BOOK_SERVICE_BINDINGS):
+        return False
+    if exchange.product_catalog is not None or exchange.portfolio_rules is not None:
+        return False
+    if not _has_native_bindings(exchange.database, Database, _BOOK_DATABASE_BINDINGS):
+        return False
+    if (not _has_native_bindings(exchange.ledger, DurableLedger, _BOOK_LEDGER_BINDINGS)
+            or exchange.ledger.database is not exchange.database):
+        return False
+    if exchange.audit is not None and (
+            not _has_native_bindings(exchange.audit, DecisionAudit, _BOOK_AUDIT_BINDINGS)
+            or exchange.audit.database is not exchange.database):
+        return False
+    clock = exchange.clock
+    return (type(clock) is FunctionType and any(clock.__code__ is code for code in _BOOK_CLOCK_CODES)
+            and clock.__globals__ is ExchangeService.__init__.__globals__
+            and clock.__closure__ is None and clock.__defaults__ is None
+            and clock.__kwdefaults__ is None and exchange.database._fence_clock_ns is None)
+
+
+class _TransactionBook:
+    """One exact price/time ordering, with fresh candidates in the write txn.
+
+    Settlement only fills or cancels existing orders, including sibling
+    reduce-only orders invalidated by a fill. It cannot insert or amend orders.
+    The queues contain identities and invariants, never settlement authority.
+    """
+
+    def __init__(self, connection, symbol):
+        if not connection.in_transaction:
+            raise ServiceError("matching_corruption", "book selection requires an active transaction", 503)
+        self._connection = connection
+        sides = {1: [], -1: []}
+        for row in connection.execute(_BOOK_QUERY, (symbol,)).fetchall():
+            quantity = Fraction(Decimal(row["quantity"]))
+            remaining = quantity - Fraction(Decimal(row["filled_quantity"]))
+            if not remaining:
+                continue
+            if not quantity or (remaining > 0) != (quantity > 0) or abs(remaining) > abs(quantity):
+                raise ServiceError("matching_corruption", "book remaining quantity is invalid", 503)
+            side = 1 if remaining > 0 else -1
+            fixed = tuple(row[field] for field in _BOOK_FIXED_FIELDS)
+            sides[side].append((-side * Fraction(Decimal(row["limit_price"])),
+                                row["book_sequence"], fixed, abs(remaining)))
+        self._sides = {side: deque(sorted(rows, key=lambda item: (item[0], item[1])))
+                       for side, rows in sides.items()}
+
+    def best(self, side):
+        if type(side) is not int or side not in (1, -1):
+            raise ValueError("book side must be exactly 1 or -1")
+        if not self._connection.in_transaction:
+            raise ServiceError("matching_corruption", "book selection outlived its transaction", 503)
+        rows = self._sides[side]
+        while rows:
+            priority, sequence, fixed, maximum = rows[0]
+            row = self._connection.execute(_BOOK_POINT_QUERY, (fixed[1], fixed[2])).fetchone()
+            if row is None or tuple(row[field] for field in _BOOK_FIXED_FIELDS) != fixed:
+                raise ServiceError("matching_corruption", "book identity or priority changed during settlement", 503)
+            if row["status"] not in _LIVE:
+                rows.popleft()
+                continue
+            remaining = Fraction(Decimal(row["quantity"])) - Fraction(Decimal(row["filled_quantity"]))
+            if not remaining:
+                rows.popleft()
+                continue
+            if (remaining > 0) != (side > 0) or abs(remaining) > maximum:
+                raise ServiceError("matching_corruption", "book remaining quantity increased or reversed", 503)
+            rows[0] = (priority, sequence, fixed, abs(remaining))
+            return row
+        return None
 
 
 class Matcher:
@@ -119,16 +242,21 @@ class Matcher:
             # An adversarial book full of invalid/self-crossing orders must not
             # hold the global write authority indefinitely.
             budget = max_matches * 2 + 1
+            book = _TransactionBook(connection, symbol) if _snapshot_supported(self) else None
             while result["confirmed_trades"] < max_matches and result["attempts"] < budget:
-                rows = connection.execute("""SELECT rowid AS book_sequence,* FROM uta_orders
-                    WHERE symbol=? AND status IN ('OPEN','PARTIALLY_FILLED')""", (symbol,)).fetchall()
-                buys = sorted((row for row in rows if self._remaining(row) > 0),
-                              key=lambda row: (-Fraction(Decimal(row["limit_price"])), row["book_sequence"]))
-                sells = sorted((row for row in rows if self._remaining(row) < 0),
-                               key=lambda row: (Fraction(Decimal(row["limit_price"])), row["book_sequence"]))
-                if not buys or not sells:
-                    break
-                buy, sell = buys[0], sells[0]
+                if book is None:
+                    rows = connection.execute(_BOOK_QUERY, (symbol,)).fetchall()
+                    buys = sorted((row for row in rows if self._remaining(row) > 0),
+                                  key=lambda row: (-Fraction(Decimal(row["limit_price"])), row["book_sequence"]))
+                    sells = sorted((row for row in rows if self._remaining(row) < 0),
+                                   key=lambda row: (Fraction(Decimal(row["limit_price"])), row["book_sequence"]))
+                    if not buys or not sells:
+                        break
+                    buy, sell = buys[0], sells[0]
+                else:
+                    buy, sell = book.best(1), book.best(-1)
+                    if buy is None or sell is None:
+                        break
                 if Decimal(buy["limit_price"]) < Decimal(sell["limit_price"]):
                     break
                 result["attempts"] += 1
@@ -292,6 +420,9 @@ class Matcher:
                 raise ServiceError("unpaired_execution", "standalone fills exist outside the paired matching authority", 503)
             return {"matches": len(rows), "paired_fills": len(paired), "unpaired_fills": unpaired,
                     "ledger_events": ledger_events}
+
+
+_BOOK_MATCHER_BINDINGS = _native_bindings(Matcher)
 
 
 def main(argv: list[str] | None = None) -> int:
