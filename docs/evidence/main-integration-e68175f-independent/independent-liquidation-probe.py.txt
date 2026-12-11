@@ -1,0 +1,87 @@
+from decimal import Decimal as D, localcontext, MIN_EMIN, MAX_EMAX, ROUND_DOWN, ROUND_UP
+from fractions import Fraction
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+import random, json
+from uta.liquidation import _above_recovery_threshold, LiquidationController, TimedRisk, Phase
+from uta.models import RiskInputError
+
+def coefficient(value):
+    t = value.as_tuple()
+    return int(''.join(map(str, t.digits))), t.exponent
+
+def string_oracle(equity, margin, buffer):
+    if equity <= 0:
+        return False
+    mc, me = coefficient(margin)
+    bc, be = coefficient(buffer)
+    product = mc * bc
+    if product == 0:
+        return True
+    ec, ee = coefficient(equity)
+    left, right = str(ec), str(product)
+    le, re = len(left) + ee, len(right) + me + be
+    if le != re:
+        return le > re
+    n = max(len(left), len(right))
+    return left.ljust(n, '0') > right.ljust(n, '0')
+
+rng = random.Random(20261211)
+cases = []
+for index in range(2048):
+    operands = []
+    for role in range(3):
+        nd = rng.randint(1, 80)
+        digits = (rng.randint(1, 9),) + tuple(rng.randrange(10) for _ in range(nd - 1))
+        adjusted = rng.randint(0 if role == 2 else -100, 100)
+        exponent = adjusted - nd + 1
+        if exponent < -100:
+            exponent = -100
+        sign = rng.randrange(2) if role == 0 else 0
+        operands.append(D((sign, digits, exponent)))
+    cases.append(tuple(operands))
+cases += [(D('0'), D('0'), D('1')), (D('1'), D('0'), D('1e100'))]
+for triple in cases:
+    expected = Fraction(triple[0]) > Fraction(triple[1]) * Fraction(triple[2])
+    assert string_oracle(*triple) == expected
+    assert _above_recovery_threshold(*triple) == expected
+
+extreme = []
+for exponent in (MIN_EMIN - 10, MIN_EMIN, MAX_EMAX - 80):
+    margin = D((0, (1,), exponent))
+    for digits, offset in (((1,), 0), ((1, 0, 9), -2), ((1, 1), -1), ((1, 1, 1), -2)):
+        extreme.append((D((0, digits, exponent + offset)), margin, D('1.10')))
+extreme += [(D('1'), D((0, (1,), MIN_EMIN)), D((0, (1,), MAX_EMAX - 2))),
+            (D((0, (1,), MAX_EMAX - 2)), D((0, (1,), MAX_EMAX - 4)), D('100'))]
+for triple in extreme:
+    assert _above_recovery_threshold(*triple) == string_oracle(*triple)
+
+context_checks = 0
+for precision in (1, 2, 7):
+    for rounding in (ROUND_DOWN, ROUND_UP):
+        with localcontext() as ctx:
+            ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax = precision, rounding, -3, 3
+            for signal in ctx.traps:
+                ctx.traps[signal] = True
+            ctx.clear_flags()
+            for signal in ctx.flags:
+                ctx.flags[signal] = True
+            before = (ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax, dict(ctx.traps), dict(ctx.flags))
+            for triple in cases[::64] + extreme:
+                assert _above_recovery_threshold(*triple) == string_oracle(*triple)
+                assert (ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax, dict(ctx.traps), dict(ctx.flags)) == before
+                context_checks += 1
+
+now = datetime(2026, 12, 11, tzinfo=timezone.utc)
+valid = [D('1e-100'), D('1e100'), D((0, (1,) * 80, -79)), D((0, (1,) * 80, 21))]
+invalid = [D('1e-101'), D('1e101'), D((0, (1,) * 81, -80)), D((0, (1,) * 80, 22)),
+           D('NaN'), D('Infinity'), 1, 1.0, True, '1', None]
+for value in valid + invalid:
+    controller = LiquidationController('review')
+    snapshot = TimedRisk(SimpleNamespace(equity=value, maintenance_margin=D('0')), now)
+    action = controller.next_action(snapshot, now=now)
+    assert action is None
+    assert controller.trading_allowed == (value in valid if isinstance(value, D) and value.is_finite() else False)
+    assert controller.phase == (Phase.NORMAL if controller.trading_allowed else Phase.BLOCKED)
+    assert controller._last_observed_at == (now if controller.trading_allowed else None)
+print(json.dumps({'seed':20261211,'supported_fraction_cases':len(cases),'compact_extreme_exponent_cases':len(extreme),'hostile_context_checks':context_checks,'public_input_boundaries':len(valid)+len(invalid),'production_approved':False},sort_keys=True))
