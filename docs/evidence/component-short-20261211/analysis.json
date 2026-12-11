@@ -749,7 +749,12 @@
       "journal_postings": 36,
       "strict_matching": "passed",
       "independent_cashflow": "passed",
-      "one_historical_fill_replay": "passed",
+      "one_historical_fill_replay": {
+        "valuation_matches": true,
+        "recorded_admission_predicates_status": "UNSUPPORTED",
+        "recorded_admission_predicates_reason": "decision_kind_not_supported",
+        "scope": "One historical FILL numerical valuation only; no historical execution, authorization or clock freshness proof"
+      },
       "all_user_table_reopen_hashes_equal": true
     }
   },

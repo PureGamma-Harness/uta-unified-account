@@ -36,7 +36,9 @@ admission 库重开确认 12 OPEN、四个被拒 ID 无订单，接受户版本2
 matching 库重开确认 8 unique receipts /16 fill、16 FILLED +16 OPEN，买卖仓位 ±8、
 cost ±800、各余额999999.68、每 fill fee0.04、总 fee0.64、opening PnL0，以及
 18 journal events /36 postings。`Matcher.verify(strict=True)` 为8/16/0，独立 cashflow
-replay 与一条历史 FILL replay 通过。订单/仓位/fill/match/ledger 原始行与全部 user tables
+replay 通过；一条历史 FILL 的 numerical valuation replay 为 matches=true。该 FILL 的
+admission predicates 明确为 UNSUPPORTED / decision_kind_not_supported，不证明历史执行、
+授权或当时 quote freshness。订单/仓位/fill/match/ledger 原始行与全部 user tables
 规范编码散列均跨重开相等，包括五个 audit 表，schema 未被重开修复或迁移。
 
 单节点写连接实际验证 WAL / `synchronous=2`（FULL）。内存参考没有数据库；其他两库都是
