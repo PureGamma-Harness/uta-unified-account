@@ -1,0 +1,76 @@
+{
+  "historical_fill_replay": {
+    "admission": {
+      "checks": {},
+      "differences": {},
+      "eligible": null,
+      "excluded": [
+        "historical clock freshness",
+        "writer ownership",
+        "API authorization",
+        "matching or command re-execution",
+        "business rejection archive",
+        "concurrent orders under arbitrary partial-fill sequences"
+      ],
+      "matches": null,
+      "reason": "decision_kind_not_supported",
+      "scope": "recorded linear financial admission predicates",
+      "status": "UNSUPPORTED"
+    },
+    "artifact_id": "artifact:0019b231d3e0ab2c8785af371be01c7b858b76a23127834c58ecad84e9c6cb01",
+    "decision_id": "decision:25d9197b6194e9db983cca7963027b772144545a21cadc96890c451295260c30",
+    "differences": {},
+    "market_snapshot_id": "market:3026a7f71e89899bc958eb8e14d583f4b1e9022e10680fb23c6c5b264a9e0880",
+    "matches": true,
+    "operation": {},
+    "policy_id": "policy:2cdbd999a26fcac6d5dd9ede5fa3795c8beac7de63301fa15318f2b3acc0c657",
+    "scope": "numerical valuation plus separately scoped admission predicates; no historical re-execution or live freshness claim",
+    "valuation_matches": true,
+    "values": {
+      "after": {
+        "available_margin": "999839.36",
+        "equity": "999999.96",
+        "initial_margin": "10",
+        "maintenance_margin": "5",
+        "open_order_margin": "150.6"
+      },
+      "before": {
+        "available_margin": "999839.36",
+        "equity": "1000000",
+        "initial_margin": "0",
+        "maintenance_margin": "0",
+        "open_order_margin": "160.64"
+      }
+    }
+  },
+  "independent_cashflow": {
+    "accounts": 2,
+    "active_imports": 0,
+    "fills": 16,
+    "ledger_events": 18,
+    "matches": 8,
+    "matching_only": true,
+    "nonzero_liabilities": 0,
+    "orders": 32,
+    "paired_fills": 16,
+    "positions": 2,
+    "status": "passed",
+    "unpaired_fills": 0
+  },
+  "ledger_events": 18,
+  "ledger_postings": 36,
+  "profile": null,
+  "stage": 6,
+  "strict_matching": {
+    "ledger_events": 18,
+    "matches": 8,
+    "paired_fills": 16,
+    "unpaired_fills": 0
+  },
+  "success": true,
+  "total_fees": "0.64",
+  "unique_verified_trades": 8,
+  "verified_paired_fills": 16,
+  "wall_setup_ns": 0,
+  "work_wall_ns": 61432673
+}

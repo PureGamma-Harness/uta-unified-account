@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "status": "NOT_RUN_SCOPE_REVIEW_PENDING",
+  "financial_source_commit": "8af7584c0a2fb184246a492b1913c17301966bd8",
+  "financial_uta_tree": "583a3f7acd877b825c403f6ed143287124e2cc7a",
+  "diagnostic_branch": "diagnostic/component-profile-20261211",
+  "financial_source_policy": "All UTA Python source bytes and loaded import origins must match 8af; no new matching branch or historical runtime capsule",
+  "public_method_reference": {
+    "commit": "f69c11dc822fc9c442913dbcd5dc8c7cf2f3ae91",
+    "files": [
+      "docs/matching-component-profile.md",
+      "docs/matching-component-profile-delivery.md",
+      "benchmarks/matching_profile_case.py"
+    ],
+    "reuse": "Fresh small book; native quote/fee/scale; paired fills+positions+journals+reopen; exclusive cProfile self groups; no cumulative sums",
+    "not_invoked": "Historical120s multi-authority host/snapshot/LINE observer; no historical output path or actor reuse"
+  },
+  "existing_cli_review": {
+    "benchmarks/run_benchmark.py": "compute/order lifecycle includes cancellation and default long/open-loop control; does not implement matching; not invoked",
+    "scripts/benchmark_pm.py": "six-scenario PM and Simulator lifecycle are distinct from native legacy_reference admission/matching; not invoked"
+  },
+  "controller": {
+    "proposed_path": "benchmarks/profile_components_short.py",
+    "implementation_status": "NOT_IMPLEMENTED_PENDING_SCOPE_REVIEW",
+    "stdlib_only": true,
+    "native_method_or_clock_patching": false,
+    "sqlite_LINE_or_trace_observer": false,
+    "profiler": "stdlib cProfile/pstats; no monitoring tool or SQL callbacks",
+    "execution": "six sequential fresh owned child phases; one live target child at a time; one allowed CPU pinned; no app workers or threads"
+  },
+  "namespace": {
+    "private_new_root": "/workspace/uta-component-short-20261211-private/run-01",
+    "exclusive_creation": true,
+    "preserve_partial_and_first_outputs": true,
+    "retry_or_warmup": false,
+    "databases": [
+      "admission.sqlite3",
+      "matching.sqlite3"
+    ],
+    "prior_authorities_allowed": false
+  },
+  "bounds": {
+    "phase_target_timeout_seconds": 8,
+    "phase_hard_completion_limit_seconds": 10,
+    "host_work_sequence_deadline_seconds": 55,
+    "host_final_capture_seal_reserve_seconds": 5,
+    "total_active_wall_limit_seconds": 60,
+    "logical_data_bytes_max": 67108864,
+    "files_max": 128,
+    "combined_raw_stdout_stderr_bytes_max": 262144,
+    "profile_function_rows_max_each": 4096,
+    "only_new_owned_children_may_be_terminated": true,
+    "protected_pid_numbers": [
+      4471,
+      8784,
+      122905,
+      122907,
+      123007,
+      123009,
+      310035,
+      310039,
+      310266,
+      310269
+    ],
+    "on_overrun": "Stop sequence; preserve first partial output/DB/profiler; mark UNKNOWN/INVALID; no retry or next stage. OS-blocked teardown cannot be claimed as hard realtime."
+  },
+  "common_authority": {
+    "host": "single node",
+    "sqlite": "WAL and synchronous FULL validated on actual write connections",
+    "replication": false,
+    "mode": "native legacy_reference linear USD; not configured PM/spot/borrow",
+    "asset_scales": {
+      "USD": 8
+    },
+    "instrument": {
+      "symbol": "BTC-PERP",
+      "mark": "100",
+      "initial_margin_rate": "0.1",
+      "maintenance_margin_rate": "0.05"
+    },
+    "fee_rate": "0.0004",
+    "decision_audit": true,
+    "reserve_cache_size": 0,
+    "market_cache_size": 0,
+    "clock": "native aware UTC; no custom/frozen clock",
+    "max_price_age_seconds": 5,
+    "native_max_future_skew_seconds": 1,
+    "selection": "baseline native scan only"
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "memory_reference_risk",
+      "max_target_seconds": 8,
+      "database": null,
+      "profile": "memory-risk.prof",
+      "workload": {
+        "calls": 2000,
+        "function": "uta.risk.calculate_risk",
+        "accounts": 1,
+        "balances": {
+          "USD": "1000"
+        },
+        "positions": {
+          "BTC-PERP": {
+            "quantity": "1",
+            "entry_price": "100"
+          }
+        },
+        "liabilities": {},
+        "open_order_margin": "0"
+      },
+      "expected": {
+        "completed_reference_calculations": 2000,
+        "business_acceptances": null,
+        "business_rejections": null,
+        "risk": {
+          "equity": "1000",
+          "initial_margin": "10",
+          "maintenance_margin": "5",
+          "open_order_margin": "0",
+          "available_margin": "990",
+          "margin_ratio": "200"
+        }
+      },
+      "label": "Standalone in-memory reference; not full service risk or admission throughput"
+    },
+    {
+      "id": 2,
+      "name": "admission_setup_and_profile",
+      "max_target_seconds": 8,
+      "database": "admission.sqlite3",
+      "profile": "admission.prof",
+      "workload": {
+        "accounts": 16,
+        "requests": 16,
+        "orders_per_account": 1,
+        "funded_accounts": 12,
+        "funded_balance_each": "1000",
+        "low_balance_accounts": 4,
+        "low_balance_each": "1",
+        "quantity": "1",
+        "limit_price": "100",
+        "symbol": "BTC-PERP",
+        "quote_policy": "fresh native quote before each one submission; quote publication excluded from submission profile but included in phase wall"
+      },
+      "expected": {
+        "admission_commits": 12,
+        "expected_business_rejections": 4,
+        "only_business_rejection": {
+          "code": "insufficient_margin",
+          "status": 409
+        },
+        "open_orders": 12,
+        "reserve_each_accepted": "10.04",
+        "total_reserve": "120.48",
+        "positions": 0,
+        "fills": 0,
+        "matching_trades": 0,
+        "customer_cash_total": "12004",
+        "journal_events": 16,
+        "journal_postings": 32
+      },
+      "count_unit": "Successful native submit_order return after actual financial COMMIT; no enqueue/ACK or cancel counted"
+    },
+    {
+      "id": 3,
+      "name": "admission_reopen_verify",
+      "max_target_seconds": 8,
+      "database": "admission.sqlite3",
+      "profile": null,
+      "checks": [
+        "new-process native reopen with same source; no changed schema/financial rows",
+        "12 exact OPEN orders and 4 absent rejected order IDs",
+        "accepted account versions2 and rejected account versions1",
+        "cash unchanged; positions/fills absent; exact reserve120.48",
+        "ledger chain and all16 deposit events/32 postings; per-asset zero sum"
+      ],
+      "no_live_risk_freshness_bypass": true
+    },
+    {
+      "id": 4,
+      "name": "matching_setup_and_service_risk_profile",
+      "max_target_seconds": 8,
+      "database": "matching.sqlite3",
+      "profile": "service-risk.prof",
+      "workload": {
+        "accounts": [
+          "buyer",
+          "seller"
+        ],
+        "deposit_each": "1000000",
+        "resting_orders": 32,
+        "orders_each_side": 16,
+        "insertion_order": "for index0..15: buyer order then seller order",
+        "quantity_each_buy": "1",
+        "quantity_each_sell": "-1",
+        "buy_limit": "100",
+        "sell_limit": "100",
+        "quote_policy": "fresh native quote before each setup admission; one fresh quote immediately before64 risk calls; no within-profile republish",
+        "actual_service_risk_calls": 64,
+        "risk_account_sequence": "buyer/seller alternating;32 each",
+        "risk_function": "ExchangeService.risk (includes connection/BEGIN/SQL/reserve/COMMIT; never label pure computation)"
+      },
+      "expected": {
+        "setup_admission_commits": 32,
+        "setup_rejections": 0,
+        "pretrade_reserve_each": "160.64",
+        "native_risk_reports": 64,
+        "native_risk_each": {
+          "equity": "1000000",
+          "initial_margin": "0",
+          "maintenance_margin": "0",
+          "open_order_margin": "160.64",
+          "available_margin": "999839.36"
+        }
+      },
+      "setup_is_not_matching_time": true
+    },
+    {
+      "id": 5,
+      "name": "one_native_paired_matching_profile",
+      "max_target_seconds": 8,
+      "database": "matching.sqlite3",
+      "profile": "matching.prof",
+      "workload": {
+        "function": "Matcher.match_once",
+        "symbol": "BTC-PERP",
+        "max_matches": 8,
+        "calls": 1,
+        "quote_policy": "one fresh native quote after same-source native reopen and immediately before the one profiled matching call; no within-call republish or retry"
+      },
+      "expected": {
+        "unique_confirmed_trades": 8,
+        "paired_fills": 16,
+        "unpaired_fills": 0,
+        "cancelled_orders": 0,
+        "blocked": 0,
+        "filled_orders": 16,
+        "remaining_open_orders": 16,
+        "buyer_position": "8",
+        "seller_position": "-8",
+        "buyer_cost_basis": "800",
+        "seller_cost_basis": "-800",
+        "customer_balance_each": "999999.68",
+        "fee_each_fill": "0.04",
+        "total_fees": "0.64",
+        "opening_realized_pnl": "0",
+        "journal_events": 18,
+        "journal_postings": 36
+      },
+      "count_unit": "One trade only after matching COMMIT returns plus both fills/positions/journals verify; two legs are not two trades"
+    },
+    {
+      "id": 6,
+      "name": "matching_reopen_financial_verify",
+      "max_target_seconds": 8,
+      "database": "matching.sqlite3",
+      "profile": null,
+      "checks": [
+        "same-source native reopen; Matcher(initialize=False)",
+        "raw schema/financial snapshot identical before/after reopen",
+        "8 unique trade receipts;16 fills;16FILLED+16OPEN exact price-time maker order",
+        "independent Fraction/integer position quantity and signed cost; customer cash and fees",
+        "18 complete journal events/36 postings with exact paired fill event IDs and per-asset zero sum",
+        "Matcher.verify(strict=True) matches8 paired_fills16 unpaired0",
+        "reconcile_exchange cashflow replay passed; one historical FILL audit replay passed"
+      ],
+      "quote_policy": "No fresh quote needed for raw committed-state/strict historical reconciliation; do not request stale live risk and do not refresh a failed profile"
+    }
+  ],
+  "timing_contract": {
+    "wall": "Separate phase wall, setup, quote publication, each measured operation and end-reopen verification; all active lifecycle included in one outer bound",
+    "profiler": "Save raw .prof and every bounded function row; sum only mutually exclusive self times",
+    "exclusive_groups": [
+      "reference_arithmetic",
+      "json_serialization",
+      "sqlite_connection_setup_native",
+      "transaction_guard_python",
+      "sqlite_commit_api_native_when_distinct",
+      "sqlite_rollback_api_native",
+      "sqlite_execute_fetch_other_native",
+      "book_selection_ordering_python",
+      "risk_reserve_python",
+      "ledger_accounting_python",
+      "decision_audit_python",
+      "matching_orchestration_python",
+      "diagnostic_control_python",
+      "other"
+    ],
+    "cumulative_times_overlap_do_not_sum": true,
+    "commit_evidence": "Distinct sqlite3.Connection.commit CAPI self-time if cProfile exposes that row; otherwise null. Not fsync duration or replicated durability. Aggregate SQL execute remains unresolved.",
+    "fsync_seconds": null,
+    "percentiles": null,
+    "end_to_end_tps": null,
+    "capacity_or_10000_per_second_claim": false
+  },
+  "source_and_environment": {
+    "system_before_plan_sha256": "6f9c6cd02a59093eb357b7c4c45f76b644034ae33c0b47f0088a809f6d885cc2",
+    "current_python": "3.12.14",
+    "current_sqlite": "3.53.1",
+    "current_cpu": "AMD EPYC 9V74;5 allowed CPUs; cgroup quota4 CPU equivalents",
+    "target_cpu_affinity": [
+      0
+    ],
+    "memory_limit_bytes": 17179869184,
+    "storage": "workspace overlay; physical medium NOT_OBSERVED",
+    "other_teams": "Concurrent team activity exists; not enumerated or controlled; no isolated-host claim",
+    "before_after": "retain exact command/argv/cwd/env/source and controller commits/source hashes/runtime metadata/actual child exits+reap/raw stdout+stderr/profiler/input+DB result manifests"
+  },
+  "invalid_sample_policy": [
+    "Any unknown exception or business code other than four expected insufficient_margin409 rejects is technical failure",
+    "Stale/future quote; blocked/cancelled matching; fewer or more than8 matched trades; missing financial closure invalidates the sample",
+    "First failed/partial results and databases are retained; no correction rerun under this plan",
+    "No source or risk/fee/TTL/cache/schema mechanism change to make a timing pass"
+  ],
+  "non_goals": [
+    "No network/auth/old observer/old PID or authority access",
+    "No new matching implementation performance before independent functional closure",
+    "No long/open-loop run; no replication/HA/30minute/production/financial approval",
+    "No comparison ratio with historical f69 quantities/prices or old hardware; future candidate requires exact same frozen workload and separate approval"
+  ]
+}

@@ -1,0 +1,2634 @@
+{
+  "all_user_table_digests": {
+    "ledger_assets": {
+      "canonical_rows_sha256": "eb0f264a82f0611b04f8431d8e32fc8a26c4e36a7eeb04eb6ce43c820a1773b3",
+      "rows": 1
+    },
+    "ledger_balances": {
+      "canonical_rows_sha256": "8e4ee0ec7cd7f2cbcb34515474a7a53b94a0e8138a35759a8c9a1b83c57f0d1c",
+      "rows": 4
+    },
+    "ledger_events": {
+      "canonical_rows_sha256": "b82a93027ab42aaea23ffa2730ed9b0c482274a87c6fe51705ce3c083d225fa9",
+      "rows": 18
+    },
+    "ledger_postings": {
+      "canonical_rows_sha256": "a3e1f516e1a556c188ada42a8181924fbf099ec9fdfe0c51dd755e2badc13987",
+      "rows": 36
+    },
+    "ledger_schema": {
+      "canonical_rows_sha256": "ee534a035cbb9e7e8dafa6e5506a9cb92e40e05b318baab32b2200ea8b9dcfef",
+      "rows": 1
+    },
+    "uta_accounts": {
+      "canonical_rows_sha256": "5637b179b4c17c6bac2dd8cb7edd46b6852a7839c1fa3f3b0bb6da6aa5a63b13",
+      "rows": 2
+    },
+    "uta_audit_capability": {
+      "canonical_rows_sha256": "8148c849279e8823e62744293bb3ecb2dbbca7dcb16993dc79c15ad460dc1b95",
+      "rows": 1
+    },
+    "uta_authority": {
+      "canonical_rows_sha256": "6826e8b159309856e28a83ad7ae340738ae174d1e5e72a2cc9828266e62ade3f",
+      "rows": 1
+    },
+    "uta_code_artifacts": {
+      "canonical_rows_sha256": "1557d31573dd1b878ef50f71213145b990dd6bb9b86bf4ce7e245d4e953b340c",
+      "rows": 1
+    },
+    "uta_config": {
+      "canonical_rows_sha256": "0fbc36a15aff27fb34f5421ce0599e6dbc8d3bc67132c4570a1f858792af3407",
+      "rows": 3
+    },
+    "uta_deposits": {
+      "canonical_rows_sha256": "b3f6f8bb7d235ad0abe0594896d62a275bb6024beb9494d073399a910ce2cb04",
+      "rows": 2
+    },
+    "uta_events": {
+      "canonical_rows_sha256": "fe3aa14e5a6e36037146804d0c5b34b12a3c7652282480e682de85c2244ada4d",
+      "rows": 112
+    },
+    "uta_fills": {
+      "canonical_rows_sha256": "29af8805cdfe75287b5b84cd7fcae251437b781b7a80b097c864bdfea7f219b0",
+      "rows": 16
+    },
+    "uta_liabilities": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_liquidation_accounts": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_market": {
+      "canonical_rows_sha256": "77419a038ebf61dca11c216d356aba49ba084c44145bf903de2cbbf035520fb4",
+      "rows": 1
+    },
+    "uta_market_history": {
+      "canonical_rows_sha256": "ea3988fc1d467868203b38989ef63a3aeda4642f9c4e0f8b7fb96e368c0bcc5c",
+      "rows": 35
+    },
+    "uta_matches": {
+      "canonical_rows_sha256": "e8beb4b005e78f94343d8b064a6d8a61434d2300f966385a941b65b67bee92a4",
+      "rows": 8
+    },
+    "uta_matching_schema": {
+      "canonical_rows_sha256": "ee534a035cbb9e7e8dafa6e5506a9cb92e40e05b318baab32b2200ea8b9dcfef",
+      "rows": 1
+    },
+    "uta_orders": {
+      "canonical_rows_sha256": "128f56f913a7575067368dfb8427e426c71de26b888fb86c2b75689b428287ed",
+      "rows": 32
+    },
+    "uta_positions": {
+      "canonical_rows_sha256": "6f819ddfac60643bf02acdc0a10e4095206a6a8b57b1c8d86770b6d599d5c6f1",
+      "rows": 2
+    },
+    "uta_risk_decisions": {
+      "canonical_rows_sha256": "f5c4769e84a3ac64529b8c18cac0ac9fd6f4cf31940857f1e6dbb9274efab394",
+      "rows": 48
+    },
+    "uta_risk_policies": {
+      "canonical_rows_sha256": "006f9e87fc9865e1a3e16902347ee2409789c1a0d7cc0714ee7c3ff75dc72686",
+      "rows": 1
+    },
+    "uta_schema": {
+      "canonical_rows_sha256": "fcef7b4fb29d3eab7ba6209e5d1db8ef29330a6072c8d4169351108f914261db",
+      "rows": 1
+    }
+  },
+  "ledger_verified": 18,
+  "schema": [
+    {
+      "name": "audit_fill_requires_decision",
+      "sql": "CREATE TRIGGER audit_fill_requires_decision BEFORE INSERT ON uta_fills WHEN NEW.execution_decision_id IS NULL BEGIN SELECT RAISE(ABORT,'audit decision required for new fill'); END",
+      "tbl_name": "uta_fills",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_market_insert_requires_history",
+      "sql": "CREATE TRIGGER audit_market_insert_requires_history BEFORE INSERT ON uta_market WHEN NOT EXISTS (SELECT 1 FROM uta_market_history WHERE payload=NEW.payload) BEGIN SELECT RAISE(ABORT,'full market history is required'); END",
+      "tbl_name": "uta_market",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_market_update_requires_history",
+      "sql": "CREATE TRIGGER audit_market_update_requires_history BEFORE UPDATE ON uta_market WHEN NOT EXISTS (SELECT 1 FROM uta_market_history WHERE payload=NEW.payload) BEGIN SELECT RAISE(ABORT,'full market history is required'); END",
+      "tbl_name": "uta_market",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_order_requires_decision",
+      "sql": "CREATE TRIGGER audit_order_requires_decision BEFORE INSERT ON uta_orders WHEN NEW.admission_decision_id IS NULL BEGIN SELECT RAISE(ABORT,'audit decision required for new order'); END",
+      "tbl_name": "uta_orders",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_delete BEFORE DELETE ON uta_audit_capability BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_replace BEFORE INSERT ON uta_audit_capability WHEN EXISTS (SELECT 1 FROM uta_audit_capability WHERE singleton=NEW.singleton) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_update",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_update BEFORE UPDATE ON uta_audit_capability BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_delete BEFORE DELETE ON uta_code_artifacts BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_replace BEFORE INSERT ON uta_code_artifacts WHEN EXISTS (SELECT 1 FROM uta_code_artifacts WHERE artifact_id=NEW.artifact_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_update",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_update BEFORE UPDATE ON uta_code_artifacts BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_delete BEFORE DELETE ON uta_market_history BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_replace BEFORE INSERT ON uta_market_history WHEN EXISTS (SELECT 1 FROM uta_market_history WHERE snapshot_id=NEW.snapshot_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_update",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_update BEFORE UPDATE ON uta_market_history BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_delete BEFORE DELETE ON uta_risk_decisions BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_replace BEFORE INSERT ON uta_risk_decisions WHEN EXISTS (SELECT 1 FROM uta_risk_decisions WHERE decision_id=NEW.decision_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_update",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_update BEFORE UPDATE ON uta_risk_decisions BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_delete BEFORE DELETE ON uta_risk_policies BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_replace BEFORE INSERT ON uta_risk_policies WHEN EXISTS (SELECT 1 FROM uta_risk_policies WHERE policy_id=NEW.policy_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_update",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_update BEFORE UPDATE ON uta_risk_policies BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_assets",
+      "sql": "CREATE TABLE ledger_assets (\n        asset TEXT PRIMARY KEY, scale INTEGER NOT NULL CHECK (scale BETWEEN 0 AND 18))",
+      "tbl_name": "ledger_assets",
+      "type": "table"
+    },
+    {
+      "name": "ledger_assets_no_delete",
+      "sql": "CREATE TRIGGER ledger_assets_no_delete\n        BEFORE DELETE ON ledger_assets BEGIN SELECT RAISE(ABORT, 'asset scales are immutable'); END",
+      "tbl_name": "ledger_assets",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_assets_no_update",
+      "sql": "CREATE TRIGGER ledger_assets_no_update\n        BEFORE UPDATE ON ledger_assets BEGIN SELECT RAISE(ABORT, 'asset scales are immutable'); END",
+      "tbl_name": "ledger_assets",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_balances",
+      "sql": "CREATE TABLE ledger_balances (\n        account TEXT NOT NULL, asset TEXT NOT NULL REFERENCES ledger_assets(asset),\n        units TEXT NOT NULL, PRIMARY KEY (account, asset))",
+      "tbl_name": "ledger_balances",
+      "type": "table"
+    },
+    {
+      "name": "ledger_events",
+      "sql": "CREATE TABLE ledger_events (\n        sequence INTEGER PRIMARY KEY, event_id TEXT NOT NULL UNIQUE,\n        fingerprint TEXT NOT NULL, previous_hash TEXT NOT NULL,\n        event_hash TEXT NOT NULL, sealed INTEGER NOT NULL CHECK (sealed IN (0, 1)))",
+      "tbl_name": "ledger_events",
+      "type": "table"
+    },
+    {
+      "name": "ledger_events_no_delete",
+      "sql": "CREATE TRIGGER ledger_events_no_delete\n        BEFORE DELETE ON ledger_events BEGIN SELECT RAISE(ABORT, 'journal is append-only'); END",
+      "tbl_name": "ledger_events",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_events_seal_only",
+      "sql": "CREATE TRIGGER ledger_events_seal_only\n        BEFORE UPDATE ON ledger_events\n        WHEN OLD.sealed != 0 OR NEW.sealed != 1 OR NEW.sequence != OLD.sequence\n          OR NEW.event_id != OLD.event_id OR NEW.fingerprint != OLD.fingerprint\n          OR NEW.previous_hash != OLD.previous_hash OR NEW.event_hash != OLD.event_hash\n        BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_events",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings",
+      "sql": "CREATE TABLE ledger_postings (\n        sequence INTEGER NOT NULL REFERENCES ledger_events(sequence),\n        ordinal INTEGER NOT NULL CHECK (ordinal >= 0), account TEXT NOT NULL,\n        asset TEXT NOT NULL REFERENCES ledger_assets(asset), units TEXT NOT NULL,\n        PRIMARY KEY (sequence, ordinal))",
+      "tbl_name": "ledger_postings",
+      "type": "table"
+    },
+    {
+      "name": "ledger_postings_no_delete",
+      "sql": "CREATE TRIGGER ledger_postings_no_delete\n        BEFORE DELETE ON ledger_postings BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings_no_update",
+      "sql": "CREATE TRIGGER ledger_postings_no_update\n        BEFORE UPDATE ON ledger_postings BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings_unsealed_only",
+      "sql": "CREATE TRIGGER ledger_postings_unsealed_only\n        BEFORE INSERT ON ledger_postings\n        WHEN (SELECT sealed FROM ledger_events WHERE sequence = NEW.sequence) != 0\n        BEGIN SELECT RAISE(ABORT, 'journal is sealed'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_schema",
+      "sql": "CREATE TABLE ledger_schema (\n        singleton INTEGER PRIMARY KEY CHECK (singleton = 1),\n        version INTEGER NOT NULL)",
+      "tbl_name": "ledger_schema",
+      "type": "table"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_assets_1",
+      "sql": null,
+      "tbl_name": "ledger_assets",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_balances_1",
+      "sql": null,
+      "tbl_name": "ledger_balances",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_events_1",
+      "sql": null,
+      "tbl_name": "ledger_events",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_postings_1",
+      "sql": null,
+      "tbl_name": "ledger_postings",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_accounts_1",
+      "sql": null,
+      "tbl_name": "uta_accounts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_code_artifacts_1",
+      "sql": null,
+      "tbl_name": "uta_code_artifacts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_config_1",
+      "sql": null,
+      "tbl_name": "uta_config",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_deposits_1",
+      "sql": null,
+      "tbl_name": "uta_deposits",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_fills_1",
+      "sql": null,
+      "tbl_name": "uta_fills",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_liabilities_1",
+      "sql": null,
+      "tbl_name": "uta_liabilities",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_liquidation_accounts_1",
+      "sql": null,
+      "tbl_name": "uta_liquidation_accounts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_market_history_1",
+      "sql": null,
+      "tbl_name": "uta_market_history",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_market_history_2",
+      "sql": null,
+      "tbl_name": "uta_market_history",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_matches_1",
+      "sql": null,
+      "tbl_name": "uta_matches",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_matches_2",
+      "sql": null,
+      "tbl_name": "uta_matches",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_matches_3",
+      "sql": null,
+      "tbl_name": "uta_matches",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_orders_1",
+      "sql": null,
+      "tbl_name": "uta_orders",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_positions_1",
+      "sql": null,
+      "tbl_name": "uta_positions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_decisions_1",
+      "sql": null,
+      "tbl_name": "uta_risk_decisions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_decisions_2",
+      "sql": null,
+      "tbl_name": "uta_risk_decisions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_policies_1",
+      "sql": null,
+      "tbl_name": "uta_risk_policies",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)",
+      "tbl_name": "sqlite_sequence",
+      "type": "table"
+    },
+    {
+      "name": "uta_accounts",
+      "sql": "CREATE TABLE uta_accounts (account_id TEXT PRIMARY KEY, version INTEGER NOT NULL CHECK(version >= 0))",
+      "tbl_name": "uta_accounts",
+      "type": "table"
+    },
+    {
+      "name": "uta_audit_capability",
+      "sql": "CREATE TABLE uta_audit_capability (singleton INTEGER PRIMARY KEY CHECK(singleton=1),format INTEGER NOT NULL,enabled_at TEXT NOT NULL,legacy_event_watermark INTEGER NOT NULL,legacy_order_count INTEGER NOT NULL,legacy_fill_count INTEGER NOT NULL,gaps TEXT NOT NULL)",
+      "tbl_name": "uta_audit_capability",
+      "type": "table"
+    },
+    {
+      "name": "uta_authority",
+      "sql": "CREATE TABLE uta_authority (singleton INTEGER PRIMARY KEY CHECK(singleton=1), kind TEXT NOT NULL CHECK(kind IN ('exchange','research')))",
+      "tbl_name": "uta_authority",
+      "type": "table"
+    },
+    {
+      "name": "uta_code_artifacts",
+      "sql": "CREATE TABLE uta_code_artifacts (artifact_id TEXT PRIMARY KEY,manifest TEXT NOT NULL)",
+      "tbl_name": "uta_code_artifacts",
+      "type": "table"
+    },
+    {
+      "name": "uta_config",
+      "sql": "CREATE TABLE uta_config (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+      "tbl_name": "uta_config",
+      "type": "table"
+    },
+    {
+      "name": "uta_deposits",
+      "sql": "CREATE TABLE uta_deposits (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), event_id TEXT NOT NULL,\n                asset TEXT NOT NULL, amount TEXT NOT NULL, PRIMARY KEY(account_id,event_id))",
+      "tbl_name": "uta_deposits",
+      "type": "table"
+    },
+    {
+      "name": "uta_events",
+      "sql": "CREATE TABLE uta_events (\n                sequence INTEGER PRIMARY KEY AUTOINCREMENT, event_type TEXT NOT NULL,\n                account_id TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+      "tbl_name": "uta_events",
+      "type": "table"
+    },
+    {
+      "name": "uta_events_no_delete",
+      "sql": "CREATE TRIGGER uta_events_no_delete BEFORE DELETE ON uta_events BEGIN SELECT RAISE(ABORT,'events are immutable'); END",
+      "tbl_name": "uta_events",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_events_no_update",
+      "sql": "CREATE TRIGGER uta_events_no_update BEFORE UPDATE ON uta_events BEGIN SELECT RAISE(ABORT,'events are immutable'); END",
+      "tbl_name": "uta_events",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_fills",
+      "sql": "CREATE TABLE uta_fills (\n                account_id TEXT NOT NULL, fill_id TEXT NOT NULL, order_id TEXT NOT NULL,\n                quantity TEXT NOT NULL, price TEXT NOT NULL, realized_pnl TEXT NOT NULL, fee TEXT NOT NULL, execution_decision_id TEXT REFERENCES uta_risk_decisions(decision_id) DEFERRABLE INITIALLY DEFERRED,\n                PRIMARY KEY(account_id,fill_id), FOREIGN KEY(account_id,order_id) REFERENCES uta_orders(account_id,order_id))",
+      "tbl_name": "uta_fills",
+      "type": "table"
+    },
+    {
+      "name": "uta_liabilities",
+      "sql": "CREATE TABLE uta_liabilities (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), asset TEXT NOT NULL,\n                principal TEXT NOT NULL, interest TEXT NOT NULL,\n                PRIMARY KEY(account_id,asset))",
+      "tbl_name": "uta_liabilities",
+      "type": "table"
+    },
+    {
+      "name": "uta_liquidation_accounts",
+      "sql": "CREATE TABLE uta_liquidation_accounts (\n                account_id TEXT PRIMARY KEY REFERENCES uta_accounts(account_id),\n                state TEXT NOT NULL CHECK(state IN ('NORMAL','LIQUIDATING','BANKRUPT','BLOCKED')),\n                cycle INTEGER NOT NULL, revision INTEGER NOT NULL,\n                plan_market_version INTEGER, plan_position_digest TEXT)",
+      "tbl_name": "uta_liquidation_accounts",
+      "type": "table"
+    },
+    {
+      "name": "uta_market",
+      "sql": "CREATE TABLE uta_market (singleton INTEGER PRIMARY KEY CHECK(singleton=1), payload TEXT NOT NULL)",
+      "tbl_name": "uta_market",
+      "type": "table"
+    },
+    {
+      "name": "uta_market_history",
+      "sql": "CREATE TABLE uta_market_history (snapshot_id TEXT PRIMARY KEY,content_digest TEXT NOT NULL UNIQUE,payload TEXT NOT NULL,origin TEXT NOT NULL,recorded_at TEXT NOT NULL)",
+      "tbl_name": "uta_market_history",
+      "type": "table"
+    },
+    {
+      "name": "uta_matches",
+      "sql": "CREATE TABLE uta_matches (\n                    sequence INTEGER PRIMARY KEY AUTOINCREMENT, trade_id TEXT NOT NULL UNIQUE,\n                    symbol TEXT NOT NULL, buy_account_id TEXT NOT NULL, buy_order_id TEXT NOT NULL,\n                    buy_fill_id TEXT NOT NULL, sell_account_id TEXT NOT NULL, sell_order_id TEXT NOT NULL,\n                    sell_fill_id TEXT NOT NULL, buy_filled_before TEXT NOT NULL,\n                    sell_filled_before TEXT NOT NULL, quantity TEXT NOT NULL, price TEXT NOT NULL,\n                    market_version INTEGER NOT NULL, buy_version INTEGER NOT NULL,\n                    sell_version INTEGER NOT NULL, created_at TEXT NOT NULL,\n                    UNIQUE(buy_account_id,buy_fill_id), UNIQUE(sell_account_id,sell_fill_id),\n                    FOREIGN KEY(buy_account_id,buy_fill_id) REFERENCES uta_fills(account_id,fill_id),\n                    FOREIGN KEY(sell_account_id,sell_fill_id) REFERENCES uta_fills(account_id,fill_id))",
+      "tbl_name": "uta_matches",
+      "type": "table"
+    },
+    {
+      "name": "uta_matches_no_delete",
+      "sql": "CREATE TRIGGER uta_matches_no_delete BEFORE DELETE ON uta_matches\n                    BEGIN SELECT RAISE(ABORT,'match receipts are immutable'); END",
+      "tbl_name": "uta_matches",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_matches_no_update",
+      "sql": "CREATE TRIGGER uta_matches_no_update BEFORE UPDATE ON uta_matches\n                    BEGIN SELECT RAISE(ABORT,'match receipts are immutable'); END",
+      "tbl_name": "uta_matches",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_matches_symbol",
+      "sql": "CREATE INDEX uta_matches_symbol ON uta_matches(symbol,sequence)",
+      "tbl_name": "uta_matches",
+      "type": "index"
+    },
+    {
+      "name": "uta_matching_schema",
+      "sql": "CREATE TABLE uta_matching_schema (singleton INTEGER PRIMARY KEY CHECK(singleton=1),version INTEGER NOT NULL)",
+      "tbl_name": "uta_matching_schema",
+      "type": "table"
+    },
+    {
+      "name": "uta_orders",
+      "sql": "CREATE TABLE uta_orders (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), order_id TEXT NOT NULL,\n                symbol TEXT NOT NULL, quantity TEXT NOT NULL, limit_price TEXT NOT NULL,\n                reduce_only INTEGER NOT NULL CHECK(reduce_only IN (0,1)),\n                filled_quantity TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('OPEN','PARTIALLY_FILLED','FILLED','CANCELLED')),\n                version INTEGER NOT NULL, created_at TEXT NOT NULL, fee_notional TEXT NOT NULL DEFAULT '0', charged_fee TEXT NOT NULL DEFAULT '0', admission_decision_id TEXT REFERENCES uta_risk_decisions(decision_id) DEFERRABLE INITIALLY DEFERRED,\n                PRIMARY KEY(account_id,order_id))",
+      "tbl_name": "uta_orders",
+      "type": "table"
+    },
+    {
+      "name": "uta_orders_live",
+      "sql": "CREATE INDEX uta_orders_live ON uta_orders(account_id,status)",
+      "tbl_name": "uta_orders",
+      "type": "index"
+    },
+    {
+      "name": "uta_positions",
+      "sql": "CREATE TABLE uta_positions (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), symbol TEXT NOT NULL,\n                quantity TEXT NOT NULL, cost_basis TEXT NOT NULL,\n                PRIMARY KEY (account_id,symbol))",
+      "tbl_name": "uta_positions",
+      "type": "table"
+    },
+    {
+      "name": "uta_risk_decisions",
+      "sql": "CREATE TABLE uta_risk_decisions (decision_id TEXT PRIMARY KEY,kind TEXT NOT NULL,\n                    account_id TEXT NOT NULL REFERENCES uta_accounts(account_id),business_id TEXT NOT NULL,\n                    market_snapshot_id TEXT NOT NULL REFERENCES uta_market_history(snapshot_id),\n                    artifact_id TEXT NOT NULL REFERENCES uta_code_artifacts(artifact_id),\n                    policy_id TEXT NOT NULL REFERENCES uta_risk_policies(policy_id),pre_version INTEGER NOT NULL,\n                    post_version INTEGER NOT NULL,recorded_at TEXT NOT NULL,input_payload TEXT NOT NULL,\n                    summary_payload TEXT NOT NULL,UNIQUE(kind,account_id,business_id))",
+      "tbl_name": "uta_risk_decisions",
+      "type": "table"
+    },
+    {
+      "name": "uta_risk_policies",
+      "sql": "CREATE TABLE uta_risk_policies (policy_id TEXT PRIMARY KEY,payload TEXT NOT NULL)",
+      "tbl_name": "uta_risk_policies",
+      "type": "table"
+    },
+    {
+      "name": "uta_schema",
+      "sql": "CREATE TABLE uta_schema (version INTEGER NOT NULL)",
+      "tbl_name": "uta_schema",
+      "type": "table"
+    }
+  ],
+  "tables": {
+    "ledger_balances": [
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "units": "99999968000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "units": "-200000000000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "units": "99999968000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "units": "64000000"
+      }
+    ],
+    "ledger_events": [
+      {
+        "event_hash": "fee658c330684016cf9563bfe3b8274d0815718f92cf91aea931ef81841c60dc",
+        "event_id": "deposit:9796e1da52a907df69508d1443be67b4af9a60966f95477841002fc68842a90f",
+        "fingerprint": "065eaf7fee0da67299c26c8498ccb25b15addc29d07b92515c69f57e9724a117",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sealed": 1,
+        "sequence": 1
+      },
+      {
+        "event_hash": "dea3a62648cd934081f539a6c2b4c1240403f21d2389bfee8b7007da5af9f438",
+        "event_id": "deposit:3215ac118fe45bb252886ab262fcb366ef8e3c6fa4cbe6e3efc158786d28d78e",
+        "fingerprint": "ccd27df08d7f32cdd4d0cef6a2fe1eb59dfd587bf1bf9d4f0f0c4b754eadd2fa",
+        "previous_hash": "fee658c330684016cf9563bfe3b8274d0815718f92cf91aea931ef81841c60dc",
+        "sealed": 1,
+        "sequence": 2
+      },
+      {
+        "event_hash": "3fb2d1fc54a4460dccd67de7352f4c2a30b867d75360b5091d4bb4e925cba509",
+        "event_id": "fill:0d1ac95e83967f3c1bb7a3b2a1e9bd2694c6815a18b92779e0010ad6736371b7",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "dea3a62648cd934081f539a6c2b4c1240403f21d2389bfee8b7007da5af9f438",
+        "sealed": 1,
+        "sequence": 3
+      },
+      {
+        "event_hash": "9444f7132c9c3dbfd12a3a1169a6ca49604cd6e67b381d785c277b8be71b430b",
+        "event_id": "fill:3fc2b0ad4cbfa17210fc7a1892716238c647530caebb2fa73458a973d2f9668b",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "3fb2d1fc54a4460dccd67de7352f4c2a30b867d75360b5091d4bb4e925cba509",
+        "sealed": 1,
+        "sequence": 4
+      },
+      {
+        "event_hash": "82042e9dd46caa3667075a0e74ba2cffbcb4ee5fa12547996737499dd3e0f118",
+        "event_id": "fill:37a283b4dc0b3b17b36999d75e10fb15feff0730149b88d99b1fb4d71fac4d6d",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "9444f7132c9c3dbfd12a3a1169a6ca49604cd6e67b381d785c277b8be71b430b",
+        "sealed": 1,
+        "sequence": 5
+      },
+      {
+        "event_hash": "f41b1fe38efe30ca239fbf92f0640209c2a8d4b243ab9043d69c32f48fcdfc55",
+        "event_id": "fill:726935993ac0589ba28e4062294bf010a3d0f6f75134d4fbce4b6d5653eff16b",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "82042e9dd46caa3667075a0e74ba2cffbcb4ee5fa12547996737499dd3e0f118",
+        "sealed": 1,
+        "sequence": 6
+      },
+      {
+        "event_hash": "2f4526a1e43497438cfdc5f26cef9b496734a72fb50f466f3670f1afde1c9421",
+        "event_id": "fill:05dd6163625bf9a99dc47bde5a9801bef62420568981cadb39f682817dcc2a0f",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "f41b1fe38efe30ca239fbf92f0640209c2a8d4b243ab9043d69c32f48fcdfc55",
+        "sealed": 1,
+        "sequence": 7
+      },
+      {
+        "event_hash": "5135184f6f29275aabea5a0d545739f77ad12c79e7e0a5c2359648c2ac4450aa",
+        "event_id": "fill:e314e5f88ca046abe251148e10e4c54baa1ba25ff5b622644b98cad9af28fb0c",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "2f4526a1e43497438cfdc5f26cef9b496734a72fb50f466f3670f1afde1c9421",
+        "sealed": 1,
+        "sequence": 8
+      },
+      {
+        "event_hash": "43630c7723338361bf4715944576d3b380555b915af128661653ceab5052a09a",
+        "event_id": "fill:c1f110623001fa517f12c7575b36e8bbc56ddd96183f2639edbd76f5fffac40a",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "5135184f6f29275aabea5a0d545739f77ad12c79e7e0a5c2359648c2ac4450aa",
+        "sealed": 1,
+        "sequence": 9
+      },
+      {
+        "event_hash": "d1118a2f1f42c5cf42e62c025b996b0005aa39219ca309586c5dc8a3b03914c7",
+        "event_id": "fill:e65c939360637c5d6eaac6c383025ea73865ef49f879845439c55fdd2be35537",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "43630c7723338361bf4715944576d3b380555b915af128661653ceab5052a09a",
+        "sealed": 1,
+        "sequence": 10
+      },
+      {
+        "event_hash": "3d17d966fb1d9c6030ecbed62eb2532413084650532b8b2d1c45e293aa41094e",
+        "event_id": "fill:7ebc4693e0135251362d9e50998e121565270d9150659b07ca8f67f783f230a7",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "d1118a2f1f42c5cf42e62c025b996b0005aa39219ca309586c5dc8a3b03914c7",
+        "sealed": 1,
+        "sequence": 11
+      },
+      {
+        "event_hash": "dedaf39b21815e7843ebfc22a5b610a453e97993aee2deb1c192ed6d1c576e5d",
+        "event_id": "fill:e1e25ae73979d24084aa5062ef24ee0106a3c774a9085ddb1deb0bda4eff7513",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "3d17d966fb1d9c6030ecbed62eb2532413084650532b8b2d1c45e293aa41094e",
+        "sealed": 1,
+        "sequence": 12
+      },
+      {
+        "event_hash": "74cc0da477120b21f5fcc54108ac93105d5f8006d3669daa063d7b4261d601c0",
+        "event_id": "fill:7d3d7a8e77c8e296092ed089131597ae0973785bc056acf89e35d674200dc13e",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "dedaf39b21815e7843ebfc22a5b610a453e97993aee2deb1c192ed6d1c576e5d",
+        "sealed": 1,
+        "sequence": 13
+      },
+      {
+        "event_hash": "4e7050fd480d0d8316cef2c414ecb46fb1f49880a8098439533930d8f3417a89",
+        "event_id": "fill:86e085b71d21d3b97961334ccc3e31a0d402153d2fc769a5674bc5a6d14ab270",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "74cc0da477120b21f5fcc54108ac93105d5f8006d3669daa063d7b4261d601c0",
+        "sealed": 1,
+        "sequence": 14
+      },
+      {
+        "event_hash": "7c327d847e17b212fff948ac5896932c6f7ab5cd849f4393af0da2a8ff90e727",
+        "event_id": "fill:20576526ae5d5d543edd78ab229bd17321486f34d6d42fe33defcf54c3910e1b",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "4e7050fd480d0d8316cef2c414ecb46fb1f49880a8098439533930d8f3417a89",
+        "sealed": 1,
+        "sequence": 15
+      },
+      {
+        "event_hash": "81a2b9b079ed6e27e5b6034fd77e47efb2296747ec4e882bf3ac7d904f952db5",
+        "event_id": "fill:cb39fdfdae07fd47a843dcf63164d133502d5c07e1f36e89ade35ffa78c00357",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "7c327d847e17b212fff948ac5896932c6f7ab5cd849f4393af0da2a8ff90e727",
+        "sealed": 1,
+        "sequence": 16
+      },
+      {
+        "event_hash": "efe694190ecaba86a6df19237e03d750b2d1fdccada743b08812fda1a770b8ee",
+        "event_id": "fill:18aeb1a9ac395bfde593f262889b25df5d0190abf8eb2de4c197dcd7a91fb164",
+        "fingerprint": "95ba71e25e717c25a4b4b1f14ac4caa7798da377feb80405918c6341de6f37a1",
+        "previous_hash": "81a2b9b079ed6e27e5b6034fd77e47efb2296747ec4e882bf3ac7d904f952db5",
+        "sealed": 1,
+        "sequence": 17
+      },
+      {
+        "event_hash": "2f06052a7e2da4ebbcc61289fd1f2d5c6c489745735b673b292ba511920e143f",
+        "event_id": "fill:4dee7b85bb28bcf84e18bc0230689ac3e6a7477a7fb3056dbaa34dd1bdb56c9b",
+        "fingerprint": "e883acce4a219c5efa97bc11eb713d9b4f86ee06884efdc0da282e665ae12a5a",
+        "previous_hash": "efe694190ecaba86a6df19237e03d750b2d1fdccada743b08812fda1a770b8ee",
+        "sealed": 1,
+        "sequence": 18
+      }
+    ],
+    "ledger_postings": [
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 1,
+        "units": "100000000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 1,
+        "units": "-100000000000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 2,
+        "units": "100000000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 2,
+        "units": "-100000000000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 3,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 3,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 4,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 4,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 5,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 5,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 6,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 6,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 7,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 7,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 8,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 8,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 9,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 9,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 10,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 10,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 11,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 11,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 12,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 12,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 13,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 13,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 14,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 14,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 15,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 15,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 16,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 16,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:buyer",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 17,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 17,
+        "units": "4000000"
+      },
+      {
+        "account": "customer:seller",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 18,
+        "units": "-4000000"
+      },
+      {
+        "account": "system:fees",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 18,
+        "units": "4000000"
+      }
+    ],
+    "uta_accounts": [
+      {
+        "account_id": "buyer",
+        "version": 25
+      },
+      {
+        "account_id": "seller",
+        "version": 25
+      }
+    ],
+    "uta_config": [
+      {
+        "key": "policy",
+        "value": "{\"fee_rate\":\"0.0004\",\"max_price_age_us\":5000000,\"order_precision\":8,\"usd_scale\":8}"
+      },
+      {
+        "key": "risk_policy",
+        "value": "{\"mode\":\"legacy_reference\"}"
+      },
+      {
+        "key": "halted",
+        "value": "false"
+      }
+    ],
+    "uta_events": [
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.401707+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:6bbeb669d0809c27e4b7d425e5946ddd3648a5e3428efd847ae088b766a6e460\",\"observed_at\":\"2026-12-11T01:43:52.400436+00:00\",\"version\":1}",
+        "sequence": 1
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.403442+00:00",
+        "event_type": "KILL_SWITCH_CHANGED",
+        "payload": "{\"enabled\":false}",
+        "sequence": 2
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.405022+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"buyer\"}",
+        "sequence": 3
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.407304+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 4
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.409440+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"seller\"}",
+        "sequence": 5
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.411788+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 6
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.415224+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:2cec52e7ff6912374114d2eac3bcdb332596b403642464830a8dd5112cd93ab5\",\"observed_at\":\"2026-12-11T01:43:52.414264+00:00\",\"version\":2}",
+        "sequence": 7
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.418799+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.418143+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:236b251794d04cc114fafddaaf5ecd6d6ecf9261ee953a0e995f751574861584\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-0\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 8
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.425645+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:9e3ba2c0b9a4829636a55b38c84b1f88b0ea927ee2b36abadda79a66c957e375\",\"observed_at\":\"2026-12-11T01:43:52.422204+00:00\",\"version\":3}",
+        "sequence": 9
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.429091+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.428430+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:e2db7f076d41a1f59cfc658b1a6c3ae537420e5e897097998172ddf37ff557f7\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-0\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 10
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.432958+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:d05b727f7ef3ab837aa675009b105ba864965456fea8c42bcd98f05ab4e35b9c\",\"observed_at\":\"2026-12-11T01:43:52.432028+00:00\",\"version\":4}",
+        "sequence": 11
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.436903+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.436347+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:54b4472f198a519ddb3a461124622a64341c601e6a9640286937ae0781e552d9\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-1\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":3}",
+        "sequence": 12
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.440137+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:d1cdd0cea8d074abcc7ab3df6e979e808775e62a8e099d8fa45a977460f4a38e\",\"observed_at\":\"2026-12-11T01:43:52.439304+00:00\",\"version\":5}",
+        "sequence": 13
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.443919+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.443295+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1ea21e8ffb212e92407f97e02a1d06026196adff922d439e006b139d7c6e8554\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-1\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":3}",
+        "sequence": 14
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.447660+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:3c894ed53491ffec49152f1e54fc6b90a96bf18ec0525b49863905a7197fe9d6\",\"observed_at\":\"2026-12-11T01:43:52.446456+00:00\",\"version\":6}",
+        "sequence": 15
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.452124+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.450683+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:39fe410a8389af095dc6ca2876028f6df8337e079a339b2e1c46901c28bc05c0\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-2\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":4}",
+        "sequence": 16
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.455684+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:c0b2fd8ed38363fdc9754be05ae3ae0917877e06a88cc2451f411da70f2e3fd4\",\"observed_at\":\"2026-12-11T01:43:52.454696+00:00\",\"version\":7}",
+        "sequence": 17
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.459444+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.458474+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:110cc69f3a3bd64199c2b25d3544452455c9eb0b59097af10fa4ae3587c4f3a5\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-2\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":4}",
+        "sequence": 18
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.462564+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:4e640569258b1e3b9d9a5ad7a77b627b3b98dabfc968cc8d80142d39ed7279d3\",\"observed_at\":\"2026-12-11T01:43:52.461754+00:00\",\"version\":8}",
+        "sequence": 19
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.465824+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.465239+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:ff4d7bd67cac0a52bbecb76d0d50db6115a821efd281ed85b3e7fbd7087e340b\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-3\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":5}",
+        "sequence": 20
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.469074+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:7d868463435b53b2715a8ce65d9a89037bcdd38110e103177313cffc02f0a74e\",\"observed_at\":\"2026-12-11T01:43:52.468261+00:00\",\"version\":9}",
+        "sequence": 21
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.472788+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.472099+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:dee961fbeddaafbed6f5b85a6de00593daff95fd6030fe2c688f9c29302948f9\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-3\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":5}",
+        "sequence": 22
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.476164+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:62db1b5b1b8e4f5d8cd29974adeea48b361ea04f039ea720761cebed0e84d7f3\",\"observed_at\":\"2026-12-11T01:43:52.475306+00:00\",\"version\":10}",
+        "sequence": 23
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.482599+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.481960+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:2929330881f5e50c593166e01f4183ee0615f1302724e313278ddd63cf04446d\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-4\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":6}",
+        "sequence": 24
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.485720+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:9c15114e2e196760066b860cf83e09f5610f02f2894c83c219587950a1818d32\",\"observed_at\":\"2026-12-11T01:43:52.484908+00:00\",\"version\":11}",
+        "sequence": 25
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.489413+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.488842+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:b524fbd9ba3648f325204b29f631b019a7c6ecfa4012d473709f039e625fc54e\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-4\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":6}",
+        "sequence": 26
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.492672+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:426cf8bb370645fdec7bc086a1a59ba2e2bafb299b27baea89c7d067c792b475\",\"observed_at\":\"2026-12-11T01:43:52.491807+00:00\",\"version\":12}",
+        "sequence": 27
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.496192+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.495576+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1859cd7a8a3212884f5725a5d4658f7ac2857e62c79b879d8a437ff80f8455a2\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-5\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":7}",
+        "sequence": 28
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.499384+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:8d77cb18dce695dbfaa53a5f8efc156412d398d79c9b7994c6c11b319040b0eb\",\"observed_at\":\"2026-12-11T01:43:52.498564+00:00\",\"version\":13}",
+        "sequence": 29
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.502892+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.502254+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:2d3d1f35fb243db44105a6ed8322a3e8aafba2589cc8b9ed8d8564c62344f17d\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-5\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":7}",
+        "sequence": 30
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.506414+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:0d7cdda9e29aabc25958fea2b37ea4fff6efce089f92e4fe27b9e15654730f65\",\"observed_at\":\"2026-12-11T01:43:52.505275+00:00\",\"version\":14}",
+        "sequence": 31
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.510194+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.509549+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:c341a1b6b17ef08b0b18fef1f1c03aa1997b9b79b25d3ccfa170a2d0dd24dc63\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-6\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":8}",
+        "sequence": 32
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.513746+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:55792425bfd94a7a2dfd5339fef344159032579ae5b72fa727c71abf45ee2cb2\",\"observed_at\":\"2026-12-11T01:43:52.512922+00:00\",\"version\":15}",
+        "sequence": 33
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.517817+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.516983+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:bcbdf914342a4549c86c8ae8ac230ce18c9ee312d95acee7d240f84156a2bd41\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-6\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":8}",
+        "sequence": 34
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.521167+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:6bc2340c13eafca753d08218089b39d4f5ddfd053eb5493fba949366f4aa3779\",\"observed_at\":\"2026-12-11T01:43:52.520344+00:00\",\"version\":16}",
+        "sequence": 35
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.524962+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.524285+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:4ca4ed05d79e38e9137f2bbdd81fb31e6a401771857be7d809620edd6339a2c0\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-7\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":9}",
+        "sequence": 36
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.528426+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:d8ac45dc7d9754fe7d9b20ed585c02fbf0b91090e85b10cf301d5322d70db3b6\",\"observed_at\":\"2026-12-11T01:43:52.527626+00:00\",\"version\":17}",
+        "sequence": 37
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.532301+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.531476+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:3b2d9a3508416e9ad4945d6d7efb681090e3ff86885855bea1856c80c6888137\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-7\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":9}",
+        "sequence": 38
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.535578+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:319cd746b0b81a86f02abaf8bf920f8eff30cc532e9e2068c8c6919b6ca94242\",\"observed_at\":\"2026-12-11T01:43:52.534720+00:00\",\"version\":18}",
+        "sequence": 39
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.539360+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.538619+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:66a735ed83ebc52e69981b88db20fbd7c937cf6ee60a09b3d985f1392c6a7ba6\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-8\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":10}",
+        "sequence": 40
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.542651+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:6a1bdfc6de901576ce537d20ce8fc27032479a5fe6137cc7268dbd0a58dba094\",\"observed_at\":\"2026-12-11T01:43:52.541776+00:00\",\"version\":19}",
+        "sequence": 41
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.546705+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.545994+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:43b214cd366d314cfacf474715f43358df3f8eb27a4cdade8e31ead50f42ea25\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-8\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":10}",
+        "sequence": 42
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.550430+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:ef0d00fbc269e74c0899d87721c9742bd06aab46079fb4f94bd48596699f77ce\",\"observed_at\":\"2026-12-11T01:43:52.549193+00:00\",\"version\":20}",
+        "sequence": 43
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.555290+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.554494+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1a2977b7a615f5a86b018804062f55e566d36407bfaaa97342471d76b90f5d79\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-9\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":11}",
+        "sequence": 44
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.558780+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:02b2490683301ec6c4f98c36a7ad56d07e3d46c9a7dc52be78408ba766c629a0\",\"observed_at\":\"2026-12-11T01:43:52.557949+00:00\",\"version\":21}",
+        "sequence": 45
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.562659+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.561922+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:14eb463a1d2dc1d44977fb33789359afdeb90be4ffb99755542e9833091a830e\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-9\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":11}",
+        "sequence": 46
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.566290+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:6e6dd622bf81fc688cff87ed0c138c7a4a8b06b1705bcb5b4115d153bff9515d\",\"observed_at\":\"2026-12-11T01:43:52.565438+00:00\",\"version\":22}",
+        "sequence": 47
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.570374+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.569631+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:c6f8243b510e27c7baed893aa5021a08388dd9f86a941d2da200051dc82073dd\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-10\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":12}",
+        "sequence": 48
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.573785+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:19cad9785a2f720a2114fd8abd89d6303e3f2b6e8a572b08d64cb978dd88f7b4\",\"observed_at\":\"2026-12-11T01:43:52.572967+00:00\",\"version\":23}",
+        "sequence": 49
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.577984+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.577027+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:532306574cd016e7964fee3fabe322b3951a811d8e9bef0dc059adce17533d06\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-10\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":12}",
+        "sequence": 50
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.582060+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:f89ccdcdff41e67228918ed646c58bd54490e131ca35b1a88d7eab26db13a150\",\"observed_at\":\"2026-12-11T01:43:52.581206+00:00\",\"version\":24}",
+        "sequence": 51
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.585944+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.585143+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:dced1276373baa49c0226a88588070fb57b6740c36b4f9118f84ccd82d8563c1\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-11\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":13}",
+        "sequence": 52
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.589296+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:30be6a6adb0f2f27f0d11d05810b072d5ef2ad16cfd10dba554f014fe1622faf\",\"observed_at\":\"2026-12-11T01:43:52.588474+00:00\",\"version\":25}",
+        "sequence": 53
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.593892+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.593103+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:ff55124d3cc16a1d03d931479e42e9e08fdabfa78bbd34c4e9901f8e7bf4fa64\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-11\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":13}",
+        "sequence": 54
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.597791+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:23465b0c3a07de32549323604668153fdeded0f3367e19e3b69b89ae2874c4fa\",\"observed_at\":\"2026-12-11T01:43:52.596961+00:00\",\"version\":26}",
+        "sequence": 55
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.602088+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.601246+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:26021637cf466537d776b511704971083a63f7a5c748ba7b3b734ca1c79e02fe\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-12\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":14}",
+        "sequence": 56
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.605687+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:d82813eb7a9222cff9b633d570820839a0148a2f5312c3f3208f4ca2f39e236c\",\"observed_at\":\"2026-12-11T01:43:52.604849+00:00\",\"version\":27}",
+        "sequence": 57
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.609995+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.609139+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:4eed507687d9b0f1e6ca22deb09b53bd96b31302e0d23f03252672ac4718ee1e\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-12\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":14}",
+        "sequence": 58
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.613700+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:484325433642ee5ecd6d928218cd0c3bc6d0c367ddd05b36bc50de6dc6131626\",\"observed_at\":\"2026-12-11T01:43:52.612742+00:00\",\"version\":28}",
+        "sequence": 59
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.618862+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.617982+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1c21e08f2bcf105ce74596395e0ac907de096d6e0dcd7360403aad8bec8628c4\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-13\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":15}",
+        "sequence": 60
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.622583+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:bedf2619f2decb20e4aa040869014de3d3391db8df5ab621bb13f7fed6f06149\",\"observed_at\":\"2026-12-11T01:43:52.621581+00:00\",\"version\":29}",
+        "sequence": 61
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.627113+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.626125+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:11dbc9398951af3a5b2dbdb749046cc158bdea5954a82f12d26eca758d9c9d27\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-13\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":15}",
+        "sequence": 62
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.630585+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:a42e596a147488a3bb21713578aa11f8ad25d8b03b586d3ea4fced9569db5034\",\"observed_at\":\"2026-12-11T01:43:52.629757+00:00\",\"version\":30}",
+        "sequence": 63
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.635117+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.634200+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:dde241540757ec78950383142b72e2eb41972d7a043884fd8423dc016095c909\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-14\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":16}",
+        "sequence": 64
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.638575+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:d1f2dd767adbfa5621569dde597f496db6450e359bc0281a7d103273553d5553\",\"observed_at\":\"2026-12-11T01:43:52.637725+00:00\",\"version\":31}",
+        "sequence": 65
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.642934+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.642062+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:60faf9e9d4bd7ee9bc7b07bafe6a4bed134cf97ac3a9b00b5caf8ba3a0ea1f09\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-14\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":16}",
+        "sequence": 66
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.646329+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:04b7cc9d00bd8f1d49941243e7f5c8235a297c9b1e56d9b8768661f9bcfa7502\",\"observed_at\":\"2026-12-11T01:43:52.645382+00:00\",\"version\":32}",
+        "sequence": 67
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.651682+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.650562+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:73c9cc218814540cc0c91236f513d99ae89b99a6906636699d8d5d7d0bc2256a\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-15\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":17}",
+        "sequence": 68
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.655405+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:076f55957d7f79d995f115822b35739f032fc90434b554a6d833543f6e68b27b\",\"observed_at\":\"2026-12-11T01:43:52.654564+00:00\",\"version\":33}",
+        "sequence": 69
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.660060+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.659151+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:795955056cc59a2d08e663b17514fd3f1ab626b15f306bbb39508e055d784f35\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order-15\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":17}",
+        "sequence": 70
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.663479+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:8b899bedc108da9bb099e9ea95081e7868a65f4a62b3ad00a26a967664882b38\",\"observed_at\":\"2026-12-11T01:43:52.662631+00:00\",\"version\":34}",
+        "sequence": 71
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.953393+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:3026a7f71e89899bc958eb8e14d583f4b1e9022e10680fb23c6c5b264a9e0880\",\"observed_at\":\"2026-12-11T01:43:52.952140+00:00\",\"version\":35}",
+        "sequence": 72
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.965420+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:e16fd009ba9cc55889e669d5fa4e8015e77fe0e2e4d1d277a8705f343d2fa5ac\",\"fee\":\"0.04\",\"fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.418143+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:236b251794d04cc114fafddaaf5ecd6d6ecf9261ee953a0e995f751574861584\",\"execution_decision_id\":\"decision:e16fd009ba9cc55889e669d5fa4e8015e77fe0e2e4d1d277a8705f343d2fa5ac\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-0\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":18},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 73
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.972140+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:25d9197b6194e9db983cca7963027b772144545a21cadc96890c451295260c30\",\"fee\":\"0.04\",\"fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.428430+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:e2db7f076d41a1f59cfc658b1a6c3ae537420e5e897097998172ddf37ff557f7\",\"execution_decision_id\":\"decision:25d9197b6194e9db983cca7963027b772144545a21cadc96890c451295260c30\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-0\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":18},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 74
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.974070+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-0\",\"buy_version\":18,\"created_at\":\"2026-12-11T01:43:52.973985+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-0\",\"sell_version\":18,\"sequence\":1,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024\"}",
+        "sequence": 75
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.974089+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:b\",\"market_version\":35,\"order_id\":\"order-0\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024\"}",
+        "sequence": 76
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.974104+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:s\",\"market_version\":35,\"order_id\":\"order-0\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024\"}",
+        "sequence": 77
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.978776+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:5f9ee6bab82b219b264ad605a90bb497fd06a4e2aa490738f1bdbfffe35a79f6\",\"fee\":\"0.04\",\"fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.436347+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:54b4472f198a519ddb3a461124622a64341c601e6a9640286937ae0781e552d9\",\"execution_decision_id\":\"decision:5f9ee6bab82b219b264ad605a90bb497fd06a4e2aa490738f1bdbfffe35a79f6\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-1\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":19},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 78
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.984440+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:65e836c94d985e7ac721b967d00722825ba303fa44efb4a1766280298f4c23fa\",\"fee\":\"0.04\",\"fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.443295+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1ea21e8ffb212e92407f97e02a1d06026196adff922d439e006b139d7c6e8554\",\"execution_decision_id\":\"decision:65e836c94d985e7ac721b967d00722825ba303fa44efb4a1766280298f4c23fa\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-1\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":19},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 79
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.986248+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-1\",\"buy_version\":19,\"created_at\":\"2026-12-11T01:43:52.986203+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-1\",\"sell_version\":19,\"sequence\":2,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098\"}",
+        "sequence": 80
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.986270+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:b\",\"market_version\":35,\"order_id\":\"order-1\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098\"}",
+        "sequence": 81
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.986284+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:s\",\"market_version\":35,\"order_id\":\"order-1\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098\"}",
+        "sequence": 82
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.990685+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:52a3e87ad1f44a2fd02ec4ac39882df828f292c0e90ef7e352aaeea6ed2be6f4\",\"fee\":\"0.04\",\"fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.450683+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:39fe410a8389af095dc6ca2876028f6df8337e079a339b2e1c46901c28bc05c0\",\"execution_decision_id\":\"decision:52a3e87ad1f44a2fd02ec4ac39882df828f292c0e90ef7e352aaeea6ed2be6f4\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-2\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":20},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 83
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.996435+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:c7a6b54b6f004dc4711c3b93da8453009a8f06edbf39bd72b1aa931db9f954e8\",\"fee\":\"0.04\",\"fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.458474+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:110cc69f3a3bd64199c2b25d3544452455c9eb0b59097af10fa4ae3587c4f3a5\",\"execution_decision_id\":\"decision:c7a6b54b6f004dc4711c3b93da8453009a8f06edbf39bd72b1aa931db9f954e8\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-2\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":20},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 84
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.998306+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-2\",\"buy_version\":20,\"created_at\":\"2026-12-11T01:43:52.998262+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-2\",\"sell_version\":20,\"sequence\":3,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b\"}",
+        "sequence": 85
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:52.998325+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:b\",\"market_version\":35,\"order_id\":\"order-2\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b\"}",
+        "sequence": 86
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:52.998339+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:s\",\"market_version\":35,\"order_id\":\"order-2\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b\"}",
+        "sequence": 87
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.003024+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:e8a5d8272836c60eb6a4740823e4ef4ac17095a0ee8c96ad8cb6a4ad6b4815c6\",\"fee\":\"0.04\",\"fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.465239+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:ff4d7bd67cac0a52bbecb76d0d50db6115a821efd281ed85b3e7fbd7087e340b\",\"execution_decision_id\":\"decision:e8a5d8272836c60eb6a4740823e4ef4ac17095a0ee8c96ad8cb6a4ad6b4815c6\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-3\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":21},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 88
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.008462+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:7deb50184d4b2cec62359fc7b35c3ef793d0f387905d2b88d7fbac61043992c8\",\"fee\":\"0.04\",\"fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.472099+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:dee961fbeddaafbed6f5b85a6de00593daff95fd6030fe2c688f9c29302948f9\",\"execution_decision_id\":\"decision:7deb50184d4b2cec62359fc7b35c3ef793d0f387905d2b88d7fbac61043992c8\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-3\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":21},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 89
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:53.010289+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-3\",\"buy_version\":21,\"created_at\":\"2026-12-11T01:43:53.010245+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-3\",\"sell_version\":21,\"sequence\":4,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5\"}",
+        "sequence": 90
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.010308+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:b\",\"market_version\":35,\"order_id\":\"order-3\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5\"}",
+        "sequence": 91
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.010322+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:s\",\"market_version\":35,\"order_id\":\"order-3\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5\"}",
+        "sequence": 92
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.014778+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:acaa8314605743a9b85d10360ff4c4198eeaebda64f6a0baf4cb8203a0090ee7\",\"fee\":\"0.04\",\"fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.481960+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:2929330881f5e50c593166e01f4183ee0615f1302724e313278ddd63cf04446d\",\"execution_decision_id\":\"decision:acaa8314605743a9b85d10360ff4c4198eeaebda64f6a0baf4cb8203a0090ee7\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-4\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":22},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 93
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.019963+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:4c32092faba41e5db8080771a835bf164e26cbe8e884b354f059b76991398512\",\"fee\":\"0.04\",\"fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.488842+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:b524fbd9ba3648f325204b29f631b019a7c6ecfa4012d473709f039e625fc54e\",\"execution_decision_id\":\"decision:4c32092faba41e5db8080771a835bf164e26cbe8e884b354f059b76991398512\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-4\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":22},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 94
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:53.021467+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-4\",\"buy_version\":22,\"created_at\":\"2026-12-11T01:43:53.021409+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-4\",\"sell_version\":22,\"sequence\":5,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb\"}",
+        "sequence": 95
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.021486+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:b\",\"market_version\":35,\"order_id\":\"order-4\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb\"}",
+        "sequence": 96
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.021500+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:s\",\"market_version\":35,\"order_id\":\"order-4\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb\"}",
+        "sequence": 97
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.025739+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:fc5c92d0cce70a7a908140cb74e975990fd5b7bfb6aa5de07708e2d7d0f546cc\",\"fee\":\"0.04\",\"fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.495576+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1859cd7a8a3212884f5725a5d4658f7ac2857e62c79b879d8a437ff80f8455a2\",\"execution_decision_id\":\"decision:fc5c92d0cce70a7a908140cb74e975990fd5b7bfb6aa5de07708e2d7d0f546cc\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-5\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":23},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 98
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.030541+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:5e1123c996082a19bfac9b4731d2e38fb378bbf5ff9d6a68e2754818c3061364\",\"fee\":\"0.04\",\"fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.502254+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:2d3d1f35fb243db44105a6ed8322a3e8aafba2589cc8b9ed8d8564c62344f17d\",\"execution_decision_id\":\"decision:5e1123c996082a19bfac9b4731d2e38fb378bbf5ff9d6a68e2754818c3061364\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-5\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":23},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 99
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:53.032021+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-5\",\"buy_version\":23,\"created_at\":\"2026-12-11T01:43:53.031977+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-5\",\"sell_version\":23,\"sequence\":6,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7\"}",
+        "sequence": 100
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.032039+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:b\",\"market_version\":35,\"order_id\":\"order-5\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7\"}",
+        "sequence": 101
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.032053+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:s\",\"market_version\":35,\"order_id\":\"order-5\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7\"}",
+        "sequence": 102
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.035778+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:89f482dc63886f3e7bb3021d3a032aab77a288bb65eef9097f6939a08ddf9bd3\",\"fee\":\"0.04\",\"fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.509549+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:c341a1b6b17ef08b0b18fef1f1c03aa1997b9b79b25d3ccfa170a2d0dd24dc63\",\"execution_decision_id\":\"decision:89f482dc63886f3e7bb3021d3a032aab77a288bb65eef9097f6939a08ddf9bd3\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-6\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":24},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 103
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.040454+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:72ed010204329aba1f580494a8053db3a124f07536a2d8e6c6a34297105c773b\",\"fee\":\"0.04\",\"fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.516983+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:bcbdf914342a4549c86c8ae8ac230ce18c9ee312d95acee7d240f84156a2bd41\",\"execution_decision_id\":\"decision:72ed010204329aba1f580494a8053db3a124f07536a2d8e6c6a34297105c773b\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-6\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":24},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 104
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:53.041804+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-6\",\"buy_version\":24,\"created_at\":\"2026-12-11T01:43:53.041760+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-6\",\"sell_version\":24,\"sequence\":7,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f\"}",
+        "sequence": 105
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.041829+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:b\",\"market_version\":35,\"order_id\":\"order-6\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f\"}",
+        "sequence": 106
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.041844+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:s\",\"market_version\":35,\"order_id\":\"order-6\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f\"}",
+        "sequence": 107
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.045547+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:b2aa5bf980b19a989358e289d13cbe2a2c8878bcdf61e5757cd4bfd40c6e7d03\",\"fee\":\"0.04\",\"fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:b\",\"order\":{\"account_id\":\"buyer\",\"created_at\":\"2026-12-11T01:43:52.524285+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:4ca4ed05d79e38e9137f2bbdd81fb31e6a401771857be7d809620edd6339a2c0\",\"execution_decision_id\":\"decision:b2aa5bf980b19a989358e289d13cbe2a2c8878bcdf61e5757cd4bfd40c6e7d03\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"1\",\"limit_price\":\"100\",\"order_id\":\"order-7\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":25},\"price\":\"100\",\"quantity\":\"1\",\"realized_pnl\":\"0\"}",
+        "sequence": 108
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.081941+00:00",
+        "event_type": "FILL_APPLIED",
+        "payload": "{\"decision_id\":\"decision:8b8e6997a2b7890441d0139f12ac8c2b827b3eaf143d3647d07c745bc4234d69\",\"fee\":\"0.04\",\"fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:s\",\"order\":{\"account_id\":\"seller\",\"created_at\":\"2026-12-11T01:43:52.531476+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:3b2d9a3508416e9ad4945d6d7efb681090e3ff86885855bea1856c80c6888137\",\"execution_decision_id\":\"decision:8b8e6997a2b7890441d0139f12ac8c2b827b3eaf143d3647d07c745bc4234d69\",\"execution_evidence\":\"recorded\",\"filled_quantity\":\"-1\",\"limit_price\":\"100\",\"order_id\":\"order-7\",\"quantity\":\"-1\",\"reduce_only\":false,\"reserved_margin\":\"0\",\"risk_mode\":\"legacy_reference\",\"status\":\"FILLED\",\"symbol\":\"BTC-PERP\",\"version\":25},\"price\":\"100\",\"quantity\":\"-1\",\"realized_pnl\":\"0\"}",
+        "sequence": 109
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:53.084046+00:00",
+        "event_type": "MATCH_CONFIRMED",
+        "payload": "{\"buy_account_id\":\"buyer\",\"buy_fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:b\",\"buy_filled_before\":\"0\",\"buy_order_id\":\"order-7\",\"buy_version\":25,\"created_at\":\"2026-12-11T01:43:53.083850+00:00\",\"market_version\":35,\"price\":\"100\",\"quantity\":\"1\",\"sell_account_id\":\"seller\",\"sell_fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:s\",\"sell_filled_before\":\"0\",\"sell_order_id\":\"order-7\",\"sell_version\":25,\"sequence\":8,\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0\"}",
+        "sequence": 110
+      },
+      {
+        "account_id": "buyer",
+        "created_at": "2026-12-11T01:43:53.084068+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:b\",\"market_version\":35,\"order_id\":\"order-7\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"buy\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0\"}",
+        "sequence": 111
+      },
+      {
+        "account_id": "seller",
+        "created_at": "2026-12-11T01:43:53.084082+00:00",
+        "event_type": "TRADE_CONFIRMED",
+        "payload": "{\"fill_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:s\",\"market_version\":35,\"order_id\":\"order-7\",\"price\":\"100\",\"quantity\":\"1\",\"side\":\"sell\",\"symbol\":\"BTC-PERP\",\"trade_id\":\"match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0\"}",
+        "sequence": 112
+      }
+    ],
+    "uta_fills": [
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:e16fd009ba9cc55889e669d5fa4e8015e77fe0e2e4d1d277a8705f343d2fa5ac",
+        "fee": "0.04",
+        "fill_id": "match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:b",
+        "order_id": "order-0",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:25d9197b6194e9db983cca7963027b772144545a21cadc96890c451295260c30",
+        "fee": "0.04",
+        "fill_id": "match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:s",
+        "order_id": "order-0",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:5f9ee6bab82b219b264ad605a90bb497fd06a4e2aa490738f1bdbfffe35a79f6",
+        "fee": "0.04",
+        "fill_id": "match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:b",
+        "order_id": "order-1",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:65e836c94d985e7ac721b967d00722825ba303fa44efb4a1766280298f4c23fa",
+        "fee": "0.04",
+        "fill_id": "match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:s",
+        "order_id": "order-1",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:52a3e87ad1f44a2fd02ec4ac39882df828f292c0e90ef7e352aaeea6ed2be6f4",
+        "fee": "0.04",
+        "fill_id": "match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:b",
+        "order_id": "order-2",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:c7a6b54b6f004dc4711c3b93da8453009a8f06edbf39bd72b1aa931db9f954e8",
+        "fee": "0.04",
+        "fill_id": "match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:s",
+        "order_id": "order-2",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:e8a5d8272836c60eb6a4740823e4ef4ac17095a0ee8c96ad8cb6a4ad6b4815c6",
+        "fee": "0.04",
+        "fill_id": "match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:b",
+        "order_id": "order-3",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:7deb50184d4b2cec62359fc7b35c3ef793d0f387905d2b88d7fbac61043992c8",
+        "fee": "0.04",
+        "fill_id": "match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:s",
+        "order_id": "order-3",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:acaa8314605743a9b85d10360ff4c4198eeaebda64f6a0baf4cb8203a0090ee7",
+        "fee": "0.04",
+        "fill_id": "match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:b",
+        "order_id": "order-4",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:4c32092faba41e5db8080771a835bf164e26cbe8e884b354f059b76991398512",
+        "fee": "0.04",
+        "fill_id": "match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:s",
+        "order_id": "order-4",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:fc5c92d0cce70a7a908140cb74e975990fd5b7bfb6aa5de07708e2d7d0f546cc",
+        "fee": "0.04",
+        "fill_id": "match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:b",
+        "order_id": "order-5",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:5e1123c996082a19bfac9b4731d2e38fb378bbf5ff9d6a68e2754818c3061364",
+        "fee": "0.04",
+        "fill_id": "match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:s",
+        "order_id": "order-5",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:89f482dc63886f3e7bb3021d3a032aab77a288bb65eef9097f6939a08ddf9bd3",
+        "fee": "0.04",
+        "fill_id": "match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:b",
+        "order_id": "order-6",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:72ed010204329aba1f580494a8053db3a124f07536a2d8e6c6a34297105c773b",
+        "fee": "0.04",
+        "fill_id": "match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:s",
+        "order_id": "order-6",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "buyer",
+        "execution_decision_id": "decision:b2aa5bf980b19a989358e289d13cbe2a2c8878bcdf61e5757cd4bfd40c6e7d03",
+        "fee": "0.04",
+        "fill_id": "match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:b",
+        "order_id": "order-7",
+        "price": "100",
+        "quantity": "1",
+        "realized_pnl": "0"
+      },
+      {
+        "account_id": "seller",
+        "execution_decision_id": "decision:8b8e6997a2b7890441d0139f12ac8c2b827b3eaf143d3647d07c745bc4234d69",
+        "fee": "0.04",
+        "fill_id": "match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:s",
+        "order_id": "order-7",
+        "price": "100",
+        "quantity": "-1",
+        "realized_pnl": "0"
+      }
+    ],
+    "uta_market": [
+      {
+        "payload": "{\"assets\":{\"USD\":{\"collateral_factor\":\"1\",\"price\":\"1\"}},\"instruments\":{\"BTC-PERP\":{\"initial_margin_rate\":\"0.1\",\"maintenance_margin_rate\":\"0.05\",\"mark_price\":\"1E+2\"}},\"observed_at\":\"2026-12-11T01:43:52.952140+00:00\",\"version\":35}",
+        "singleton": 1
+      }
+    ],
+    "uta_matches": [
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-0",
+        "buy_version": 18,
+        "created_at": "2026-12-11T01:43:52.973985+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-0",
+        "sell_version": 18,
+        "sequence": 1,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:3331ddffed15745b3362083b8128026ccef031478c7a0582e8ee3f1a4e979024"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-1",
+        "buy_version": 19,
+        "created_at": "2026-12-11T01:43:52.986203+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-1",
+        "sell_version": 19,
+        "sequence": 2,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:8c6ee3c2c958df8a3ff51904493b4399b5e202d627e011c04859e8d6f918a098"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-2",
+        "buy_version": 20,
+        "created_at": "2026-12-11T01:43:52.998262+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-2",
+        "sell_version": 20,
+        "sequence": 3,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:7b10378981e02e63a947348fc9f316d9891b4750ed2a69371f0495417b451f7b"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-3",
+        "buy_version": 21,
+        "created_at": "2026-12-11T01:43:53.010245+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-3",
+        "sell_version": 21,
+        "sequence": 4,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:ddfe8bbdbfddfee891cfed49577bdb848cf4a71b0d7920bc95a587bfb8b470c5"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-4",
+        "buy_version": 22,
+        "created_at": "2026-12-11T01:43:53.021409+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-4",
+        "sell_version": 22,
+        "sequence": 5,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:42c2fc7d9d562ddc21145b5cffdfcfe48a33dd94270206a6268282536168b8fb"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-5",
+        "buy_version": 23,
+        "created_at": "2026-12-11T01:43:53.031977+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-5",
+        "sell_version": 23,
+        "sequence": 6,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:0c9c1b7219b2e914983bee088146b94d27637ddd8626bf8681bad69d7d8c77d7"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-6",
+        "buy_version": 24,
+        "created_at": "2026-12-11T01:43:53.041760+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-6",
+        "sell_version": 24,
+        "sequence": 7,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:7fd714811d52653d2d119164ccabc13b72528337b55214abb2d5ebc8e712e67f"
+      },
+      {
+        "buy_account_id": "buyer",
+        "buy_fill_id": "match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:b",
+        "buy_filled_before": "0",
+        "buy_order_id": "order-7",
+        "buy_version": 25,
+        "created_at": "2026-12-11T01:43:53.083850+00:00",
+        "market_version": 35,
+        "price": "100",
+        "quantity": "1",
+        "sell_account_id": "seller",
+        "sell_fill_id": "match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0:s",
+        "sell_filled_before": "0",
+        "sell_order_id": "order-7",
+        "sell_version": 25,
+        "sequence": 8,
+        "symbol": "BTC-PERP",
+        "trade_id": "match:17a271d60e882b2f7a1bb055a743050d955b27fdc3455aaf896a15ef81fff5e0"
+      }
+    ],
+    "uta_matching_schema": [
+      {
+        "singleton": 1,
+        "version": 1
+      }
+    ],
+    "uta_orders": [
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:236b251794d04cc114fafddaaf5ecd6d6ecf9261ee953a0e995f751574861584",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.418143+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-0",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 18
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:e2db7f076d41a1f59cfc658b1a6c3ae537420e5e897097998172ddf37ff557f7",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.428430+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-0",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 18
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:54b4472f198a519ddb3a461124622a64341c601e6a9640286937ae0781e552d9",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.436347+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-1",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 19
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:1ea21e8ffb212e92407f97e02a1d06026196adff922d439e006b139d7c6e8554",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.443295+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-1",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 19
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:39fe410a8389af095dc6ca2876028f6df8337e079a339b2e1c46901c28bc05c0",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.450683+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-2",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 20
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:110cc69f3a3bd64199c2b25d3544452455c9eb0b59097af10fa4ae3587c4f3a5",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.458474+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-2",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 20
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:ff4d7bd67cac0a52bbecb76d0d50db6115a821efd281ed85b3e7fbd7087e340b",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.465239+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-3",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 21
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:dee961fbeddaafbed6f5b85a6de00593daff95fd6030fe2c688f9c29302948f9",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.472099+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-3",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 21
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:2929330881f5e50c593166e01f4183ee0615f1302724e313278ddd63cf04446d",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.481960+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-4",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 22
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:b524fbd9ba3648f325204b29f631b019a7c6ecfa4012d473709f039e625fc54e",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.488842+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-4",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 22
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:1859cd7a8a3212884f5725a5d4658f7ac2857e62c79b879d8a437ff80f8455a2",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.495576+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-5",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 23
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:2d3d1f35fb243db44105a6ed8322a3e8aafba2589cc8b9ed8d8564c62344f17d",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.502254+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-5",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 23
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:c341a1b6b17ef08b0b18fef1f1c03aa1997b9b79b25d3ccfa170a2d0dd24dc63",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.509549+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-6",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 24
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:bcbdf914342a4549c86c8ae8ac230ce18c9ee312d95acee7d240f84156a2bd41",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.516983+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-6",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 24
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:4ca4ed05d79e38e9137f2bbdd81fb31e6a401771857be7d809620edd6339a2c0",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.524285+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "1",
+        "limit_price": "100",
+        "order_id": "order-7",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 25
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:3b2d9a3508416e9ad4945d6d7efb681090e3ff86885855bea1856c80c6888137",
+        "charged_fee": "0.04",
+        "created_at": "2026-12-11T01:43:52.531476+00:00",
+        "fee_notional": "100",
+        "filled_quantity": "-1",
+        "limit_price": "100",
+        "order_id": "order-7",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "FILLED",
+        "symbol": "BTC-PERP",
+        "version": 25
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:66a735ed83ebc52e69981b88db20fbd7c937cf6ee60a09b3d985f1392c6a7ba6",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.538619+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-8",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 10
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:43b214cd366d314cfacf474715f43358df3f8eb27a4cdade8e31ead50f42ea25",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.545994+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-8",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 10
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:1a2977b7a615f5a86b018804062f55e566d36407bfaaa97342471d76b90f5d79",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.554494+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-9",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 11
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:14eb463a1d2dc1d44977fb33789359afdeb90be4ffb99755542e9833091a830e",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.561922+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-9",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 11
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:c6f8243b510e27c7baed893aa5021a08388dd9f86a941d2da200051dc82073dd",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.569631+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-10",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 12
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:532306574cd016e7964fee3fabe322b3951a811d8e9bef0dc059adce17533d06",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.577027+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-10",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 12
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:dced1276373baa49c0226a88588070fb57b6740c36b4f9118f84ccd82d8563c1",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.585143+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-11",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 13
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:ff55124d3cc16a1d03d931479e42e9e08fdabfa78bbd34c4e9901f8e7bf4fa64",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.593103+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-11",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 13
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:26021637cf466537d776b511704971083a63f7a5c748ba7b3b734ca1c79e02fe",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.601246+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-12",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 14
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:4eed507687d9b0f1e6ca22deb09b53bd96b31302e0d23f03252672ac4718ee1e",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.609139+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-12",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 14
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:1c21e08f2bcf105ce74596395e0ac907de096d6e0dcd7360403aad8bec8628c4",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.617982+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-13",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 15
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:11dbc9398951af3a5b2dbdb749046cc158bdea5954a82f12d26eca758d9c9d27",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.626125+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-13",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 15
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:dde241540757ec78950383142b72e2eb41972d7a043884fd8423dc016095c909",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.634200+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-14",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 16
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:60faf9e9d4bd7ee9bc7b07bafe6a4bed134cf97ac3a9b00b5caf8ba3a0ea1f09",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.642062+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-14",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 16
+      },
+      {
+        "account_id": "buyer",
+        "admission_decision_id": "decision:73c9cc218814540cc0c91236f513d99ae89b99a6906636699d8d5d7d0bc2256a",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.650562+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-15",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 17
+      },
+      {
+        "account_id": "seller",
+        "admission_decision_id": "decision:795955056cc59a2d08e663b17514fd3f1ab626b15f306bbb39508e055d784f35",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.659151+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order-15",
+        "quantity": "-1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 17
+      }
+    ],
+    "uta_positions": [
+      {
+        "account_id": "buyer",
+        "cost_basis": "800",
+        "quantity": "8",
+        "symbol": "BTC-PERP"
+      },
+      {
+        "account_id": "seller",
+        "cost_basis": "-800",
+        "quantity": "-8",
+        "symbol": "BTC-PERP"
+      }
+    ],
+    "uta_schema": [
+      {
+        "version": 3
+      }
+    ]
+  }
+}

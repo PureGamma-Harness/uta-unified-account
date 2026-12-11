@@ -1,0 +1,1671 @@
+{
+  "all_user_table_digests": {
+    "ledger_assets": {
+      "canonical_rows_sha256": "eb0f264a82f0611b04f8431d8e32fc8a26c4e36a7eeb04eb6ce43c820a1773b3",
+      "rows": 1
+    },
+    "ledger_balances": {
+      "canonical_rows_sha256": "5b282b39c56cdb9ffc94e3628b535f0d3bf47380dd697bb403c25ccf98870899",
+      "rows": 17
+    },
+    "ledger_events": {
+      "canonical_rows_sha256": "c9bb35f5ef476dcdea72e0f48be9508ea023cc3c38b14089b824659c07813256",
+      "rows": 16
+    },
+    "ledger_postings": {
+      "canonical_rows_sha256": "51a8e822a9bf75117c641b511799f3a7d0f9b17b6a453636d698ebed54c9d8b8",
+      "rows": 32
+    },
+    "ledger_schema": {
+      "canonical_rows_sha256": "ee534a035cbb9e7e8dafa6e5506a9cb92e40e05b318baab32b2200ea8b9dcfef",
+      "rows": 1
+    },
+    "uta_accounts": {
+      "canonical_rows_sha256": "ccf96daf03087cb2018d5e34465e09032923113ee6c051d57930e84b055a0ee0",
+      "rows": 16
+    },
+    "uta_audit_capability": {
+      "canonical_rows_sha256": "f256b7b4e2d1326743e7e13ac609ee8fc47ec495bcd63b42c4d87fd346c65abc",
+      "rows": 1
+    },
+    "uta_authority": {
+      "canonical_rows_sha256": "6826e8b159309856e28a83ad7ae340738ae174d1e5e72a2cc9828266e62ade3f",
+      "rows": 1
+    },
+    "uta_code_artifacts": {
+      "canonical_rows_sha256": "1557d31573dd1b878ef50f71213145b990dd6bb9b86bf4ce7e245d4e953b340c",
+      "rows": 1
+    },
+    "uta_config": {
+      "canonical_rows_sha256": "0fbc36a15aff27fb34f5421ce0599e6dbc8d3bc67132c4570a1f858792af3407",
+      "rows": 3
+    },
+    "uta_deposits": {
+      "canonical_rows_sha256": "c0d6df87985cc359b4e2259118b9cd56dc7933c0d4a6d1ef93c532ed4e22e58e",
+      "rows": 16
+    },
+    "uta_events": {
+      "canonical_rows_sha256": "fadb0183539d41ef706ad6bd4bd37d2dbc682c952250c810474cd77867e9debe",
+      "rows": 62
+    },
+    "uta_fills": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_liabilities": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_liquidation_accounts": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_market": {
+      "canonical_rows_sha256": "9fa5cdc5d46a89463ce3bb0b087f273b39a5d9af0dad6a853d0677dd9f15b863",
+      "rows": 1
+    },
+    "uta_market_history": {
+      "canonical_rows_sha256": "8ed25ef2d84d83af00735aadae0b4fd6b9c4f0893ae29c7925e1f29e03038443",
+      "rows": 17
+    },
+    "uta_orders": {
+      "canonical_rows_sha256": "0f67dca5b336c7a60f33a9750e21dff90f0f8a3464274d047ddc04a74db303ff",
+      "rows": 12
+    },
+    "uta_positions": {
+      "canonical_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "uta_risk_decisions": {
+      "canonical_rows_sha256": "426b1d0785b8cca61e72e410750dbd46b0af13f027999d2244bd7fdfa3cd8850",
+      "rows": 12
+    },
+    "uta_risk_policies": {
+      "canonical_rows_sha256": "006f9e87fc9865e1a3e16902347ee2409789c1a0d7cc0714ee7c3ff75dc72686",
+      "rows": 1
+    },
+    "uta_schema": {
+      "canonical_rows_sha256": "fcef7b4fb29d3eab7ba6209e5d1db8ef29330a6072c8d4169351108f914261db",
+      "rows": 1
+    }
+  },
+  "ledger_verified": 16,
+  "schema": [
+    {
+      "name": "audit_fill_requires_decision",
+      "sql": "CREATE TRIGGER audit_fill_requires_decision BEFORE INSERT ON uta_fills WHEN NEW.execution_decision_id IS NULL BEGIN SELECT RAISE(ABORT,'audit decision required for new fill'); END",
+      "tbl_name": "uta_fills",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_market_insert_requires_history",
+      "sql": "CREATE TRIGGER audit_market_insert_requires_history BEFORE INSERT ON uta_market WHEN NOT EXISTS (SELECT 1 FROM uta_market_history WHERE payload=NEW.payload) BEGIN SELECT RAISE(ABORT,'full market history is required'); END",
+      "tbl_name": "uta_market",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_market_update_requires_history",
+      "sql": "CREATE TRIGGER audit_market_update_requires_history BEFORE UPDATE ON uta_market WHEN NOT EXISTS (SELECT 1 FROM uta_market_history WHERE payload=NEW.payload) BEGIN SELECT RAISE(ABORT,'full market history is required'); END",
+      "tbl_name": "uta_market",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_order_requires_decision",
+      "sql": "CREATE TRIGGER audit_order_requires_decision BEFORE INSERT ON uta_orders WHEN NEW.admission_decision_id IS NULL BEGIN SELECT RAISE(ABORT,'audit decision required for new order'); END",
+      "tbl_name": "uta_orders",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_delete BEFORE DELETE ON uta_audit_capability BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_replace BEFORE INSERT ON uta_audit_capability WHEN EXISTS (SELECT 1 FROM uta_audit_capability WHERE singleton=NEW.singleton) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_audit_capability_no_update",
+      "sql": "CREATE TRIGGER audit_uta_audit_capability_no_update BEFORE UPDATE ON uta_audit_capability BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_audit_capability",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_delete BEFORE DELETE ON uta_code_artifacts BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_replace BEFORE INSERT ON uta_code_artifacts WHEN EXISTS (SELECT 1 FROM uta_code_artifacts WHERE artifact_id=NEW.artifact_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_code_artifacts_no_update",
+      "sql": "CREATE TRIGGER audit_uta_code_artifacts_no_update BEFORE UPDATE ON uta_code_artifacts BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_code_artifacts",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_delete BEFORE DELETE ON uta_market_history BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_replace BEFORE INSERT ON uta_market_history WHEN EXISTS (SELECT 1 FROM uta_market_history WHERE snapshot_id=NEW.snapshot_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_market_history_no_update",
+      "sql": "CREATE TRIGGER audit_uta_market_history_no_update BEFORE UPDATE ON uta_market_history BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_market_history",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_delete BEFORE DELETE ON uta_risk_decisions BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_replace BEFORE INSERT ON uta_risk_decisions WHEN EXISTS (SELECT 1 FROM uta_risk_decisions WHERE decision_id=NEW.decision_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_decisions_no_update",
+      "sql": "CREATE TRIGGER audit_uta_risk_decisions_no_update BEFORE UPDATE ON uta_risk_decisions BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_decisions",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_delete",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_delete BEFORE DELETE ON uta_risk_policies BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_replace",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_replace BEFORE INSERT ON uta_risk_policies WHEN EXISTS (SELECT 1 FROM uta_risk_policies WHERE policy_id=NEW.policy_id) BEGIN SELECT RAISE(ABORT,'audit identity cannot be replaced'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "audit_uta_risk_policies_no_update",
+      "sql": "CREATE TRIGGER audit_uta_risk_policies_no_update BEFORE UPDATE ON uta_risk_policies BEGIN SELECT RAISE(ABORT,'audit archive is immutable'); END",
+      "tbl_name": "uta_risk_policies",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_assets",
+      "sql": "CREATE TABLE ledger_assets (\n        asset TEXT PRIMARY KEY, scale INTEGER NOT NULL CHECK (scale BETWEEN 0 AND 18))",
+      "tbl_name": "ledger_assets",
+      "type": "table"
+    },
+    {
+      "name": "ledger_assets_no_delete",
+      "sql": "CREATE TRIGGER ledger_assets_no_delete\n        BEFORE DELETE ON ledger_assets BEGIN SELECT RAISE(ABORT, 'asset scales are immutable'); END",
+      "tbl_name": "ledger_assets",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_assets_no_update",
+      "sql": "CREATE TRIGGER ledger_assets_no_update\n        BEFORE UPDATE ON ledger_assets BEGIN SELECT RAISE(ABORT, 'asset scales are immutable'); END",
+      "tbl_name": "ledger_assets",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_balances",
+      "sql": "CREATE TABLE ledger_balances (\n        account TEXT NOT NULL, asset TEXT NOT NULL REFERENCES ledger_assets(asset),\n        units TEXT NOT NULL, PRIMARY KEY (account, asset))",
+      "tbl_name": "ledger_balances",
+      "type": "table"
+    },
+    {
+      "name": "ledger_events",
+      "sql": "CREATE TABLE ledger_events (\n        sequence INTEGER PRIMARY KEY, event_id TEXT NOT NULL UNIQUE,\n        fingerprint TEXT NOT NULL, previous_hash TEXT NOT NULL,\n        event_hash TEXT NOT NULL, sealed INTEGER NOT NULL CHECK (sealed IN (0, 1)))",
+      "tbl_name": "ledger_events",
+      "type": "table"
+    },
+    {
+      "name": "ledger_events_no_delete",
+      "sql": "CREATE TRIGGER ledger_events_no_delete\n        BEFORE DELETE ON ledger_events BEGIN SELECT RAISE(ABORT, 'journal is append-only'); END",
+      "tbl_name": "ledger_events",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_events_seal_only",
+      "sql": "CREATE TRIGGER ledger_events_seal_only\n        BEFORE UPDATE ON ledger_events\n        WHEN OLD.sealed != 0 OR NEW.sealed != 1 OR NEW.sequence != OLD.sequence\n          OR NEW.event_id != OLD.event_id OR NEW.fingerprint != OLD.fingerprint\n          OR NEW.previous_hash != OLD.previous_hash OR NEW.event_hash != OLD.event_hash\n        BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_events",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings",
+      "sql": "CREATE TABLE ledger_postings (\n        sequence INTEGER NOT NULL REFERENCES ledger_events(sequence),\n        ordinal INTEGER NOT NULL CHECK (ordinal >= 0), account TEXT NOT NULL,\n        asset TEXT NOT NULL REFERENCES ledger_assets(asset), units TEXT NOT NULL,\n        PRIMARY KEY (sequence, ordinal))",
+      "tbl_name": "ledger_postings",
+      "type": "table"
+    },
+    {
+      "name": "ledger_postings_no_delete",
+      "sql": "CREATE TRIGGER ledger_postings_no_delete\n        BEFORE DELETE ON ledger_postings BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings_no_update",
+      "sql": "CREATE TRIGGER ledger_postings_no_update\n        BEFORE UPDATE ON ledger_postings BEGIN SELECT RAISE(ABORT, 'journal is immutable'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_postings_unsealed_only",
+      "sql": "CREATE TRIGGER ledger_postings_unsealed_only\n        BEFORE INSERT ON ledger_postings\n        WHEN (SELECT sealed FROM ledger_events WHERE sequence = NEW.sequence) != 0\n        BEGIN SELECT RAISE(ABORT, 'journal is sealed'); END",
+      "tbl_name": "ledger_postings",
+      "type": "trigger"
+    },
+    {
+      "name": "ledger_schema",
+      "sql": "CREATE TABLE ledger_schema (\n        singleton INTEGER PRIMARY KEY CHECK (singleton = 1),\n        version INTEGER NOT NULL)",
+      "tbl_name": "ledger_schema",
+      "type": "table"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_assets_1",
+      "sql": null,
+      "tbl_name": "ledger_assets",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_balances_1",
+      "sql": null,
+      "tbl_name": "ledger_balances",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_events_1",
+      "sql": null,
+      "tbl_name": "ledger_events",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_ledger_postings_1",
+      "sql": null,
+      "tbl_name": "ledger_postings",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_accounts_1",
+      "sql": null,
+      "tbl_name": "uta_accounts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_code_artifacts_1",
+      "sql": null,
+      "tbl_name": "uta_code_artifacts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_config_1",
+      "sql": null,
+      "tbl_name": "uta_config",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_deposits_1",
+      "sql": null,
+      "tbl_name": "uta_deposits",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_fills_1",
+      "sql": null,
+      "tbl_name": "uta_fills",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_liabilities_1",
+      "sql": null,
+      "tbl_name": "uta_liabilities",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_liquidation_accounts_1",
+      "sql": null,
+      "tbl_name": "uta_liquidation_accounts",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_market_history_1",
+      "sql": null,
+      "tbl_name": "uta_market_history",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_market_history_2",
+      "sql": null,
+      "tbl_name": "uta_market_history",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_orders_1",
+      "sql": null,
+      "tbl_name": "uta_orders",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_positions_1",
+      "sql": null,
+      "tbl_name": "uta_positions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_decisions_1",
+      "sql": null,
+      "tbl_name": "uta_risk_decisions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_decisions_2",
+      "sql": null,
+      "tbl_name": "uta_risk_decisions",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_autoindex_uta_risk_policies_1",
+      "sql": null,
+      "tbl_name": "uta_risk_policies",
+      "type": "index"
+    },
+    {
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)",
+      "tbl_name": "sqlite_sequence",
+      "type": "table"
+    },
+    {
+      "name": "uta_accounts",
+      "sql": "CREATE TABLE uta_accounts (account_id TEXT PRIMARY KEY, version INTEGER NOT NULL CHECK(version >= 0))",
+      "tbl_name": "uta_accounts",
+      "type": "table"
+    },
+    {
+      "name": "uta_audit_capability",
+      "sql": "CREATE TABLE uta_audit_capability (singleton INTEGER PRIMARY KEY CHECK(singleton=1),format INTEGER NOT NULL,enabled_at TEXT NOT NULL,legacy_event_watermark INTEGER NOT NULL,legacy_order_count INTEGER NOT NULL,legacy_fill_count INTEGER NOT NULL,gaps TEXT NOT NULL)",
+      "tbl_name": "uta_audit_capability",
+      "type": "table"
+    },
+    {
+      "name": "uta_authority",
+      "sql": "CREATE TABLE uta_authority (singleton INTEGER PRIMARY KEY CHECK(singleton=1), kind TEXT NOT NULL CHECK(kind IN ('exchange','research')))",
+      "tbl_name": "uta_authority",
+      "type": "table"
+    },
+    {
+      "name": "uta_code_artifacts",
+      "sql": "CREATE TABLE uta_code_artifacts (artifact_id TEXT PRIMARY KEY,manifest TEXT NOT NULL)",
+      "tbl_name": "uta_code_artifacts",
+      "type": "table"
+    },
+    {
+      "name": "uta_config",
+      "sql": "CREATE TABLE uta_config (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+      "tbl_name": "uta_config",
+      "type": "table"
+    },
+    {
+      "name": "uta_deposits",
+      "sql": "CREATE TABLE uta_deposits (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), event_id TEXT NOT NULL,\n                asset TEXT NOT NULL, amount TEXT NOT NULL, PRIMARY KEY(account_id,event_id))",
+      "tbl_name": "uta_deposits",
+      "type": "table"
+    },
+    {
+      "name": "uta_events",
+      "sql": "CREATE TABLE uta_events (\n                sequence INTEGER PRIMARY KEY AUTOINCREMENT, event_type TEXT NOT NULL,\n                account_id TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+      "tbl_name": "uta_events",
+      "type": "table"
+    },
+    {
+      "name": "uta_events_no_delete",
+      "sql": "CREATE TRIGGER uta_events_no_delete BEFORE DELETE ON uta_events BEGIN SELECT RAISE(ABORT,'events are immutable'); END",
+      "tbl_name": "uta_events",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_events_no_update",
+      "sql": "CREATE TRIGGER uta_events_no_update BEFORE UPDATE ON uta_events BEGIN SELECT RAISE(ABORT,'events are immutable'); END",
+      "tbl_name": "uta_events",
+      "type": "trigger"
+    },
+    {
+      "name": "uta_fills",
+      "sql": "CREATE TABLE uta_fills (\n                account_id TEXT NOT NULL, fill_id TEXT NOT NULL, order_id TEXT NOT NULL,\n                quantity TEXT NOT NULL, price TEXT NOT NULL, realized_pnl TEXT NOT NULL, fee TEXT NOT NULL, execution_decision_id TEXT REFERENCES uta_risk_decisions(decision_id) DEFERRABLE INITIALLY DEFERRED,\n                PRIMARY KEY(account_id,fill_id), FOREIGN KEY(account_id,order_id) REFERENCES uta_orders(account_id,order_id))",
+      "tbl_name": "uta_fills",
+      "type": "table"
+    },
+    {
+      "name": "uta_liabilities",
+      "sql": "CREATE TABLE uta_liabilities (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), asset TEXT NOT NULL,\n                principal TEXT NOT NULL, interest TEXT NOT NULL,\n                PRIMARY KEY(account_id,asset))",
+      "tbl_name": "uta_liabilities",
+      "type": "table"
+    },
+    {
+      "name": "uta_liquidation_accounts",
+      "sql": "CREATE TABLE uta_liquidation_accounts (\n                account_id TEXT PRIMARY KEY REFERENCES uta_accounts(account_id),\n                state TEXT NOT NULL CHECK(state IN ('NORMAL','LIQUIDATING','BANKRUPT','BLOCKED')),\n                cycle INTEGER NOT NULL, revision INTEGER NOT NULL,\n                plan_market_version INTEGER, plan_position_digest TEXT)",
+      "tbl_name": "uta_liquidation_accounts",
+      "type": "table"
+    },
+    {
+      "name": "uta_market",
+      "sql": "CREATE TABLE uta_market (singleton INTEGER PRIMARY KEY CHECK(singleton=1), payload TEXT NOT NULL)",
+      "tbl_name": "uta_market",
+      "type": "table"
+    },
+    {
+      "name": "uta_market_history",
+      "sql": "CREATE TABLE uta_market_history (snapshot_id TEXT PRIMARY KEY,content_digest TEXT NOT NULL UNIQUE,payload TEXT NOT NULL,origin TEXT NOT NULL,recorded_at TEXT NOT NULL)",
+      "tbl_name": "uta_market_history",
+      "type": "table"
+    },
+    {
+      "name": "uta_orders",
+      "sql": "CREATE TABLE uta_orders (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), order_id TEXT NOT NULL,\n                symbol TEXT NOT NULL, quantity TEXT NOT NULL, limit_price TEXT NOT NULL,\n                reduce_only INTEGER NOT NULL CHECK(reduce_only IN (0,1)),\n                filled_quantity TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('OPEN','PARTIALLY_FILLED','FILLED','CANCELLED')),\n                version INTEGER NOT NULL, created_at TEXT NOT NULL, fee_notional TEXT NOT NULL DEFAULT '0', charged_fee TEXT NOT NULL DEFAULT '0', admission_decision_id TEXT REFERENCES uta_risk_decisions(decision_id) DEFERRABLE INITIALLY DEFERRED,\n                PRIMARY KEY(account_id,order_id))",
+      "tbl_name": "uta_orders",
+      "type": "table"
+    },
+    {
+      "name": "uta_orders_live",
+      "sql": "CREATE INDEX uta_orders_live ON uta_orders(account_id,status)",
+      "tbl_name": "uta_orders",
+      "type": "index"
+    },
+    {
+      "name": "uta_positions",
+      "sql": "CREATE TABLE uta_positions (\n                account_id TEXT NOT NULL REFERENCES uta_accounts(account_id), symbol TEXT NOT NULL,\n                quantity TEXT NOT NULL, cost_basis TEXT NOT NULL,\n                PRIMARY KEY (account_id,symbol))",
+      "tbl_name": "uta_positions",
+      "type": "table"
+    },
+    {
+      "name": "uta_risk_decisions",
+      "sql": "CREATE TABLE uta_risk_decisions (decision_id TEXT PRIMARY KEY,kind TEXT NOT NULL,\n                    account_id TEXT NOT NULL REFERENCES uta_accounts(account_id),business_id TEXT NOT NULL,\n                    market_snapshot_id TEXT NOT NULL REFERENCES uta_market_history(snapshot_id),\n                    artifact_id TEXT NOT NULL REFERENCES uta_code_artifacts(artifact_id),\n                    policy_id TEXT NOT NULL REFERENCES uta_risk_policies(policy_id),pre_version INTEGER NOT NULL,\n                    post_version INTEGER NOT NULL,recorded_at TEXT NOT NULL,input_payload TEXT NOT NULL,\n                    summary_payload TEXT NOT NULL,UNIQUE(kind,account_id,business_id))",
+      "tbl_name": "uta_risk_decisions",
+      "type": "table"
+    },
+    {
+      "name": "uta_risk_policies",
+      "sql": "CREATE TABLE uta_risk_policies (policy_id TEXT PRIMARY KEY,payload TEXT NOT NULL)",
+      "tbl_name": "uta_risk_policies",
+      "type": "table"
+    },
+    {
+      "name": "uta_schema",
+      "sql": "CREATE TABLE uta_schema (version INTEGER NOT NULL)",
+      "tbl_name": "uta_schema",
+      "type": "table"
+    }
+  ],
+  "tables": {
+    "ledger_balances": [
+      {
+        "account": "customer:admit-0",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "units": "-1200400000000"
+      },
+      {
+        "account": "customer:admit-1",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-2",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-3",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-4",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-5",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-6",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-7",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-8",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-9",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-10",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-11",
+        "asset": "USD",
+        "units": "100000000000"
+      },
+      {
+        "account": "customer:admit-12",
+        "asset": "USD",
+        "units": "100000000"
+      },
+      {
+        "account": "customer:admit-13",
+        "asset": "USD",
+        "units": "100000000"
+      },
+      {
+        "account": "customer:admit-14",
+        "asset": "USD",
+        "units": "100000000"
+      },
+      {
+        "account": "customer:admit-15",
+        "asset": "USD",
+        "units": "100000000"
+      }
+    ],
+    "ledger_events": [
+      {
+        "event_hash": "a89a83648c0fd13176153e73f1f57c10bdb5c1aa7f58b1f568d3cd675ec1d42b",
+        "event_id": "deposit:a87ed6a3a50510bd291af79c409fe6a2362895d777bff87233c8b17781b575aa",
+        "fingerprint": "e2b4dba20358d6371bd9261d5ceec13dc79b7bac1f93bb2adf1b10837175110e",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sealed": 1,
+        "sequence": 1
+      },
+      {
+        "event_hash": "8c7bab747c232f01f731ff007a3c3701f0f0621e998541c322f3a6cf5c73cab5",
+        "event_id": "deposit:70b70fbfa8dd963725c4c217be11cca61aa515b21319606b88cd92df1056f71c",
+        "fingerprint": "a2d04107a1ec0125fcdc5560ae7b18fdbb22d8aa9638e02b353d5921f5b341b5",
+        "previous_hash": "a89a83648c0fd13176153e73f1f57c10bdb5c1aa7f58b1f568d3cd675ec1d42b",
+        "sealed": 1,
+        "sequence": 2
+      },
+      {
+        "event_hash": "68531cd85866f89a0b1b0189d295ae9b5bea7b559dee4ca8a54419d24ccacb93",
+        "event_id": "deposit:9239d9fde44a5cf3395818a076f5c808256ca21b81c426d4a0271ae8e65c5d86",
+        "fingerprint": "63c89e3b6cae38f075cd2c3a302519e0f446d862819c29e3ca54cf058f5bc935",
+        "previous_hash": "8c7bab747c232f01f731ff007a3c3701f0f0621e998541c322f3a6cf5c73cab5",
+        "sealed": 1,
+        "sequence": 3
+      },
+      {
+        "event_hash": "57c9775d94991dbcb4010d48f18fdb6b007e6c155c2a8a62d8480d9ad7c2ad51",
+        "event_id": "deposit:196e1ce3f536b87e7de1a08feec3a23dbfa2bdaf51ca00e0b4c1a221e1367755",
+        "fingerprint": "941a9b7e0a1d296ab5f98398584da8b4ed68572869b2b1f382145453502f89a8",
+        "previous_hash": "68531cd85866f89a0b1b0189d295ae9b5bea7b559dee4ca8a54419d24ccacb93",
+        "sealed": 1,
+        "sequence": 4
+      },
+      {
+        "event_hash": "4040b93af6e56895591c76ff7b8d0358356e478ca870ee012a79a0a2e4e9d9ac",
+        "event_id": "deposit:200df0a3613db1ecd76f136f347b53c2a5a6d9da25b45f5de852b92c937c66b6",
+        "fingerprint": "c36c81d4d2133296dc5994928e4758a18be07cf26464fa981ae2d4c578a9116e",
+        "previous_hash": "57c9775d94991dbcb4010d48f18fdb6b007e6c155c2a8a62d8480d9ad7c2ad51",
+        "sealed": 1,
+        "sequence": 5
+      },
+      {
+        "event_hash": "80c64fb79d96129d360f11b995c446f8471015388ace2350d066e1d6dbd6b1be",
+        "event_id": "deposit:3f688eecfc2c4ad980bf80fcf7856eb0647d16131290bfc2ca02af85436d27a8",
+        "fingerprint": "7b38a34c6ade5fbcb9c714658d75c61c562db2286e6785ccaa808f8d9dcaf941",
+        "previous_hash": "4040b93af6e56895591c76ff7b8d0358356e478ca870ee012a79a0a2e4e9d9ac",
+        "sealed": 1,
+        "sequence": 6
+      },
+      {
+        "event_hash": "5ece275453f9ecaff92bea5717dc6a1cd020aab5815cb6a32be47708ef460bb4",
+        "event_id": "deposit:adf42f15d70bc3fb8fee37a1ee143f22072e8d19308b000cd7f9a6580d69574b",
+        "fingerprint": "6270f0f6645053bc9bd2815b912ade59aad4942003dab08a2a20b6a53d58459f",
+        "previous_hash": "80c64fb79d96129d360f11b995c446f8471015388ace2350d066e1d6dbd6b1be",
+        "sealed": 1,
+        "sequence": 7
+      },
+      {
+        "event_hash": "aae597f547978c8100b9ea7e582020c5d3ca8d02b85a52f22aecfa93f13cdbdf",
+        "event_id": "deposit:45ae1ef1a31d6a216625b43ca5fdfc93995eb4a3939bb3bdd37fd4f41567e2e7",
+        "fingerprint": "3050abbcd2ecb23ef4320f4e9d44bd1717fb32eb75d807adb6a60c4af630617f",
+        "previous_hash": "5ece275453f9ecaff92bea5717dc6a1cd020aab5815cb6a32be47708ef460bb4",
+        "sealed": 1,
+        "sequence": 8
+      },
+      {
+        "event_hash": "a543de26ac74bfbc0912c438985c8e277e5b8531e4cd941ae4ee73bd437ffb57",
+        "event_id": "deposit:653e99a3b6dcb5749161adad493960a0ba8beb56a235c26a3a9c24c67b856ae6",
+        "fingerprint": "b974c153402d0fc6f4595a5a686bcde3f80a37f43cb4fafc3fd828fe354535ab",
+        "previous_hash": "aae597f547978c8100b9ea7e582020c5d3ca8d02b85a52f22aecfa93f13cdbdf",
+        "sealed": 1,
+        "sequence": 9
+      },
+      {
+        "event_hash": "0aa3ad4f4e4cb68d4c3ceb7ce69e6dc853918a996c9b49603189ad316c5d5ea9",
+        "event_id": "deposit:44e9dae02d5480910bd05f6cf36d0a7501a5ccb8228f13feb6952e0bacf5f211",
+        "fingerprint": "01ef19e1aca2de7c4b2766020c90964a3e38f13638e922cf7a47b0eef56510a9",
+        "previous_hash": "a543de26ac74bfbc0912c438985c8e277e5b8531e4cd941ae4ee73bd437ffb57",
+        "sealed": 1,
+        "sequence": 10
+      },
+      {
+        "event_hash": "3aae855ea946de6b662e59a84d6557da098566bb8c074aacfa810e4e39f194bb",
+        "event_id": "deposit:58eb0185ecc6893e5638990696a983def0c80bfcf4e24b91e719fb7c1a33c2c0",
+        "fingerprint": "053d4bae8fc192c621e4a76beef47026cf0f0fa21b2adb70dd15b5474b21bb64",
+        "previous_hash": "0aa3ad4f4e4cb68d4c3ceb7ce69e6dc853918a996c9b49603189ad316c5d5ea9",
+        "sealed": 1,
+        "sequence": 11
+      },
+      {
+        "event_hash": "1a6609c6129024706bf1c5453f0d09a71abad770e67fe2044c21db22bf961c19",
+        "event_id": "deposit:7152909d2a85d8bcab908f9a0ec3714698b22afac32f178bfcc07730dc826010",
+        "fingerprint": "641b86832636a5a71d27f1c9a687de097481412d3b6f8ca732ab2cf6653dd30c",
+        "previous_hash": "3aae855ea946de6b662e59a84d6557da098566bb8c074aacfa810e4e39f194bb",
+        "sealed": 1,
+        "sequence": 12
+      },
+      {
+        "event_hash": "c182b52c1bfa65565c2607a5afb6a465b26bd2fbbb58676c466cc1b5fedd86a6",
+        "event_id": "deposit:e92cc529dc79de501ecae97ea64543a8dd2c33f289424af332fea9aa056e38fe",
+        "fingerprint": "b157d779c42f3ce6a0ecd2a459ee6c75babfa52d1cd6a267451f2d17acc3f2af",
+        "previous_hash": "1a6609c6129024706bf1c5453f0d09a71abad770e67fe2044c21db22bf961c19",
+        "sealed": 1,
+        "sequence": 13
+      },
+      {
+        "event_hash": "19d360e84b7cbb036fa6e839f464afccec039e350e51aa37ec10ee3d317e3c4e",
+        "event_id": "deposit:da857d78d598d7e7545a4936c877349e64aa764a1abd15573743d7bc47aedb1d",
+        "fingerprint": "3a53cfb97c5ab8b48fff5922aff26b363e0a1a94075f0c76f8cfd0ef63e03a0a",
+        "previous_hash": "c182b52c1bfa65565c2607a5afb6a465b26bd2fbbb58676c466cc1b5fedd86a6",
+        "sealed": 1,
+        "sequence": 14
+      },
+      {
+        "event_hash": "718156db28d1a938fe94f26a78fd3caa71631e56adb412ff22729440d6eaaca5",
+        "event_id": "deposit:df3b1dbde997201eb6b0189de13de4b16e0bb0fad062bc6aef0c3fc8b4dfcbbb",
+        "fingerprint": "c6639ef6c403096f2255b8b9b98d4640045cd5efd55481951fda1f7d2fc08708",
+        "previous_hash": "19d360e84b7cbb036fa6e839f464afccec039e350e51aa37ec10ee3d317e3c4e",
+        "sealed": 1,
+        "sequence": 15
+      },
+      {
+        "event_hash": "8bcaf4793b6c85e246de84ae9eda5a01fb6702d9a43d1ee69106d45fa9855c05",
+        "event_id": "deposit:606d2786661cdb34e1bb411758bd3144b59fe246bfdb54cced33f3f46a21d88d",
+        "fingerprint": "141f94e80095cc16be7b9e1d0d252816006c9bf5899850acef2a1d409dd24028",
+        "previous_hash": "718156db28d1a938fe94f26a78fd3caa71631e56adb412ff22729440d6eaaca5",
+        "sealed": 1,
+        "sequence": 16
+      }
+    ],
+    "ledger_postings": [
+      {
+        "account": "customer:admit-0",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 1,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 1,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-1",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 2,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 2,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-2",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 3,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 3,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-3",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 4,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 4,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-4",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 5,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 5,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-5",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 6,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 6,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-6",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 7,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 7,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-7",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 8,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 8,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-8",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 9,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 9,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-9",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 10,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 10,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-10",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 11,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 11,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-11",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 12,
+        "units": "100000000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 12,
+        "units": "-100000000000"
+      },
+      {
+        "account": "customer:admit-12",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 13,
+        "units": "100000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 13,
+        "units": "-100000000"
+      },
+      {
+        "account": "customer:admit-13",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 14,
+        "units": "100000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 14,
+        "units": "-100000000"
+      },
+      {
+        "account": "customer:admit-14",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 15,
+        "units": "100000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 15,
+        "units": "-100000000"
+      },
+      {
+        "account": "customer:admit-15",
+        "asset": "USD",
+        "ordinal": 0,
+        "sequence": 16,
+        "units": "100000000"
+      },
+      {
+        "account": "system:custody",
+        "asset": "USD",
+        "ordinal": 1,
+        "sequence": 16,
+        "units": "-100000000"
+      }
+    ],
+    "uta_accounts": [
+      {
+        "account_id": "admit-0",
+        "version": 2
+      },
+      {
+        "account_id": "admit-1",
+        "version": 2
+      },
+      {
+        "account_id": "admit-2",
+        "version": 2
+      },
+      {
+        "account_id": "admit-3",
+        "version": 2
+      },
+      {
+        "account_id": "admit-4",
+        "version": 2
+      },
+      {
+        "account_id": "admit-5",
+        "version": 2
+      },
+      {
+        "account_id": "admit-6",
+        "version": 2
+      },
+      {
+        "account_id": "admit-7",
+        "version": 2
+      },
+      {
+        "account_id": "admit-8",
+        "version": 2
+      },
+      {
+        "account_id": "admit-9",
+        "version": 2
+      },
+      {
+        "account_id": "admit-10",
+        "version": 2
+      },
+      {
+        "account_id": "admit-11",
+        "version": 2
+      },
+      {
+        "account_id": "admit-12",
+        "version": 1
+      },
+      {
+        "account_id": "admit-13",
+        "version": 1
+      },
+      {
+        "account_id": "admit-14",
+        "version": 1
+      },
+      {
+        "account_id": "admit-15",
+        "version": 1
+      }
+    ],
+    "uta_config": [
+      {
+        "key": "policy",
+        "value": "{\"fee_rate\":\"0.0004\",\"max_price_age_us\":5000000,\"order_precision\":8,\"usd_scale\":8}"
+      },
+      {
+        "key": "risk_policy",
+        "value": "{\"mode\":\"legacy_reference\"}"
+      },
+      {
+        "key": "halted",
+        "value": "false"
+      }
+    ],
+    "uta_events": [
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:51.906774+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:63f6baaedce4912fe97162d6b6f2f6ff25133236af064fa9ac30150197532d27\",\"observed_at\":\"2026-12-11T01:43:51.905689+00:00\",\"version\":1}",
+        "sequence": 1
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:51.908924+00:00",
+        "event_type": "KILL_SWITCH_CHANGED",
+        "payload": "{\"enabled\":false}",
+        "sequence": 2
+      },
+      {
+        "account_id": "admit-0",
+        "created_at": "2026-12-11T01:43:51.910727+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-0\"}",
+        "sequence": 3
+      },
+      {
+        "account_id": "admit-0",
+        "created_at": "2026-12-11T01:43:51.912904+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 4
+      },
+      {
+        "account_id": "admit-1",
+        "created_at": "2026-12-11T01:43:51.914784+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-1\"}",
+        "sequence": 5
+      },
+      {
+        "account_id": "admit-1",
+        "created_at": "2026-12-11T01:43:51.916776+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 6
+      },
+      {
+        "account_id": "admit-2",
+        "created_at": "2026-12-11T01:43:51.918656+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-2\"}",
+        "sequence": 7
+      },
+      {
+        "account_id": "admit-2",
+        "created_at": "2026-12-11T01:43:51.920893+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 8
+      },
+      {
+        "account_id": "admit-3",
+        "created_at": "2026-12-11T01:43:51.922914+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-3\"}",
+        "sequence": 9
+      },
+      {
+        "account_id": "admit-3",
+        "created_at": "2026-12-11T01:43:51.924924+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 10
+      },
+      {
+        "account_id": "admit-4",
+        "created_at": "2026-12-11T01:43:51.926866+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-4\"}",
+        "sequence": 11
+      },
+      {
+        "account_id": "admit-4",
+        "created_at": "2026-12-11T01:43:51.929001+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 12
+      },
+      {
+        "account_id": "admit-5",
+        "created_at": "2026-12-11T01:43:51.931092+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-5\"}",
+        "sequence": 13
+      },
+      {
+        "account_id": "admit-5",
+        "created_at": "2026-12-11T01:43:51.933229+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 14
+      },
+      {
+        "account_id": "admit-6",
+        "created_at": "2026-12-11T01:43:51.935391+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-6\"}",
+        "sequence": 15
+      },
+      {
+        "account_id": "admit-6",
+        "created_at": "2026-12-11T01:43:51.937585+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 16
+      },
+      {
+        "account_id": "admit-7",
+        "created_at": "2026-12-11T01:43:51.939803+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-7\"}",
+        "sequence": 17
+      },
+      {
+        "account_id": "admit-7",
+        "created_at": "2026-12-11T01:43:51.942231+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 18
+      },
+      {
+        "account_id": "admit-8",
+        "created_at": "2026-12-11T01:43:51.944407+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-8\"}",
+        "sequence": 19
+      },
+      {
+        "account_id": "admit-8",
+        "created_at": "2026-12-11T01:43:51.948889+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 20
+      },
+      {
+        "account_id": "admit-9",
+        "created_at": "2026-12-11T01:43:51.950876+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-9\"}",
+        "sequence": 21
+      },
+      {
+        "account_id": "admit-9",
+        "created_at": "2026-12-11T01:43:51.954100+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 22
+      },
+      {
+        "account_id": "admit-10",
+        "created_at": "2026-12-11T01:43:51.957983+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-10\"}",
+        "sequence": 23
+      },
+      {
+        "account_id": "admit-10",
+        "created_at": "2026-12-11T01:43:51.960882+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 24
+      },
+      {
+        "account_id": "admit-11",
+        "created_at": "2026-12-11T01:43:51.963258+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-11\"}",
+        "sequence": 25
+      },
+      {
+        "account_id": "admit-11",
+        "created_at": "2026-12-11T01:43:51.965762+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1000\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 26
+      },
+      {
+        "account_id": "admit-12",
+        "created_at": "2026-12-11T01:43:51.967970+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-12\"}",
+        "sequence": 27
+      },
+      {
+        "account_id": "admit-12",
+        "created_at": "2026-12-11T01:43:51.970486+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 28
+      },
+      {
+        "account_id": "admit-13",
+        "created_at": "2026-12-11T01:43:51.972816+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-13\"}",
+        "sequence": 29
+      },
+      {
+        "account_id": "admit-13",
+        "created_at": "2026-12-11T01:43:51.975202+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 30
+      },
+      {
+        "account_id": "admit-14",
+        "created_at": "2026-12-11T01:43:51.977480+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-14\"}",
+        "sequence": 31
+      },
+      {
+        "account_id": "admit-14",
+        "created_at": "2026-12-11T01:43:51.980004+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 32
+      },
+      {
+        "account_id": "admit-15",
+        "created_at": "2026-12-11T01:43:51.985090+00:00",
+        "event_type": "ACCOUNT_CREATED",
+        "payload": "{\"account_id\":\"admit-15\"}",
+        "sequence": 33
+      },
+      {
+        "account_id": "admit-15",
+        "created_at": "2026-12-11T01:43:51.987695+00:00",
+        "event_type": "DEPOSIT_POSTED",
+        "payload": "{\"amount\":\"1\",\"asset\":\"USD\",\"event_id\":\"synthetic-funding\",\"version\":1}",
+        "sequence": 34
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:51.991302+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:3d2df6ea209bcea9077ea7600f23dc5c0a5dc980fa7b329cc326f8367d79e658\",\"observed_at\":\"2026-12-11T01:43:51.990032+00:00\",\"version\":2}",
+        "sequence": 35
+      },
+      {
+        "account_id": "admit-0",
+        "created_at": "2026-12-11T01:43:51.996701+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-0\",\"created_at\":\"2026-12-11T01:43:51.995884+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:1826f62ca042d9cdaf1b51b2689516938ce40170b5190347812252605cee5063\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 36
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.000804+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:76f5da7bc40c0fa97b724d28fee29079b6d359a1f48b25e4282f2cae68beb49a\",\"observed_at\":\"2026-12-11T01:43:51.999944+00:00\",\"version\":3}",
+        "sequence": 37
+      },
+      {
+        "account_id": "admit-1",
+        "created_at": "2026-12-11T01:43:52.006608+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-1\",\"created_at\":\"2026-12-11T01:43:52.005150+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:965b2cffb881331872e27d7f2ee8ad960c9f34295aaed905fdf907f33a764d6e\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 38
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.010774+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:c22c5e8ceab62889f727632134fd8828c71c922b6a17f3403753730d78685b10\",\"observed_at\":\"2026-12-11T01:43:52.009841+00:00\",\"version\":4}",
+        "sequence": 39
+      },
+      {
+        "account_id": "admit-2",
+        "created_at": "2026-12-11T01:43:52.015753+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-2\",\"created_at\":\"2026-12-11T01:43:52.014906+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:9c2e5160e99807e885a1cfd4674458b6a545cc625ac429e60b7abbbbfc7b5540\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 40
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.019838+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:29f17a4e6aab3e2e97c654f97833b7c3419643a9dc27ef9cec3aeee0caa21936\",\"observed_at\":\"2026-12-11T01:43:52.018914+00:00\",\"version\":5}",
+        "sequence": 41
+      },
+      {
+        "account_id": "admit-3",
+        "created_at": "2026-12-11T01:43:52.026827+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-3\",\"created_at\":\"2026-12-11T01:43:52.025835+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:15e2fa271627a73a92fc1924adc9148456cfb98a948ea61076098bb285bdff10\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 42
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.031657+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:e83a5f1ae791e075597ef922695058350446c47598053d85bc140ec6cb0fe3b4\",\"observed_at\":\"2026-12-11T01:43:52.030642+00:00\",\"version\":6}",
+        "sequence": 43
+      },
+      {
+        "account_id": "admit-4",
+        "created_at": "2026-12-11T01:43:52.037086+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-4\",\"created_at\":\"2026-12-11T01:43:52.036300+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:9f67de029e241d60c25df343ed9bb92daec44c21bd548e6748cf5564f8ef1648\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 44
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.041273+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:a8ed88983a48dff43402eb2c234c0ba2560b411cecc66a888d7ad53e17510a5d\",\"observed_at\":\"2026-12-11T01:43:52.040187+00:00\",\"version\":7}",
+        "sequence": 45
+      },
+      {
+        "account_id": "admit-5",
+        "created_at": "2026-12-11T01:43:52.046499+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-5\",\"created_at\":\"2026-12-11T01:43:52.045752+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:316382b957a5c29b451cb4e3fb3a19b7fec49f4cebb7e2e71f1205ff0939f168\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 46
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.050096+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:9344914f2f60de42353eb80d4c7d850fe163f305d7c96ac31c9f5786442e450b\",\"observed_at\":\"2026-12-11T01:43:52.049249+00:00\",\"version\":8}",
+        "sequence": 47
+      },
+      {
+        "account_id": "admit-6",
+        "created_at": "2026-12-11T01:43:52.055901+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-6\",\"created_at\":\"2026-12-11T01:43:52.055021+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:0e1d8993dc78b5d2b365a9f719192c63cec9a609f23e2b65e4ee3b270ac11414\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 48
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.060352+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:73136f26753f43646d1f71d0f6a6c45b7ca493864ca2bb6fb78c47cf4e4b4ebe\",\"observed_at\":\"2026-12-11T01:43:52.059421+00:00\",\"version\":9}",
+        "sequence": 49
+      },
+      {
+        "account_id": "admit-7",
+        "created_at": "2026-12-11T01:43:52.065598+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-7\",\"created_at\":\"2026-12-11T01:43:52.064685+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:27be9b039808a5c55ef694dc571853e61b8c560656e1d29456a108d8cbbc31b0\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 50
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.069572+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:b2d8c2ba6177c6c8c7cde56830fbde6fa06b11b36442b3c3fe1b5cc86cd1911a\",\"observed_at\":\"2026-12-11T01:43:52.068738+00:00\",\"version\":10}",
+        "sequence": 51
+      },
+      {
+        "account_id": "admit-8",
+        "created_at": "2026-12-11T01:43:52.074817+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-8\",\"created_at\":\"2026-12-11T01:43:52.074035+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:929e1dd8e5863d95270965dfe2e466d3c17d18fcf434ca2e8c23328ed2f7989b\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 52
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.079068+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:3cffc8a6bb48df73db69806a41f60693ba24e2975e1a3b75dc7e532e9d5da7e2\",\"observed_at\":\"2026-12-11T01:43:52.078177+00:00\",\"version\":11}",
+        "sequence": 53
+      },
+      {
+        "account_id": "admit-9",
+        "created_at": "2026-12-11T01:43:52.083806+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-9\",\"created_at\":\"2026-12-11T01:43:52.083018+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:320aa592dde0d94c30e0b5b604dfc7a2e7f581a5bce1e4a2f180f8bbed2aa327\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 54
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.087825+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:bf826a353c11fcfabfa149f96b18534f059f67ce1ffd0abe9c713f079eab9df0\",\"observed_at\":\"2026-12-11T01:43:52.086730+00:00\",\"version\":12}",
+        "sequence": 55
+      },
+      {
+        "account_id": "admit-10",
+        "created_at": "2026-12-11T01:43:52.092481+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-10\",\"created_at\":\"2026-12-11T01:43:52.091720+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:4157b4bf98b6e48a0ac51d3b707e0f91db894158da632a5c76cf2526bc571eff\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 56
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.096838+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:f32ae14e29e2ef707f72a0f5fbe5682f16101679da31ec1bc3b1986a32a76551\",\"observed_at\":\"2026-12-11T01:43:52.095702+00:00\",\"version\":13}",
+        "sequence": 57
+      },
+      {
+        "account_id": "admit-11",
+        "created_at": "2026-12-11T01:43:52.101811+00:00",
+        "event_type": "ORDER_ACCEPTED",
+        "payload": "{\"account_id\":\"admit-11\",\"created_at\":\"2026-12-11T01:43:52.100863+00:00\",\"decision_evidence\":\"recorded\",\"decision_id\":\"decision:26e168c8372bff93d83052b782d5dc8be89d465a352bc61dcd4482d7246e9384\",\"filled_quantity\":\"0\",\"limit_price\":\"100\",\"order_id\":\"order\",\"quantity\":\"1\",\"reduce_only\":false,\"reserved_margin\":\"10.04\",\"risk_mode\":\"legacy_reference\",\"status\":\"OPEN\",\"symbol\":\"BTC-PERP\",\"version\":2}",
+        "sequence": 58
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.105271+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:9b7bc262dec1022ba3a2720add9dac72ca3f0c9872bedf8614d9f629eca1a2d0\",\"observed_at\":\"2026-12-11T01:43:52.104408+00:00\",\"version\":14}",
+        "sequence": 59
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.110120+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:b6a379c66b53b629056a35da5ea628d6acf5a0b8c386bd4daaeceb5de6fa5663\",\"observed_at\":\"2026-12-11T01:43:52.109300+00:00\",\"version\":15}",
+        "sequence": 60
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.114778+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:c89f8b2b76457e687d1342849aff231266959cffb3ee58f818187c8bd1ca0e19\",\"observed_at\":\"2026-12-11T01:43:52.113962+00:00\",\"version\":16}",
+        "sequence": 61
+      },
+      {
+        "account_id": null,
+        "created_at": "2026-12-11T01:43:52.119781+00:00",
+        "event_type": "MARKET_PUBLISHED",
+        "payload": "{\"market_snapshot_id\":\"market:ed83ccd9d9c67785ae7dca00e5529cf710dd8f5a16fdd16de5c2e788bfd98d93\",\"observed_at\":\"2026-12-11T01:43:52.118834+00:00\",\"version\":17}",
+        "sequence": 62
+      }
+    ],
+    "uta_fills": [],
+    "uta_market": [
+      {
+        "payload": "{\"assets\":{\"USD\":{\"collateral_factor\":\"1\",\"price\":\"1\"}},\"instruments\":{\"BTC-PERP\":{\"initial_margin_rate\":\"0.1\",\"maintenance_margin_rate\":\"0.05\",\"mark_price\":\"1E+2\"}},\"observed_at\":\"2026-12-11T01:43:52.118834+00:00\",\"version\":17}",
+        "singleton": 1
+      }
+    ],
+    "uta_orders": [
+      {
+        "account_id": "admit-0",
+        "admission_decision_id": "decision:1826f62ca042d9cdaf1b51b2689516938ce40170b5190347812252605cee5063",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:51.995884+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-1",
+        "admission_decision_id": "decision:965b2cffb881331872e27d7f2ee8ad960c9f34295aaed905fdf907f33a764d6e",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.005150+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-2",
+        "admission_decision_id": "decision:9c2e5160e99807e885a1cfd4674458b6a545cc625ac429e60b7abbbbfc7b5540",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.014906+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-3",
+        "admission_decision_id": "decision:15e2fa271627a73a92fc1924adc9148456cfb98a948ea61076098bb285bdff10",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.025835+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-4",
+        "admission_decision_id": "decision:9f67de029e241d60c25df343ed9bb92daec44c21bd548e6748cf5564f8ef1648",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.036300+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-5",
+        "admission_decision_id": "decision:316382b957a5c29b451cb4e3fb3a19b7fec49f4cebb7e2e71f1205ff0939f168",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.045752+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-6",
+        "admission_decision_id": "decision:0e1d8993dc78b5d2b365a9f719192c63cec9a609f23e2b65e4ee3b270ac11414",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.055021+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-7",
+        "admission_decision_id": "decision:27be9b039808a5c55ef694dc571853e61b8c560656e1d29456a108d8cbbc31b0",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.064685+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-8",
+        "admission_decision_id": "decision:929e1dd8e5863d95270965dfe2e466d3c17d18fcf434ca2e8c23328ed2f7989b",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.074035+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-9",
+        "admission_decision_id": "decision:320aa592dde0d94c30e0b5b604dfc7a2e7f581a5bce1e4a2f180f8bbed2aa327",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.083018+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-10",
+        "admission_decision_id": "decision:4157b4bf98b6e48a0ac51d3b707e0f91db894158da632a5c76cf2526bc571eff",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.091720+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      },
+      {
+        "account_id": "admit-11",
+        "admission_decision_id": "decision:26e168c8372bff93d83052b782d5dc8be89d465a352bc61dcd4482d7246e9384",
+        "charged_fee": "0",
+        "created_at": "2026-12-11T01:43:52.100863+00:00",
+        "fee_notional": "0",
+        "filled_quantity": "0",
+        "limit_price": "100",
+        "order_id": "order",
+        "quantity": "1",
+        "reduce_only": 0,
+        "status": "OPEN",
+        "symbol": "BTC-PERP",
+        "version": 2
+      }
+    ],
+    "uta_positions": [],
+    "uta_schema": [
+      {
+        "version": 3
+      }
+    ]
+  }
+}

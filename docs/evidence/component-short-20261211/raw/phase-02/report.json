@@ -1,0 +1,2460 @@
+{
+  "admission_commits": 12,
+  "business_rejections": 4,
+  "outcomes": [
+    {
+      "account": 0,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 1,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 2,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 3,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 4,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 5,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 6,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 7,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 8,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 9,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 10,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 11,
+      "outcome": "admission_committed",
+      "reserved_margin": "10.04"
+    },
+    {
+      "account": 12,
+      "code": "insufficient_margin",
+      "outcome": "business_rejection",
+      "status": 409
+    },
+    {
+      "account": 13,
+      "code": "insufficient_margin",
+      "outcome": "business_rejection",
+      "status": 409
+    },
+    {
+      "account": 14,
+      "code": "insufficient_margin",
+      "outcome": "business_rejection",
+      "status": 409
+    },
+    {
+      "account": 15,
+      "code": "insufficient_margin",
+      "outcome": "business_rejection",
+      "status": 409
+    }
+  ],
+  "profile": {
+    "SQL_execute_fetch_duration_is_not_separate_fsync": true,
+    "cumulative_times_overlap_do_not_sum": true,
+    "fsync_seconds": null,
+    "functions": [
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.016591499000000003,
+        "exclusive_group": "sqlite_commit_api_native_when_distinct",
+        "file": "~",
+        "function": "<method 'commit' of 'sqlite3.Connection' objects>",
+        "line": 0,
+        "primitive_calls": 12,
+        "self_seconds": 0.016591499000000003
+      },
+      {
+        "calls": 1048,
+        "cumulative_seconds": 0.01369597,
+        "exclusive_group": "sqlite_execute_fetch_other_native",
+        "file": "~",
+        "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+        "line": 0,
+        "primitive_calls": 1048,
+        "self_seconds": 0.01369597
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.010948252,
+        "exclusive_group": "sqlite_execute_fetch_other_native",
+        "file": "~",
+        "function": "<method 'close' of 'sqlite3.Connection' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 0.010948252
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.005058944,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "validate",
+        "line": 250,
+        "primitive_calls": 40,
+        "self_seconds": 0.0023303720000000003
+      },
+      {
+        "calls": 1424,
+        "cumulative_seconds": 0.0029249700000000003,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__new__",
+        "line": 186,
+        "primitive_calls": 1424,
+        "self_seconds": 0.00130012
+      },
+      {
+        "calls": 1028,
+        "cumulative_seconds": 0.001266439,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "_from_coprime_ints",
+        "line": 317,
+        "primitive_calls": 1028,
+        "self_seconds": 0.001150586
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.011930002,
+        "exclusive_group": "risk_reserve_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_risk",
+        "line": 521,
+        "primitive_calls": 40,
+        "self_seconds": 0.0011148080000000001
+      },
+      {
+        "calls": 6572,
+        "cumulative_seconds": 0.002180753,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.isinstance>",
+        "line": 0,
+        "primitive_calls": 6220,
+        "self_seconds": 0.0010325450000000002
+      },
+      {
+        "calls": 328,
+        "cumulative_seconds": 0.0017368610000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_exact",
+        "line": 70,
+        "primitive_calls": 328,
+        "self_seconds": 0.0009450420000000001
+      },
+      {
+        "calls": 440,
+        "cumulative_seconds": 0.001741027,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/models.py",
+        "function": "_decimal",
+        "line": 29,
+        "primitive_calls": 440,
+        "self_seconds": 0.000826109
+      },
+      {
+        "calls": 104,
+        "cumulative_seconds": 0.0006759050000000001,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+        "function": "iterencode",
+        "line": 205,
+        "primitive_calls": 104,
+        "self_seconds": 0.0006759050000000001
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.037843622,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_admit_order",
+        "line": 774,
+        "primitive_calls": 16,
+        "self_seconds": 0.000638457
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.004415129,
+        "exclusive_group": "risk_reserve_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_reserve_reference",
+        "line": 495,
+        "primitive_calls": 40,
+        "self_seconds": 0.0006244250000000001
+      },
+      {
+        "calls": 256,
+        "cumulative_seconds": 0.000610121,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method posix.lstat>",
+        "line": 0,
+        "primitive_calls": 256,
+        "self_seconds": 0.000610121
+      },
+      {
+        "calls": 128,
+        "cumulative_seconds": 0.005326202,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_using",
+        "line": 231,
+        "primitive_calls": 128,
+        "self_seconds": 0.000597683
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.000740417,
+        "exclusive_group": "sqlite_connection_setup_native",
+        "file": "~",
+        "function": "<built-in method _sqlite3.connect>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 0.000571071
+      },
+      {
+        "calls": 1224,
+        "cumulative_seconds": 0.000974605,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'as_tuple' of 'decimal.Decimal' objects>",
+        "line": 0,
+        "primitive_calls": 1224,
+        "self_seconds": 0.000554087
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.005643106,
+        "exclusive_group": "json_serialization",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "from_json",
+        "line": 154,
+        "primitive_calls": 44,
+        "self_seconds": 0.00055408
+      },
+      {
+        "calls": 912,
+        "cumulative_seconds": 0.0028691190000000003,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "forward",
+        "line": 613,
+        "primitive_calls": 912,
+        "self_seconds": 0.000519802
+      },
+      {
+        "calls": 3820,
+        "cumulative_seconds": 0.000490601,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method __new__ of type object at 0x144d380>",
+        "line": 0,
+        "primitive_calls": 3820,
+        "self_seconds": 0.000490601
+      },
+      {
+        "calls": 356,
+        "cumulative_seconds": 0.000448228,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'fullmatch' of 're.Pattern' objects>",
+        "line": 0,
+        "primitive_calls": 356,
+        "self_seconds": 0.000448228
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.00044291700000000003,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 0.00044291700000000003
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.000524757,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "_guard_definitions",
+        "line": 35,
+        "primitive_calls": 40,
+        "self_seconds": 0.000423394
+      },
+      {
+        "calls": 364,
+        "cumulative_seconds": 0.042112234000000005,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.next>",
+        "line": 0,
+        "primitive_calls": 164,
+        "self_seconds": 0.00041862000000000003
+      },
+      {
+        "calls": 416,
+        "cumulative_seconds": 0.001275372,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "_mul",
+        "line": 742,
+        "primitive_calls": 416,
+        "self_seconds": 0.000405578
+      },
+      {
+        "calls": 472,
+        "cumulative_seconds": 0.00040433200000000003,
+        "exclusive_group": "sqlite_execute_fetch_other_native",
+        "file": "~",
+        "function": "<method 'fetchone' of 'sqlite3.Cursor' objects>",
+        "line": 0,
+        "primitive_calls": 472,
+        "self_seconds": 0.00040433200000000003
+      },
+      {
+        "calls": 1300,
+        "cumulative_seconds": 0.00071108,
+        "exclusive_group": "other",
+        "file": "<frozen abc>",
+        "function": "__instancecheck__",
+        "line": 117,
+        "primitive_calls": 1300,
+        "self_seconds": 0.00039461300000000004
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.0017265240000000001,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "_joinrealpath",
+        "line": 429,
+        "primitive_calls": 64,
+        "self_seconds": 0.00038701100000000004
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000748425,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "_parse_path",
+        "line": 387,
+        "primitive_calls": 144,
+        "self_seconds": 0.000382881
+      },
+      {
+        "calls": 208,
+        "cumulative_seconds": 0.0013720240000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "__str__",
+        "line": 437,
+        "primitive_calls": 208,
+        "self_seconds": 0.00036087200000000004
+      },
+      {
+        "calls": 280,
+        "cumulative_seconds": 0.0006111080000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_canonical",
+        "line": 29,
+        "primitive_calls": 280,
+        "self_seconds": 0.000357461
+      },
+      {
+        "calls": 220,
+        "cumulative_seconds": 0.0017208170000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_number",
+        "line": 46,
+        "primitive_calls": 220,
+        "self_seconds": 0.000335936
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 0.036525153000000005,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_role_transaction_body",
+        "line": 195,
+        "primitive_calls": 32,
+        "self_seconds": 0.000323734
+      },
+      {
+        "calls": 800,
+        "cumulative_seconds": 0.00032039700000000004,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'as_integer_ratio' of 'decimal.Decimal' objects>",
+        "line": 0,
+        "primitive_calls": 800,
+        "self_seconds": 0.00032039700000000004
+      },
+      {
+        "calls": 1300,
+        "cumulative_seconds": 0.000316467,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _abc._abc_instancecheck>",
+        "line": 0,
+        "primitive_calls": 1300,
+        "self_seconds": 0.000313392
+      },
+      {
+        "calls": 256,
+        "cumulative_seconds": 0.000532136,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "join",
+        "line": 71,
+        "primitive_calls": 256,
+        "self_seconds": 0.000312435
+      },
+      {
+        "calls": 132,
+        "cumulative_seconds": 0.000294421,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'isoformat' of 'datetime.datetime' objects>",
+        "line": 0,
+        "primitive_calls": 132,
+        "self_seconds": 0.000294421
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.0069414540000000005,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "balance",
+        "line": 488,
+        "primitive_calls": 64,
+        "self_seconds": 0.00028973000000000003
+      },
+      {
+        "calls": 28,
+        "cumulative_seconds": 0.009475404,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "market_ref",
+        "line": 281,
+        "primitive_calls": 28,
+        "self_seconds": 0.000278641
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.000437535,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/ledger.py",
+        "function": "_amount",
+        "line": 85,
+        "primitive_calls": 64,
+        "self_seconds": 0.000256484
+      },
+      {
+        "calls": 272,
+        "cumulative_seconds": 0.000498519,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "_add",
+        "line": 710,
+        "primitive_calls": 272,
+        "self_seconds": 0.00025134100000000003
+      },
+      {
+        "calls": 56,
+        "cumulative_seconds": 0.0016569170000000002,
+        "exclusive_group": "json_serialization",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "to_json",
+        "line": 136,
+        "primitive_calls": 56,
+        "self_seconds": 0.00025003
+      },
+      {
+        "calls": 1224,
+        "cumulative_seconds": 0.00042051800000000004,
+        "exclusive_group": "other",
+        "file": "<string>",
+        "function": "<lambda>",
+        "line": 1,
+        "primitive_calls": 1224,
+        "self_seconds": 0.000247387
+      },
+      {
+        "calls": 1620,
+        "cumulative_seconds": 0.000355334,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.abs>",
+        "line": 0,
+        "primitive_calls": 1504,
+        "self_seconds": 0.00023849
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.0006915620000000001,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "__init__",
+        "line": 731,
+        "primitive_calls": 16,
+        "self_seconds": 0.00023475000000000001
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 0.0005025790000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_rounded",
+        "line": 429,
+        "primitive_calls": 52,
+        "self_seconds": 0.00023336
+      },
+      {
+        "calls": 288,
+        "cumulative_seconds": 0.000315092,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'join' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 288,
+        "self_seconds": 0.00023189100000000002
+      },
+      {
+        "calls": 24,
+        "cumulative_seconds": 0.0036841960000000003,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_audit_state",
+        "line": 609,
+        "primitive_calls": 24,
+        "self_seconds": 0.000226106
+      },
+      {
+        "calls": 96,
+        "cumulative_seconds": 0.00077614,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method posix.stat>",
+        "line": 0,
+        "primitive_calls": 96,
+        "self_seconds": 0.000219707
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.007517781,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_connect",
+        "line": 130,
+        "primitive_calls": 16,
+        "self_seconds": 0.00021694700000000002
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.000822772,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+        "function": "loads",
+        "line": 299,
+        "primitive_calls": 44,
+        "self_seconds": 0.00021125700000000001
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.000288895,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "function": "raw_decode",
+        "line": 344,
+        "primitive_calls": 44,
+        "self_seconds": 0.000206175
+      },
+      {
+        "calls": 104,
+        "cumulative_seconds": 0.001116549,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+        "function": "dumps",
+        "line": 183,
+        "primitive_calls": 104,
+        "self_seconds": 0.00020500700000000002
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.0008241940000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "__post_init__",
+        "line": 96,
+        "primitive_calls": 44,
+        "self_seconds": 0.00019441800000000002
+      },
+      {
+        "calls": 308,
+        "cumulative_seconds": 0.0005527440000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+        "function": "fullmatch",
+        "line": 169,
+        "primitive_calls": 308,
+        "self_seconds": 0.000184233
+      },
+      {
+        "calls": 316,
+        "cumulative_seconds": 0.000343049,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_text",
+        "line": 63,
+        "primitive_calls": 316,
+        "self_seconds": 0.00017664700000000002
+      },
+      {
+        "calls": 224,
+        "cumulative_seconds": 0.000419228,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "_sub",
+        "line": 726,
+        "primitive_calls": 224,
+        "self_seconds": 0.000172463
+      },
+      {
+        "calls": 160,
+        "cumulative_seconds": 0.001115129,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "drive",
+        "line": 551,
+        "primitive_calls": 160,
+        "self_seconds": 0.000172325
+      },
+      {
+        "calls": 1440,
+        "cumulative_seconds": 0.000163801,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.len>",
+        "line": 0,
+        "primitive_calls": 1440,
+        "self_seconds": 0.000163801
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.0009428040000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "_load_parts",
+        "line": 407,
+        "primitive_calls": 144,
+        "self_seconds": 0.000160912
+      },
+      {
+        "calls": 176,
+        "cumulative_seconds": 0.000397238,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/typing.py",
+        "function": "__subclasscheck__",
+        "line": 1492,
+        "primitive_calls": 176,
+        "self_seconds": 0.000160407
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.00018342,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "__new__",
+        "line": 1164,
+        "primitive_calls": 144,
+        "self_seconds": 0.00015450200000000002
+      },
+      {
+        "calls": 576,
+        "cumulative_seconds": 0.00015291500000000002,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method sys.intern>",
+        "line": 0,
+        "primitive_calls": 576,
+        "self_seconds": 0.00015291500000000002
+      },
+      {
+        "calls": 1328,
+        "cumulative_seconds": 0.000152217,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method math.gcd>",
+        "line": 0,
+        "primitive_calls": 1328,
+        "self_seconds": 0.000152217
+      },
+      {
+        "calls": 820,
+        "cumulative_seconds": 0.00015038400000000002,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/ledger.py",
+        "function": "<genexpr>",
+        "line": 87,
+        "primitive_calls": 820,
+        "self_seconds": 0.00015038400000000002
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000379573,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "__init__",
+        "line": 1157,
+        "primitive_calls": 144,
+        "self_seconds": 0.00015037
+      },
+      {
+        "calls": 160,
+        "cumulative_seconds": 0.00018089900000000002,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py",
+        "function": "__init__",
+        "line": 104,
+        "primitive_calls": 160,
+        "self_seconds": 0.000148695
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.008626674,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_market",
+        "line": 414,
+        "primitive_calls": 16,
+        "self_seconds": 0.00014855600000000002
+      },
+      {
+        "calls": 104,
+        "cumulative_seconds": 0.000875016,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+        "function": "encode",
+        "line": 183,
+        "primitive_calls": 104,
+        "self_seconds": 0.000147478
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000229203,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "__init__",
+        "line": 358,
+        "primitive_calls": 144,
+        "self_seconds": 0.00014592900000000002
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.000138349,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "function": "__init__",
+        "line": 285,
+        "primitive_calls": 44,
+        "self_seconds": 0.000138349
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.075800323,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "submit_order",
+        "line": 753,
+        "primitive_calls": 16,
+        "self_seconds": 0.00013707000000000001
+      },
+      {
+        "calls": 408,
+        "cumulative_seconds": 0.000339079,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.max>",
+        "line": 0,
+        "primitive_calls": 408,
+        "self_seconds": 0.000136835
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000135578,
+        "exclusive_group": "sqlite_execute_fetch_other_native",
+        "file": "~",
+        "function": "<method 'fetchall' of 'sqlite3.Cursor' objects>",
+        "line": 0,
+        "primitive_calls": 144,
+        "self_seconds": 0.000135578
+      },
+      {
+        "calls": 308,
+        "cumulative_seconds": 0.000184918,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py",
+        "function": "_compile",
+        "line": 280,
+        "primitive_calls": 308,
+        "self_seconds": 0.000126978
+      },
+      {
+        "calls": 220,
+        "cumulative_seconds": 0.000126741,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.format>",
+        "line": 0,
+        "primitive_calls": 220,
+        "self_seconds": 0.000126741
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.000148142,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_stored_units",
+        "line": 417,
+        "primitive_calls": 64,
+        "self_seconds": 0.000125233
+      },
+      {
+        "calls": 160,
+        "cumulative_seconds": 0.028465596000000003,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py",
+        "function": "__exit__",
+        "line": 141,
+        "primitive_calls": 80,
+        "self_seconds": 0.000122605
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.00016467,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "_assert_joinable",
+        "line": 975,
+        "primitive_calls": 64,
+        "self_seconds": 0.000120354
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000150284,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "splitroot",
+        "line": 138,
+        "primitive_calls": 144,
+        "self_seconds": 0.000118653
+      },
+      {
+        "calls": 816,
+        "cumulative_seconds": 0.00090948,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method posix.fspath>",
+        "line": 0,
+        "primitive_calls": 752,
+        "self_seconds": 0.000114246
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.003919619,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "resolve",
+        "line": 1228,
+        "primitive_calls": 64,
+        "self_seconds": 0.00011105900000000001
+      },
+      {
+        "calls": 384,
+        "cumulative_seconds": 0.00014446200000000001,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "_get_sep",
+        "line": 41,
+        "primitive_calls": 384,
+        "self_seconds": 0.000108732
+      },
+      {
+        "calls": 120,
+        "cumulative_seconds": 0.00023733100000000002,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "_richcmp",
+        "line": 933,
+        "primitive_calls": 120,
+        "self_seconds": 0.00010808200000000001
+      },
+      {
+        "calls": 160,
+        "cumulative_seconds": 0.00028852,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py",
+        "function": "helper",
+        "line": 299,
+        "primitive_calls": 160,
+        "self_seconds": 0.000107621
+      },
+      {
+        "calls": 176,
+        "cumulative_seconds": 0.000680055,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/models.py",
+        "function": "_mapping",
+        "line": 23,
+        "primitive_calls": 176,
+        "self_seconds": 0.00010319800000000001
+      },
+      {
+        "calls": 460,
+        "cumulative_seconds": 0.00010258500000000001,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'startswith' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 460,
+        "self_seconds": 0.00010258500000000001
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.0005056920000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_project_fill",
+        "line": 894,
+        "primitive_calls": 12,
+        "self_seconds": 0.00010039200000000001
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 0.036894108,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_role_transaction",
+        "line": 186,
+        "primitive_calls": 32,
+        "self_seconds": 9.993500000000001e-05
+      },
+      {
+        "calls": 132,
+        "cumulative_seconds": 0.00011013300000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_strict_fields",
+        "line": 41,
+        "primitive_calls": 132,
+        "self_seconds": 9.7181e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.0005118620000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "as_uri",
+        "line": 464,
+        "primitive_calls": 16,
+        "self_seconds": 9.225800000000001e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.00045471600000000003,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "function": "decode",
+        "line": 333,
+        "primitive_calls": 44,
+        "self_seconds": 8.983400000000001e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 0.00020715200000000003,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_amount",
+        "line": 51,
+        "primitive_calls": 32,
+        "self_seconds": 8.891900000000001e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.0027993830000000003,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "realpath",
+        "line": 420,
+        "primitive_calls": 64,
+        "self_seconds": 8.4326e-05
+      },
+      {
+        "calls": 1000,
+        "cumulative_seconds": 8.3201e-05,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "<genexpr>",
+        "line": 254,
+        "primitive_calls": 1000,
+        "self_seconds": 8.3201e-05
+      },
+      {
+        "calls": 220,
+        "cumulative_seconds": 8.272000000000001e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_pairs",
+        "line": 58,
+        "primitive_calls": 220,
+        "self_seconds": 8.272000000000001e-05
+      },
+      {
+        "calls": 288,
+        "cumulative_seconds": 8.2453e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.getattr>",
+        "line": 0,
+        "primitive_calls": 288,
+        "self_seconds": 8.2453e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.000624172,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_validate_order_command",
+        "line": 761,
+        "primitive_calls": 16,
+        "self_seconds": 8.0195e-05
+      },
+      {
+        "calls": 177,
+        "cumulative_seconds": 8.016800000000001e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _abc._abc_subclasscheck>",
+        "line": 0,
+        "primitive_calls": 177,
+        "self_seconds": 8.016800000000001e-05
+      },
+      {
+        "calls": 160,
+        "cumulative_seconds": 0.014272733000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py",
+        "function": "__enter__",
+        "line": 132,
+        "primitive_calls": 96,
+        "self_seconds": 8.0084e-05
+      },
+      {
+        "calls": 128,
+        "cumulative_seconds": 0.000163936,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "isabs",
+        "line": 60,
+        "primitive_calls": 128,
+        "self_seconds": 7.9542e-05
+      },
+      {
+        "calls": 176,
+        "cumulative_seconds": 0.00047612500000000004,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/typing.py",
+        "function": "__instancecheck__",
+        "line": 1221,
+        "primitive_calls": 176,
+        "self_seconds": 7.8887e-05
+      },
+      {
+        "calls": 100,
+        "cumulative_seconds": 0.00013221400000000002,
+        "exclusive_group": "json_serialization",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_json_size",
+        "line": 71,
+        "primitive_calls": 100,
+        "self_seconds": 7.8804e-05
+      },
+      {
+        "calls": 852,
+        "cumulative_seconds": 7.757900000000001e-05,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "numerator",
+        "line": 397,
+        "primitive_calls": 852,
+        "self_seconds": 7.757900000000001e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.0023604200000000002,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market_cache.py",
+        "function": "parse",
+        "line": 45,
+        "primitive_calls": 16,
+        "self_seconds": 7.5584e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.001204718,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_order",
+        "line": 598,
+        "primitive_calls": 12,
+        "self_seconds": 7.416100000000001e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 0.000114245,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "_format_parsed_parts",
+        "line": 429,
+        "primitive_calls": 144,
+        "self_seconds": 7.1821e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.00049476,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/models.py",
+        "function": "__post_init__",
+        "line": 63,
+        "primitive_calls": 44,
+        "self_seconds": 7.0058e-05
+      },
+      {
+        "calls": 176,
+        "cumulative_seconds": 0.000197834,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.issubclass>",
+        "line": 0,
+        "primitive_calls": 176,
+        "self_seconds": 7.0024e-05
+      },
+      {
+        "calls": 80,
+        "cumulative_seconds": 0.0010512870000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_live_orders",
+        "line": 450,
+        "primitive_calls": 80,
+        "self_seconds": 6.949e-05
+      },
+      {
+        "calls": 852,
+        "cumulative_seconds": 6.943300000000001e-05,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "denominator",
+        "line": 401,
+        "primitive_calls": 852,
+        "self_seconds": 6.943300000000001e-05
+      },
+      {
+        "calls": 344,
+        "cumulative_seconds": 6.7413e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'items' of 'dict' objects>",
+        "line": 0,
+        "primitive_calls": 344,
+        "self_seconds": 6.7413e-05
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 0.00019426100000000002,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_now",
+        "line": 317,
+        "primitive_calls": 52,
+        "self_seconds": 6.6932e-05
+      },
+      {
+        "calls": 112,
+        "cumulative_seconds": 6.577300000000001e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'utcoffset' of 'datetime.datetime' objects>",
+        "line": 0,
+        "primitive_calls": 112,
+        "self_seconds": 6.577300000000001e-05
+      },
+      {
+        "calls": 472,
+        "cumulative_seconds": 6.5453e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'is_finite' of 'decimal.Decimal' objects>",
+        "line": 0,
+        "primitive_calls": 472,
+        "self_seconds": 6.5453e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.000306396,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "with_segments",
+        "line": 380,
+        "primitive_calls": 64,
+        "self_seconds": 6.4429e-05
+      },
+      {
+        "calls": 128,
+        "cumulative_seconds": 0.0013589770000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "__fspath__",
+        "line": 447,
+        "primitive_calls": 128,
+        "self_seconds": 6.3352e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 6.2345e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'split' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 144,
+        "self_seconds": 6.2345e-05
+      },
+      {
+        "calls": 116,
+        "cumulative_seconds": 0.00013020500000000002,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__abs__",
+        "line": 855,
+        "primitive_calls": 116,
+        "self_seconds": 6.1925e-05
+      },
+      {
+        "calls": 496,
+        "cumulative_seconds": 6.118100000000001e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'lower' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 496,
+        "self_seconds": 6.118100000000001e-05
+      },
+      {
+        "calls": 256,
+        "cumulative_seconds": 5.9215e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'partition' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 256,
+        "self_seconds": 5.9215e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.00046867800000000004,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/models.py",
+        "function": "__post_init__",
+        "line": 50,
+        "primitive_calls": 44,
+        "self_seconds": 5.8739e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.002390254,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "record",
+        "line": 296,
+        "primitive_calls": 12,
+        "self_seconds": 5.7944000000000006e-05
+      },
+      {
+        "calls": 128,
+        "cumulative_seconds": 5.7545000000000006e-05,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "<genexpr>",
+        "line": 240,
+        "primitive_calls": 128,
+        "self_seconds": 5.7545000000000006e-05
+      },
+      {
+        "calls": 28,
+        "cumulative_seconds": 0.000564735,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "_load",
+        "line": 330,
+        "primitive_calls": 28,
+        "self_seconds": 5.7479e-05
+      },
+      {
+        "calls": 440,
+        "cumulative_seconds": 5.6967000000000005e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'adjusted' of 'decimal.Decimal' objects>",
+        "line": 0,
+        "primitive_calls": 440,
+        "self_seconds": 5.6967000000000005e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 0.000525445,
+        "exclusive_group": "other",
+        "file": "<string>",
+        "function": "__init__",
+        "line": 2,
+        "primitive_calls": 44,
+        "self_seconds": 5.6767e-05
+      },
+      {
+        "calls": 112,
+        "cumulative_seconds": 8.6394e-05,
+        "exclusive_group": "other",
+        "file": "<frozen importlib._bootstrap>",
+        "function": "parent",
+        "line": 645,
+        "primitive_calls": 112,
+        "self_seconds": 5.5551000000000004e-05
+      },
+      {
+        "calls": 88,
+        "cumulative_seconds": 5.4979e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'match' of 're.Pattern' objects>",
+        "line": 0,
+        "primitive_calls": 88,
+        "self_seconds": 5.4979e-05
+      },
+      {
+        "calls": 80,
+        "cumulative_seconds": 0.00039801100000000004,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_require_account",
+        "line": 402,
+        "primitive_calls": 80,
+        "self_seconds": 5.4957e-05
+      },
+      {
+        "calls": 48,
+        "cumulative_seconds": 0.000329726,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_name",
+        "line": 45,
+        "primitive_calls": 48,
+        "self_seconds": 5.4607e-05
+      },
+      {
+        "calls": 56,
+        "cumulative_seconds": 0.00033322,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_halted",
+        "line": 337,
+        "primitive_calls": 56,
+        "self_seconds": 5.2096000000000004e-05
+      },
+      {
+        "calls": 177,
+        "cumulative_seconds": 0.00013088500000000002,
+        "exclusive_group": "other",
+        "file": "<frozen abc>",
+        "function": "__subclasscheck__",
+        "line": 121,
+        "primitive_calls": 177,
+        "self_seconds": 5.0717e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.004471183,
+        "exclusive_group": "risk_reserve_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_reserve",
+        "line": 466,
+        "primitive_calls": 40,
+        "self_seconds": 5.0286000000000006e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 6.9696e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "validate",
+        "line": 120,
+        "primitive_calls": 16,
+        "self_seconds": 5.0254000000000004e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.00011285100000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/functools.py",
+        "function": "update_wrapper",
+        "line": 35,
+        "primitive_calls": 16,
+        "self_seconds": 4.9024000000000004e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.0005313130000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_locked_assets",
+        "line": 380,
+        "primitive_calls": 64,
+        "self_seconds": 4.7448000000000004e-05
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 4.6352000000000006e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method now>",
+        "line": 0,
+        "primitive_calls": 52,
+        "self_seconds": 4.6352000000000006e-05
+      },
+      {
+        "calls": 68,
+        "cumulative_seconds": 0.00027653300000000003,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_positions",
+        "line": 446,
+        "primitive_calls": 68,
+        "self_seconds": 4.6334e-05
+      },
+      {
+        "calls": 256,
+        "cumulative_seconds": 4.5751e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'endswith' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 256,
+        "self_seconds": 4.5751e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.001774586,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.sum>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 4.4147e-05
+      },
+      {
+        "calls": 172,
+        "cumulative_seconds": 4.3972000000000005e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'encode' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 172,
+        "self_seconds": 4.3972000000000005e-05
+      },
+      {
+        "calls": 92,
+        "cumulative_seconds": 0.000227893,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__gt__",
+        "line": 959,
+        "primitive_calls": 92,
+        "self_seconds": 4.3713e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 4.3570000000000005e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.sorted>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 4.3570000000000005e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 6.3082e-05,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "close",
+        "line": 925,
+        "primitive_calls": 16,
+        "self_seconds": 4.3129e-05
+      },
+      {
+        "calls": 88,
+        "cumulative_seconds": 0.000164522,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/models.py",
+        "function": "_identifier",
+        "line": 17,
+        "primitive_calls": 88,
+        "self_seconds": 4.2566000000000005e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.00015456400000000002,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/functools.py",
+        "function": "decorating_function",
+        "line": 521,
+        "primitive_calls": 16,
+        "self_seconds": 4.1713000000000005e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 4.1232e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _hashlib.openssl_sha256>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 4.1232e-05
+      },
+      {
+        "calls": 240,
+        "cumulative_seconds": 3.9661000000000005e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'rstrip' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 240,
+        "self_seconds": 3.9661000000000005e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 6.7476e-05,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_validate_private_info",
+        "line": 124,
+        "primitive_calls": 32,
+        "self_seconds": 3.8922000000000004e-05
+      },
+      {
+        "calls": 60,
+        "cumulative_seconds": 8.2268e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/market.py",
+        "function": "_aware",
+        "line": 24,
+        "primitive_calls": 60,
+        "self_seconds": 3.8804e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.000151459,
+        "exclusive_group": "other",
+        "file": "<frozen posixpath>",
+        "function": "abspath",
+        "line": 405,
+        "primitive_calls": 64,
+        "self_seconds": 3.8051000000000006e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 3.7957e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method posix._path_normpath>",
+        "line": 0,
+        "primitive_calls": 64,
+        "self_seconds": 3.7957e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 3.7582e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method '__exit__' of '_thread.RLock' objects>",
+        "line": 0,
+        "primitive_calls": 144,
+        "self_seconds": 3.7582e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 0.000121254,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "_digest",
+        "line": 65,
+        "primitive_calls": 40,
+        "self_seconds": 3.6848000000000004e-05
+      },
+      {
+        "calls": 104,
+        "cumulative_seconds": 3.6526e-05,
+        "exclusive_group": "json_serialization",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+        "function": "__init__",
+        "line": 105,
+        "primitive_calls": 104,
+        "self_seconds": 3.6526e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 3.6475e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 3.6475e-05
+      },
+      {
+        "calls": 256,
+        "cumulative_seconds": 3.5917e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _stat.S_ISLNK>",
+        "line": 0,
+        "primitive_calls": 256,
+        "self_seconds": 3.5917e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 0.037095255,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_transaction",
+        "line": 307,
+        "primitive_calls": 32,
+        "self_seconds": 3.4974e-05
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 8.1054e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "<lambda>",
+        "line": 181,
+        "primitive_calls": 52,
+        "self_seconds": 3.4702e-05
+      },
+      {
+        "calls": 112,
+        "cumulative_seconds": 3.1245e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'astimezone' of 'datetime.datetime' objects>",
+        "line": 0,
+        "primitive_calls": 112,
+        "self_seconds": 3.1245e-05
+      },
+      {
+        "calls": 112,
+        "cumulative_seconds": 3.0843e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'rpartition' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 112,
+        "self_seconds": 3.0843e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.00029597600000000004,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_fee",
+        "line": 434,
+        "primitive_calls": 12,
+        "self_seconds": 3.0646000000000004e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 5.7528e-05,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py",
+        "function": "quote_from_bytes",
+        "line": 951,
+        "primitive_calls": 16,
+        "self_seconds": 3.0608e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 5.2671000000000004e-05,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/startup.py",
+        "function": "_initialization_write_gate",
+        "line": 44,
+        "primitive_calls": 32,
+        "self_seconds": 3.0108e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 2.7952000000000003e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'append' of 'list' objects>",
+        "line": 0,
+        "primitive_calls": 144,
+        "self_seconds": 2.7952000000000003e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 0.037002905,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "transaction",
+        "line": 156,
+        "primitive_calls": 32,
+        "self_seconds": 2.7875000000000003e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.00013564300000000002,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "_private_file",
+        "line": 102,
+        "primitive_calls": 16,
+        "self_seconds": 2.7581000000000002e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.00010779000000000001,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_require_maintenance_surplus",
+        "line": 864,
+        "primitive_calls": 12,
+        "self_seconds": 2.6597000000000003e-05
+      },
+      {
+        "calls": 36,
+        "cumulative_seconds": 0.00045693100000000005,
+        "exclusive_group": "json_serialization",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "_json",
+        "line": 61,
+        "primitive_calls": 36,
+        "self_seconds": 2.5399000000000002e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 2.5116e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method decimal.localcontext>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 2.5116e-05
+      },
+      {
+        "calls": 92,
+        "cumulative_seconds": 2.4916e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'get' of 'dict' objects>",
+        "line": 0,
+        "primitive_calls": 92,
+        "self_seconds": 2.4916e-05
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 0.001710902,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "<genexpr>",
+        "line": 588,
+        "primitive_calls": 52,
+        "self_seconds": 2.4016000000000002e-05
+      },
+      {
+        "calls": 112,
+        "cumulative_seconds": 2.3858e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'items' of 'mappingproxy' objects>",
+        "line": 0,
+        "primitive_calls": 112,
+        "self_seconds": 2.3858e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 2.3499e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method fromisoformat>",
+        "line": 0,
+        "primitive_calls": 44,
+        "self_seconds": 2.3499e-05
+      },
+      {
+        "calls": 52,
+        "cumulative_seconds": 2.9706000000000003e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_policy_versions",
+        "line": 331,
+        "primitive_calls": 52,
+        "self_seconds": 2.3328e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.000379273,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_event",
+        "line": 323,
+        "primitive_calls": 12,
+        "self_seconds": 2.247e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 2.6101000000000003e-05,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/startup.py",
+        "function": "_assert_initialization_actor",
+        "line": 80,
+        "primitive_calls": 16,
+        "self_seconds": 2.0792e-05
+      },
+      {
+        "calls": 4,
+        "cumulative_seconds": 2.048e-05,
+        "exclusive_group": "sqlite_rollback_api_native",
+        "file": "~",
+        "function": "<method 'rollback' of 'sqlite3.Connection' objects>",
+        "line": 0,
+        "primitive_calls": 4,
+        "self_seconds": 2.048e-05
+      },
+      {
+        "calls": 60,
+        "cumulative_seconds": 2.0274000000000003e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'keys' of 'sqlite3.Row' objects>",
+        "line": 0,
+        "primitive_calls": 60,
+        "self_seconds": 2.0274000000000003e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 0.0007027810000000001,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "stat",
+        "line": 835,
+        "primitive_calls": 64,
+        "self_seconds": 1.9825e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.00016552,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_require_exposure_allowed",
+        "line": 851,
+        "primitive_calls": 16,
+        "self_seconds": 1.978e-05
+      },
+      {
+        "calls": 164,
+        "cumulative_seconds": 1.9749e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "product_catalog",
+        "line": 103,
+        "primitive_calls": 164,
+        "self_seconds": 1.9749e-05
+      },
+      {
+        "calls": 96,
+        "cumulative_seconds": 1.9243000000000002e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.id>",
+        "line": 0,
+        "primitive_calls": 96,
+        "self_seconds": 1.9243000000000002e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 2.2563e-05,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/startup.py",
+        "function": "_initialization_scope",
+        "line": 30,
+        "primitive_calls": 16,
+        "self_seconds": 1.8587e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.000328465,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_bump",
+        "line": 409,
+        "primitive_calls": 12,
+        "self_seconds": 1.7016e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 1.7002e-05,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__bool__",
+        "line": 971,
+        "primitive_calls": 64,
+        "self_seconds": 1.7002e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 1.6129e-05,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "root",
+        "line": 560,
+        "primitive_calls": 144,
+        "self_seconds": 1.6129e-05
+      },
+      {
+        "calls": 92,
+        "cumulative_seconds": 1.6017000000000003e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _operator.gt>",
+        "line": 0,
+        "primitive_calls": 92,
+        "self_seconds": 1.6017000000000003e-05
+      },
+      {
+        "calls": 144,
+        "cumulative_seconds": 1.5656e-05,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "_tail",
+        "line": 569,
+        "primitive_calls": 144,
+        "self_seconds": 1.5656e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 1.5624e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'reset' of '_contextvars.ContextVar' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 1.5624e-05
+      },
+      {
+        "calls": 88,
+        "cumulative_seconds": 1.5139e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'end' of 're.Match' objects>",
+        "line": 0,
+        "primitive_calls": 88,
+        "self_seconds": 1.5139e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 1.4121e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_customer",
+        "line": 327,
+        "primitive_calls": 64,
+        "self_seconds": 1.4121e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 1.4112000000000001e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'rstrip' of 'bytes' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 1.4112000000000001e-05
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 1.3739e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method posix.geteuid>",
+        "line": 0,
+        "primitive_calls": 32,
+        "self_seconds": 1.3739e-05
+      },
+      {
+        "calls": 20,
+        "cumulative_seconds": 0.000511432,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'throw' of 'generator' objects>",
+        "line": 0,
+        "primitive_calls": 4,
+        "self_seconds": 1.3511000000000002e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 0.000106712,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_require_unfrozen",
+        "line": 845,
+        "primitive_calls": 16,
+        "self_seconds": 1.3345e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 1.8546e-05,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "function": "is_absolute",
+        "line": 748,
+        "primitive_calls": 16,
+        "self_seconds": 1.3158e-05
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 1.3101e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method '__exit__' of 'decimal.ContextManager' objects>",
+        "line": 0,
+        "primitive_calls": 40,
+        "self_seconds": 1.3101e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 1.4782e-05,
+        "exclusive_group": "other",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/functools.py",
+        "function": "lru_cache",
+        "line": 482,
+        "primitive_calls": 16,
+        "self_seconds": 1.3089000000000001e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.00017625600000000001,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "before_commit",
+        "line": 901,
+        "primitive_calls": 12,
+        "self_seconds": 1.2358000000000001e-05
+      },
+      {
+        "calls": 64,
+        "cumulative_seconds": 1.2299e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'strip' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 64,
+        "self_seconds": 1.2299e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 2.1904000000000002e-05,
+        "exclusive_group": "other",
+        "file": "<frozen os>",
+        "function": "fsencode",
+        "line": 841,
+        "primitive_calls": 16,
+        "self_seconds": 1.2242e-05
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 9.5054e-05,
+        "exclusive_group": "decision_audit_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/decision_audit.py",
+        "function": "decision_id",
+        "line": 293,
+        "primitive_calls": 12,
+        "self_seconds": 1.2169000000000002e-05
+      },
+      {
+        "calls": 44,
+        "cumulative_seconds": 1.1172e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'replace' of 'str' objects>",
+        "line": 0,
+        "primitive_calls": 44,
+        "self_seconds": 1.1172e-05
+      },
+      {
+        "calls": 4,
+        "cumulative_seconds": 1.1046e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "__init__",
+        "line": 34,
+        "primitive_calls": 4,
+        "self_seconds": 1.1046e-05
+      },
+      {
+        "calls": 28,
+        "cumulative_seconds": 1.0364000000000001e-05,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'update' of 'dict' objects>",
+        "line": 0,
+        "primitive_calls": 28,
+        "self_seconds": 1.0364000000000001e-05
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 4.0603000000000004e-05,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__lt__",
+        "line": 955,
+        "primitive_calls": 16,
+        "self_seconds": 1.0047e-05
+      },
+      {
+        "calls": 48,
+        "cumulative_seconds": 9.526e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _stat.S_ISREG>",
+        "line": 0,
+        "primitive_calls": 48,
+        "self_seconds": 9.526e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 9.365000000000001e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'pop' of 'dict' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 9.365000000000001e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 9.026000000000001e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'copy_abs' of 'decimal.Decimal' objects>",
+        "line": 0,
+        "primitive_calls": 32,
+        "self_seconds": 9.026000000000001e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 8.51e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'set' of '_contextvars.ContextVar' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 8.51e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 8.432e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method builtins.setattr>",
+        "line": 0,
+        "primitive_calls": 32,
+        "self_seconds": 8.432e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 8.162e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _stat.S_IMODE>",
+        "line": 0,
+        "primitive_calls": 32,
+        "self_seconds": 8.162e-06
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 0.00011206200000000001,
+        "exclusive_group": "json_serialization",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_json",
+        "line": 86,
+        "primitive_calls": 12,
+        "self_seconds": 8.155e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 8.145e-06,
+        "exclusive_group": "transaction_guard_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/writer_fence.py",
+        "function": "privileged",
+        "line": 892,
+        "primitive_calls": 32,
+        "self_seconds": 8.145e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 1.0067e-05,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_validate_policy_market",
+        "line": 344,
+        "primitive_calls": 16,
+        "self_seconds": 7.981e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 9.193e-06,
+        "exclusive_group": "other",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/service.py",
+        "function": "_check_product",
+        "line": 360,
+        "primitive_calls": 16,
+        "self_seconds": 7.190000000000001e-06
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 2.9075000000000002e-05,
+        "exclusive_group": "reference_arithmetic",
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py",
+        "function": "__le__",
+        "line": 963,
+        "primitive_calls": 12,
+        "self_seconds": 6.480000000000001e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 6.299e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'keys' of 'dict' objects>",
+        "line": 0,
+        "primitive_calls": 32,
+        "self_seconds": 6.299e-06
+      },
+      {
+        "calls": 40,
+        "cumulative_seconds": 5.7680000000000005e-06,
+        "exclusive_group": "risk_reserve_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/reserve_kernel.py",
+        "function": "capacity",
+        "line": 88,
+        "primitive_calls": 40,
+        "self_seconds": 5.7680000000000005e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 4.889e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'decode' of 'bytes' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 4.889e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 4.087e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _thread.get_ident>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 4.087e-06
+      },
+      {
+        "calls": 32,
+        "cumulative_seconds": 3.755e-06,
+        "exclusive_group": "ledger_accounting_python",
+        "file": "/workspace/uta-capacity-component-profile-20261211/uta/storage.py",
+        "function": "writer_token",
+        "line": 85,
+        "primitive_calls": 32,
+        "self_seconds": 3.755e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 3.5960000000000004e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<method 'get' of '_contextvars.ContextVar' objects>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 3.5960000000000004e-06
+      },
+      {
+        "calls": 16,
+        "cumulative_seconds": 3.075e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _operator.lt>",
+        "line": 0,
+        "primitive_calls": 16,
+        "self_seconds": 3.075e-06
+      },
+      {
+        "calls": 12,
+        "cumulative_seconds": 2.302e-06,
+        "exclusive_group": "other",
+        "file": "~",
+        "function": "<built-in method _operator.le>",
+        "line": 0,
+        "primitive_calls": 12,
+        "self_seconds": 2.302e-06
+      }
+    ],
+    "native_commit_api_calls": 12,
+    "native_commit_api_self_seconds": 0.016591499000000003,
+    "nonoverlapping_self_seconds_by_group": {
+      "decision_audit_python": 0.003222569,
+      "json_serialization": 0.0026269989999999997,
+      "ledger_accounting_python": 0.0008831310000000001,
+      "other": 0.019148844000000012,
+      "reference_arithmetic": 0.004194151,
+      "risk_reserve_python": 0.0017952870000000002,
+      "sqlite_commit_api_native_when_distinct": 0.016591499000000003,
+      "sqlite_connection_setup_native": 0.000571071,
+      "sqlite_execute_fetch_other_native": 0.025184132,
+      "sqlite_rollback_api_native": 2.048e-05,
+      "transaction_guard_python": 0.0018783790000000001
+    },
+    "operations": [
+      {
+        "label": "admit-0",
+        "wall_ns_including_profiler": 5834230
+      },
+      {
+        "label": "admit-1",
+        "wall_ns_including_profiler": 6421065
+      },
+      {
+        "label": "admit-2",
+        "wall_ns_including_profiler": 5538063
+      },
+      {
+        "label": "admit-3",
+        "wall_ns_including_profiler": 7652763
+      },
+      {
+        "label": "admit-4",
+        "wall_ns_including_profiler": 5455128
+      },
+      {
+        "label": "admit-5",
+        "wall_ns_including_profiler": 5191721
+      },
+      {
+        "label": "admit-6",
+        "wall_ns_including_profiler": 6469058
+      },
+      {
+        "label": "admit-7",
+        "wall_ns_including_profiler": 5700118
+      },
+      {
+        "label": "admit-8",
+        "wall_ns_including_profiler": 5673077
+      },
+      {
+        "label": "admit-9",
+        "wall_ns_including_profiler": 5239934
+      },
+      {
+        "label": "admit-10",
+        "wall_ns_including_profiler": 5495008
+      },
+      {
+        "label": "admit-11",
+        "wall_ns_including_profiler": 5326455
+      },
+      {
+        "label": "admit-12",
+        "wall_ns_including_profiler": 1708457
+      },
+      {
+        "label": "admit-13",
+        "wall_ns_including_profiler": 1573563
+      },
+      {
+        "label": "admit-14",
+        "wall_ns_including_profiler": 1767736
+      },
+      {
+        "label": "admit-15",
+        "wall_ns_including_profiler": 1823581
+      }
+    ],
+    "profiling_overhead_included": true,
+    "raw_profile": "admission.prof",
+    "total_self_seconds": 0.07611654200000001
+  },
+  "quote_publication_wall_ns": 53817529,
+  "sqlite": {
+    "journal_mode": "wal",
+    "synchronous": 2
+  },
+  "stage": 2,
+  "success": true,
+  "wall_setup_ns": 122384292,
+  "work_wall_ns": 261250636
+}
