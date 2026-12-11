@@ -1,0 +1,126 @@
+{
+  "scope": {
+    "label": "ops-health",
+    "pr": 73,
+    "sha": "9e8b0f03378644b8687c0c5406a7a2e99997ef80"
+  },
+  "items": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "ops-health",
+        "key": "pr",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/73",
+            "number": 73,
+            "state": "open",
+            "merged": false,
+            "mergeable": true,
+            "draft": true,
+            "body": "新增内部 QueueStore.ops_queue_health：在一致只读快照中输出固定大小的 kind/state、到期/退避、最老 pending 与紧急命令被前驱阻塞的分解。未知或损坏元数据明确降级；非法 UTF-8 经有界 BLOB/ASCII 校验处理。固定 SQL VM 预算保留原 DiagnosticDatabase deadline。未新增客户 HTTP 路由，不修改 FIFO、预占、派发、账务或数据库 schema。\n\n实现源码 8c2883ebe318b9e5aba78e9b0939fbd9e70810bb；独立审查 716607e955fb955221cb0c42ab3e3ec9849ecc13。作者首轮 health：Python3.12/3.13 各20项通过；相关兼容/正常启动57项通过。独立组20项原测试＋8项额外边界全部通过，45份证据复制件核对一致。实际 artifact 的52项模块清单/66个源码覆盖新增方法和常量；旧 artifact 拒绝且保持不变。不同运行范围不合并成独立用例数。\n\n发布头 9e8b0f03378644b8687c0c5406a7a2e99997ef80 / tree 5baa4dea4c86a2782b2e970cd95e4413784e5a22，后续元数据未改已测代码。首次远端 CI 待记录；最近 PR72 的作业因账户账单锁定未启动，不能继承远端通过结论。\n\n只有已有三个 runtime 文件变化，没有新增 uta 模块或 artifact 格式升级。内容身份变化必须使用匹配完整 artifact 的新合成 authority，不自动升级或重新密封既有 financial authority。回滚停用新增观察方法并回到先前完整部署；不修改已确认经济状态。\n\n规则：evidence/rules.csv OPS-QUEUE-HEALTH-001；部署/兼容/故障/回滚：docs/ops-queue-health.md；首轮原始结果：evidence/runs/ops-queue-health-20261211/README.md；独立审查：docs/ops-queue-health-independent-review.md。生产、容量、复制恢复及真实资金批准继续 NO_GO。",
+            "title": "Add bounded read-only inbox health for operations",
+            "base": "delivery/funding-hold-v3-independent",
+            "base_sha": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+            "head": "delivery/ops-queue-health-20261211",
+            "head_sha": "9e8b0f03378644b8687c0c5406a7a2e99997ef80",
+            "head_repo_id": 1457814529,
+            "head_repo_full_name": "PureGamma-Harness/uta-unified-account",
+            "merge_commit_sha": "30a83924ca9fa9af17139ca9254d47e7b28c9be3",
+            "user": {
+              "login": "PureGammaChris",
+              "name": "PureGammaChris",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/48395094?v=4",
+              "id": 48395094
+            },
+            "requested_reviewers": null,
+            "requested_team_reviewers": null,
+            "diff": null,
+            "comments": null,
+            "created_at": "2026-12-11T01:23:14Z",
+            "updated_at": "2026-12-11T01:23:14Z",
+            "closed_at": null,
+            "merged_at": null,
+            "commits": 7,
+            "changed_files": 55,
+            "additions": 2171,
+            "deletions": 2,
+            "display_url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/73",
+            "display_title": "Add bounded read-only inbox health for operations"
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.438Z"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "ops-health",
+        "key": "push",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "workflow_runs": [
+              {
+                "id": 48689622382,
+                "name": "Verify exchange foundation",
+                "status": "completed",
+                "conclusion": "failure",
+                "run_number": 333,
+                "jobs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689622382/jobs",
+                "logs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689622382/logs",
+                "workflow_id": 418343148
+              }
+            ]
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.303Z"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "ops-health",
+        "key": "pull_request",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "workflow_runs": [
+              {
+                "id": 48689709880,
+                "name": "Verify exchange foundation",
+                "status": "completed",
+                "conclusion": "failure",
+                "run_number": 334,
+                "jobs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689709880/jobs",
+                "logs_url": "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/actions/runs/48689709880/logs",
+                "workflow_id": 418343148
+              }
+            ]
+          },
+          "isError": false
+        },
+        "retrieved_utc": "2026-12-11T01:25:42.359Z"
+      }
+    }
+  ]
+}
