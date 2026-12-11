@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-11T01:15:25.749200+00:00",
+  "review_type": "Independent CODE review plus one authorized normal repository targeted-unittest execution",
+  "verdict": "SAFE_FOR_REVIEW",
+  "source_commit": "72e86c1ef2e3a81cb67e478bed8b549f81c10fab",
+  "tree": "f286ab5aadb3d525db5f55e7176ec99e6d66271a",
+  "base": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "source_review": {
+    "review_type": "Independent static CODE scope; no custom runtime execution",
+    "head": "72e86c1ef2e3a81cb67e478bed8b549f81c10fab",
+    "tree": "f286ab5aadb3d525db5f55e7176ec99e6d66271a",
+    "parent": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+    "base": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+    "changed_paths": [
+      "docs/startup-ordering-test-clock.md",
+      "evidence/rules.csv",
+      "tests/test_owned_startup.py",
+      "tests/test_startup_write_contention.py"
+    ],
+    "runtime_delta": [],
+    "all_owned_startup_test_method_bodies_unchanged": true,
+    "owned_startup_test_method_count": 16,
+    "contention_changed_existing_methods": [
+      "test_own_short_financial_writer_does_not_poison_live_startup_renewal"
+    ],
+    "contention_added_methods": [
+      "test_controlled_clock_exact_expiry_still_rolls_back"
+    ],
+    "contention_total_test_methods": 5,
+    "negative_method_identity": [
+      {
+        "name": "test_owned_financial_writer_past_actual_expiry_still_rolls_back",
+        "body_bytes": 1247,
+        "body_sha256": "9f1a180a3d2234a6f366393193ce8410e62b1c4b8ca1f34399412782fefc21b8",
+        "unchanged_from_base": true
+      },
+      {
+        "name": "test_uncoordinated_producer_writer_busy_is_still_technical_poison",
+        "body_bytes": 2759,
+        "body_sha256": "e6a9dd4484bd887490ed46dec43519ffc22282ac41ca59619bd3149209999edd",
+        "unchanged_from_base": true
+      }
+    ],
+    "source_sha256": {
+      "docs/startup-ordering-test-clock.md": "977effad68b130465487431cd0b8c024e61b285919448b66137ee3878f5f200e",
+      "evidence/rules.csv": "ce4c13adb829ad67efe4fbe9a8ed8b2d05f77f48cbd85abd4cba0f2e85a82e7e",
+      "tests/test_owned_startup.py": "17337bbf32c7bb6bafe6ffe422dd727f83688c685e1c05a7c4e76d885ec81496",
+      "tests/test_startup_write_contention.py": "2739b01601722a600466658716d79902d1a865380f56af134ad2ac9741463c0a",
+      "uta/storage.py": "0ba11910d2b4896da60024dfad785c68f27b059d1110f2df46b8023bb71b23e3",
+      "uta/startup.py": "f8e5698634e8e5e3ef00dc724e97da0c259ca488f6041f2d970f764ba33f9864",
+      "uta/writer_fence.py": "50a18c661d82770b2028edeb5e6ad8229979331ed2dfcbfc72346743bbb45d41"
+    },
+    "static_clock_path": [
+      "ControlledLeaseClock instance stored only on two selected fixture instances",
+      "Optional _fence_clock_ns defaults None; passed during Database construction before first WriterFence.acquire",
+      "Database.for_writer uses shallow copy; injected callable object preserved",
+      "_OwnedStartup._renew uses shallow copy of bound Database; same injected callable preserved",
+      "Gate/deadline/keeper scheduling continue to use real monotonic and Event.wait"
+    ],
+    "policy_parameters_unchanged": {
+      "fixture_ttl_seconds": 0.4,
+      "positive_body_sleep_seconds": 0.08,
+      "keeper_busy_seconds": "min(database.timeout, lease_seconds / 12, 0.1)",
+      "native_expiry_sleep_seconds": 0.55,
+      "producer_ttl_seconds": 5.0,
+      "producer_busy_seconds": 0.1
+    },
+    "production_approved": false
+  },
+  "targeted_execution": {
+    "source_commit": "72e86c1ef2e3a81cb67e478bed8b549f81c10fab",
+    "tree": "f286ab5aadb3d525db5f55e7176ec99e6d66271a",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.test_startup_write_contention",
+      "tests.test_owned_startup"
+    ],
+    "cwd": "/workspace/uta-startup-ordering-review-20261211",
+    "started_utc": "2026-12-11T01:13:19.377178+00:00",
+    "finished_utc": "2026-12-11T01:13:24.841039+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "sqlite": "3.53.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "exit_code": 0,
+    "attempt": 1,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 4084,
+    "stderr_sha256": "3a32076be9cbe5fe81487b059567f21308ff574c867dabf9efcc359353e7498d",
+    "tracked_status_before": "",
+    "tracked_status_after": "",
+    "production_approved": false,
+    "tests_run": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unittest_duration_seconds": 5.249
+  },
+  "findings": [],
+  "files": [
+    {
+      "path": "plan.json",
+      "bytes": 636,
+      "sha256": "88f237a558053b8ac38ae62478f14187060f7812957a18080716af6f495b666d"
+    },
+    {
+      "path": "source-review.json",
+      "bytes": 2920,
+      "sha256": "2ad97164e3345038c76eb74182d1fc9142020a26fe3706cc8e394f32bb5308de"
+    },
+    {
+      "path": "result.json",
+      "bytes": 984,
+      "sha256": "21a54e1fde86c3da244c36881232b727c4e0a3b37265b430a15d6978b6f039b5"
+    },
+    {
+      "path": "stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stderr.txt",
+      "bytes": 4084,
+      "sha256": "3a32076be9cbe5fe81487b059567f21308ff574c867dabf9efcc359353e7498d"
+    }
+  ],
+  "facts_confirmed": [
+    "Exactly four changed paths; every uta/ Git blob unchanged from base.",
+    "ControlledLeaseClock uses a Lock for reads and increments and is assigned per fixture instance to exactly two methods.",
+    "Default optional clock remains None; Database receives it before enable/acquire and shallow bound/keeper copies retain the callable object.",
+    "Original 550 ms native-expiry and producer genuine SQLite BUSY method bodies are byte-identical to base.",
+    "All 16 OwnedStartup test method bodies are byte-identical to base.",
+    "TTL 0.4s, positive 80ms pause, keeper busy lease_seconds/12 cap, producer 5s/.1s and real gate/deadline/thread budgets are unchanged.",
+    "New equality test advances the injected clock exactly 400000000ns inside its ordinary financial transaction and checks original lease_expired guard, rollback, unfinished startup and inactive fence."
+  ],
+  "limits": [
+    "Pure fixture causality scope, without attributing the prior public writer-exit gap to fsync, SQLite COMMIT, close or scheduling.",
+    "Controlled positive lease time does not guarantee success under arbitrary real pauses; real gate timeout, startup deadline and keeper cleanup remain active.",
+    "Not a physical 400ms lease SLO, capacity, full-suite, CI or production qualification.",
+    "Only the two authorized normal repository unittest modules were executed once; no custom pause/probe execution."
+  ],
+  "production_approved": false
+}

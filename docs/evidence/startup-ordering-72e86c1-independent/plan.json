@@ -1,0 +1,16 @@
+{
+  "scope": "Normal repository targeted unittest only; fresh synthetic DB and test-owned threads. No custom pause/before_commit probe, old actor/PID/DB or auth probe.",
+  "source_commit": "72e86c1ef2e3a81cb67e478bed8b549f81c10fab",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_startup_write_contention",
+    "tests.test_owned_startup"
+  ],
+  "cwd": "/workspace/uta-startup-ordering-review-20261211",
+  "max_output_bytes_each": 8388608,
+  "attempts": 1,
+  "mutations": "Only tests own temporary databases and reviewer evidence files."
+}

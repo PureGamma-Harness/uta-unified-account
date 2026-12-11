@@ -1,0 +1,62 @@
+{
+  "review_type": "Independent static CODE scope; no custom runtime execution",
+  "head": "72e86c1ef2e3a81cb67e478bed8b549f81c10fab",
+  "tree": "f286ab5aadb3d525db5f55e7176ec99e6d66271a",
+  "parent": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "base": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "changed_paths": [
+    "docs/startup-ordering-test-clock.md",
+    "evidence/rules.csv",
+    "tests/test_owned_startup.py",
+    "tests/test_startup_write_contention.py"
+  ],
+  "runtime_delta": [],
+  "all_owned_startup_test_method_bodies_unchanged": true,
+  "owned_startup_test_method_count": 16,
+  "contention_changed_existing_methods": [
+    "test_own_short_financial_writer_does_not_poison_live_startup_renewal"
+  ],
+  "contention_added_methods": [
+    "test_controlled_clock_exact_expiry_still_rolls_back"
+  ],
+  "contention_total_test_methods": 5,
+  "negative_method_identity": [
+    {
+      "name": "test_owned_financial_writer_past_actual_expiry_still_rolls_back",
+      "body_bytes": 1247,
+      "body_sha256": "9f1a180a3d2234a6f366393193ce8410e62b1c4b8ca1f34399412782fefc21b8",
+      "unchanged_from_base": true
+    },
+    {
+      "name": "test_uncoordinated_producer_writer_busy_is_still_technical_poison",
+      "body_bytes": 2759,
+      "body_sha256": "e6a9dd4484bd887490ed46dec43519ffc22282ac41ca59619bd3149209999edd",
+      "unchanged_from_base": true
+    }
+  ],
+  "source_sha256": {
+    "docs/startup-ordering-test-clock.md": "977effad68b130465487431cd0b8c024e61b285919448b66137ee3878f5f200e",
+    "evidence/rules.csv": "ce4c13adb829ad67efe4fbe9a8ed8b2d05f77f48cbd85abd4cba0f2e85a82e7e",
+    "tests/test_owned_startup.py": "17337bbf32c7bb6bafe6ffe422dd727f83688c685e1c05a7c4e76d885ec81496",
+    "tests/test_startup_write_contention.py": "2739b01601722a600466658716d79902d1a865380f56af134ad2ac9741463c0a",
+    "uta/storage.py": "0ba11910d2b4896da60024dfad785c68f27b059d1110f2df46b8023bb71b23e3",
+    "uta/startup.py": "f8e5698634e8e5e3ef00dc724e97da0c259ca488f6041f2d970f764ba33f9864",
+    "uta/writer_fence.py": "50a18c661d82770b2028edeb5e6ad8229979331ed2dfcbfc72346743bbb45d41"
+  },
+  "static_clock_path": [
+    "ControlledLeaseClock instance stored only on two selected fixture instances",
+    "Optional _fence_clock_ns defaults None; passed during Database construction before first WriterFence.acquire",
+    "Database.for_writer uses shallow copy; injected callable object preserved",
+    "_OwnedStartup._renew uses shallow copy of bound Database; same injected callable preserved",
+    "Gate/deadline/keeper scheduling continue to use real monotonic and Event.wait"
+  ],
+  "policy_parameters_unchanged": {
+    "fixture_ttl_seconds": 0.4,
+    "positive_body_sleep_seconds": 0.08,
+    "keeper_busy_seconds": "min(database.timeout, lease_seconds / 12, 0.1)",
+    "native_expiry_sleep_seconds": 0.55,
+    "producer_ttl_seconds": 5.0,
+    "producer_busy_seconds": 0.1
+  },
+  "production_approved": false
+}
