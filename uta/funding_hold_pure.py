@@ -518,7 +518,8 @@ class WaitRecord:
         _require((self.last_dispatch_us is None) == (self.attempts == 0), "dispatch_count_inconsistent")
         if self.last_dispatch_us is not None:
             _time(self.last_dispatch_us)
-            _require(self.started_us <= self.last_dispatch_us <= self.observed_highwater_us, "dispatch_time_inconsistent")
+            _require(self.started_us <= self.last_dispatch_us <= self.observed_highwater_us
+                     and self.last_dispatch_us < self.deadline_us, "dispatch_time_inconsistent")
 
     @classmethod
     def initial(cls, action, policy, started_us):
