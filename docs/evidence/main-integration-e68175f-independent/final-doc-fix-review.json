@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-11T01:00:35.019887+00:00",
+  "review_type": "Independent narrow CODE review; intermediate evidence payloads not RAW reviewed",
+  "verdict": "SAFE_FOR_REVIEW",
+  "production_approved": false,
+  "initial_review_source": "e68175fb5b4c29d12c1ec3468dba62ec11540967",
+  "initial_verdict": "BLOCKED_DOCUMENTATION",
+  "initial_report_commit": "9d9c731c34ce5aba1f408204ab5863d4af8d5e80",
+  "reviewed_final_source": "39d0875efbde5dcc614a763ceb0a70a1d3623926",
+  "final_tree": "f9908b8b9187e5a4f975aa0c84dccf2254511834",
+  "documentation_fix_commit": "ec1c285476dfa2938cf007c0c65ffe1432ba5980",
+  "http_scope_clarification_commit": "39d0875efbde5dcc614a763ceb0a70a1d3623926",
+  "runtime_and_tests_identical_to_initial_source": true,
+  "cumulative_changed_paths": [
+    "docs/main-integration-20261211.md",
+    "docs/verification.md",
+    "evidence/integrations/main-20261211/20-restore-test-only-fixtures/command.json",
+    "evidence/integrations/main-20261211/20-restore-test-only-fixtures/result.json",
+    "evidence/integrations/main-20261211/20-restore-test-only-fixtures/stderr.txt",
+    "evidence/integrations/main-20261211/20-restore-test-only-fixtures/stdout.txt",
+    "evidence/integrations/main-20261211/21-fresh-funding-v3/command.json",
+    "evidence/integrations/main-20261211/21-fresh-funding-v3/result.json",
+    "evidence/integrations/main-20261211/21-fresh-funding-v3/stderr.txt",
+    "evidence/integrations/main-20261211/21-fresh-funding-v3/stdout.txt",
+    "evidence/integrations/main-20261211/22-correct-fixture-restoration/command.json",
+    "evidence/integrations/main-20261211/22-correct-fixture-restoration/result.json",
+    "evidence/integrations/main-20261211/22-correct-fixture-restoration/stderr.txt",
+    "evidence/integrations/main-20261211/22-correct-fixture-restoration/stdout.txt",
+    "evidence/integrations/main-20261211/README.md",
+    "evidence/integrations/main-20261211/fullsuite-fixture-scope.txt"
+  ],
+  "commit_chain": [
+    "39d0875efbde5dcc614a763ceb0a70a1d3623926 ec1c285476dfa2938cf007c0c65ffe1432ba5980 docs(verification): scope unauthenticated HTTP limits to research entries",
+    "ec1c285476dfa2938cf007c0c65ffe1432ba5980 e1a969666263aaa72b87410864890f6c6e455cc4 docs(verification): align reopened store checks with advanced authority guard",
+    "e1a969666263aaa72b87410864890f6c6e455cc4 e68175fb5b4c29d12c1ec3468dba62ec11540967 docs(validation): retain first sparse fixture failure and corrected scope"
+  ],
+  "checked_local_link_count": 44,
+  "checked_local_links": [
+    {
+      "source": "docs/verification.md",
+      "target": "docs/api-contract.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/durable-api.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/acceptance-gates.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/performance.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_portfolio.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/risk-model.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_shadow_adapter.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_simulator.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_store.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_simulator.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_store.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_simulator.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_store.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_server.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": ".github/workflows/ci.yml"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/workflows.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "formal/README.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/funding-hold-reference-contract.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_storage_locks.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/storage-locks.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_liquidation.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/liquidation-controller.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_liquidation_flags.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_ledger.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/ledger.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_reservations.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "formal/README.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "uta/ledger.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_ledger.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "uta/simulator.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/workflows.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "docs/architecture.md"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "uta/reservations.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_decimal_context.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "tests/test_reservations.py"
+    },
+    {
+      "source": "docs/verification.md",
+      "target": "formal/README.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "CONTRIBUTING.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "evidence/integrations/main-20261211/README.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/acceptance-gates.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/gap-analysis.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/product-support.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/fault-acceptance.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/operations.md"
+    },
+    {
+      "source": "docs/main-integration-20261211.md",
+      "target": "docs/durable-cli.md"
+    }
+  ],
+  "source_sha256": {
+    "uta/liquidation.py": "d7b9fda7d01174411b0f57e1fc8563dcb81be415c8da0d19c72d7c4a5da56946",
+    "uta/models.py": "5d1d75551e010376a587aad6b4ac1ec514fa8928e0e1995793e65e39662f67ff",
+    "uta/reservations.py": "a771f1e356911cbfb7aaa87d55c6f50a7bc163e6f8d405ff4045880ba2e32f8b",
+    "uta/ledger.py": "ec20cb64ea5bc4d8a3e09144e91771f665ff03f82ea615910f102633031e1571",
+    "uta/server.py": "78100f5085d03cbebea07ed520939460d646c3e16a41096618be8f7d16129d5c",
+    "uta/store.py": "3336b4d7fdf35b05545505273258d2fff114cb7e6b32ddfb57f3d260a7c24c8c",
+    "tests/test_liquidation.py": "9b40b3052b223b0dcb2e82feceede52852c46ae77970e0e4e7fcbfd80da48397",
+    "tests/test_liquidation_flags.py": "acf20b93201a675ac99ab2ad6e417ff002917f0e1147b81c6543ad71d89687e4",
+    "tests/test_decimal_context.py": "b1cda7add1ac4a793727d9f13de32473f73deb4c0eb1d0b9f26878b1d19fb43d",
+    "docs/verification.md": "59e6c70ba83325a2d56a77ae139743dfb4ec380d63538326cc19ad5624626904",
+    "docs/main-integration-20261211.md": "ff751dfcebbb851cef0f0b38d5742fa2ef43e7414fd3830a4c94551bd8b7351c"
+  },
+  "limits": [
+    "No full suite, cross-version CI, package/install, real API/authentication, database recovery, capacity or long stability experiment was run by this reviewer.",
+    "Intermediate evidence/integrations files are listed by Git identity only; their execution/RAW claims were not audited.",
+    "Initial tests and independent pure probe apply to unchanged runtime/test blobs; no test rerun after documentation-only fixes."
+  ]
+}

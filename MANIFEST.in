@@ -1,0 +1,16 @@
+include LICENSE CONTRIBUTING.md .gitignore .github/workflows/ci.yml
+include .github/workflows/independent-m0.yml
+include .github/workflows/independent-m0-once.yml
+include config/m0-stream-recipient-public.pem
+include evidence/independent-m0-entry-type-provenance/pure-once01/inputs.sha256
+include evidence/independent-m0-scan-proof/pure-once01/inputs.sha256
+recursive-include uta *.html
+recursive-include docs *.md *.json *.log *.txt *.py *.patch *.jsonl *.jsonl.gz *.jsonl.xz
+recursive-include formal *.py *.md *.tla *.cfg *.json
+recursive-include tests *.py *.json *.md *.tar.gz
+recursive-include benchmarks *.py *.md *.json *.json.gz *.txt *.txt.gz *.log *.jsonl *.jsonl.gz *.prof *.prof.gz *.py.gz *.html.gz
+recursive-include config *.json *.md
+recursive-include deploy *.service *.md
+recursive-include tools *.py
+recursive-include scripts *.py
+recursive-include evidence *.csv *.json *.jsonl *.jsonl.gz *.txt *.md *.py *.zip *.patch *.log *.stdout *.stderr

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "Docs-only delivery receipt; not an independent RAW or test qualification",
+  "pr_number": 75,
+  "source_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "source_tree": "22b58637d3a8e95fc1035082bbd14c8c894ec3ca",
+  "metadata_commit": "9b75584c01b23eed6fa52e6561a02c376a85baef",
+  "remote_branch": "delivery/main-uta-integration-20261211",
+  "safe_manifest_entries_checked": 12,
+  "safe_manifest_sha256": "d9bde2607665130712bf27d5747ae8ec3c87996664e2214826ff7f0eaecf7fc4",
+  "all_safe_entry_bytes_and_sha256_match": true,
+  "changed_paths_before_receipt": [
+    "docs/evidence/pr75-first-ci-20261211/provider/pr-artifacts.json",
+    "docs/evidence/pr75-first-ci-20261211/provider/pr-attempt1-jobs.json",
+    "docs/evidence/pr75-first-ci-20261211/provider/pr-runs.json",
+    "docs/evidence/pr75-first-ci-20261211/provider/push-artifacts.json",
+    "docs/evidence/pr75-first-ci-20261211/provider/push-attempt1-jobs.json",
+    "docs/evidence/pr75-first-ci-20261211/provider/push-runs.json",
+    "docs/evidence/pr75-first-ci-20261211/resolved-first-observation.json",
+    "docs/evidence/pr75-first-ci-20261211/resume-manifest.json",
+    "docs/evidence/pr75-first-ci-20261211/resume-pr-snapshot.json",
+    "docs/evidence/pr75-first-ci-20261211/resume-provenance.json",
+    "docs/evidence/pr75-first-ci-20261211/root-plan.json",
+    "docs/evidence/pr75-first-ci-20261211/summary.json",
+    "docs/reviews/pr75-first-ci-20261211.md"
+  ],
+  "zero_diff_areas": [
+    "uta",
+    "tests",
+    "tools",
+    "config",
+    ".github"
+  ],
+  "first_ci_result": {
+    "provider_success": 0,
+    "provider_failure": 8,
+    "runner_id_all": 0,
+    "steps_all": [],
+    "artifacts_all_empty": true,
+    "specific_cause": "UNKNOWN",
+    "remote_test_qualification": "NOT_VERIFIED"
+  },
+  "delivery_rules": {
+    "preserve_first_records": true,
+    "skip_ci_documentation_commit": true,
+    "no_test_rerun": true,
+    "no_new_ci_metadata_fetch": true,
+    "no_new_logs_or_annotations": true,
+    "no_deploy_or_merge": true,
+    "production_approved": false
+  },
+  "rollback": "Remove only the newly added metadata documents if needed; do not alter confirmed economic state."
+}
