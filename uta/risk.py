@@ -6,7 +6,8 @@ options, tiers, funding, interest, stale feeds, insurance funds or ADL. Prices,
 positions and order reserves must be an atomic, fresh caller-provided snapshot.
 """
 from dataclasses import dataclass
-from decimal import Decimal, Context, ROUND_HALF_EVEN, localcontext
+from decimal import (Context, Decimal, DivisionByZero, InvalidOperation, Overflow,
+                     ROUND_HALF_EVEN, localcontext)
 from fractions import Fraction
 from typing import Mapping
 
@@ -39,7 +40,13 @@ def _decimal_exact(value: Fraction) -> Decimal:
 def _ratio(numerator: Fraction, denominator: Fraction) -> Decimal:
     """The display ratio is rounded to 34 significant digits, half-even."""
     result = numerator / denominator
-    with localcontext(Context(prec=34, rounding=ROUND_HALF_EVEN)):
+    # Omitted Context fields inherit mutable DefaultContext. Ratios intentionally
+    # round, while invalid arithmetic must retain the ordinary failure behavior.
+    with localcontext(Context(
+        prec=34, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,
+        capitals=1, clamp=0, flags=[],
+        traps=[DivisionByZero, InvalidOperation, Overflow],
+    )):
         return Decimal(result.numerator) / Decimal(result.denominator)
 
 
