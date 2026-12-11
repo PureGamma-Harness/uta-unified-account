@@ -109,3 +109,14 @@ fields, indexed predecessor query plans, fixed result/Python memory and actual
 VM-budget rejection. First execution evidence is retained separately with exact
 command, cwd, runtime, source SHA, stdout/stderr and actual exit status; each
 execution uses a new directory and never overwrites the first result.
+
+The retained [first-results package](../evidence/runs/ops-queue-health-20261211/README.md)
+binds source candidate `8c2883ebe318b9e5aba78e9b0939fbd9e70810bb` to 20 passing
+health tests on Python 3.12/3.13, 57 passing targeted compatibility/startup tests,
+and the actual complete current artifact. The fixed 52-module loaded inventory
+and artifact format 1 are unchanged; all three modified runtime modules already
+belong to it. No new health module or dynamic health import exists. All new
+methods/helpers and six SQL/budget/bucket constants are included in loaded code
+identity, and the complete artifact binds all 66 deployed Python sources. New
+source changes artifact identity while preserving its serialization format;
+this is why the compatibility run creates a fresh synthetic authority.
