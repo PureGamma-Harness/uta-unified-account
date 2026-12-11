@@ -21,6 +21,8 @@ main 自共同基线只修改一个运行时文件 `uta/liquidation.py`；其余
 - main 的极端指数 controller 接受测试与 advanced 公共输入范围冲突：改为 controller 超界阻断、内核直接精确比较两项，并用独立 `Fraction` 参考核对支持范围的比较结果。
 - API framing/408 实现和测试两侧相同，保留源码并合入 main 说明。预留簿已用完整独立 `Context`；新增 caller flags 保留回归。修正文档中 main 对 ledger 回放精度/序号和 Store 权威检查的旧分支叙述。
 
+独立 main merge 审阅随后指出验证矩阵仍残留一处“没有表/列探测”的 main 旧描述；已另立文档修复，拆分空文件/缺表可初始化与现有视图/缺列会拒绝两种情况，保留初始 merge 及首审历史。
+
 不更改 schema、数据迁移、产品开关、lease、TTL、认证或金融 writer fencing。现有 advanced 组件完整保留；D1 资金费预占参考仍未自动接入金融执行。
 
 ## 本轮验证与证据
