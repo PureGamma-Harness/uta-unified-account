@@ -41,6 +41,9 @@ setup 每次接纳前发布新的等值原生 snapshot；quote 工作与 setup �
 64次 risk 与一次 matching 各在计时前只发布一次新 quote，计时中不刷新。
 stale/future quote 或匹配 blocked/cancel/少于8不能刷新重试。结束验证只读已提交的
 金融事实与历史决策，不绕过 freshness 请求过期的 live risk。
+结束重开比较保留订单/仓位/fill/match/账本等原始金融行，并对全部 user tables 逐行规范编码散列，
+包括资产/schema、authority、deposits、liabilities、liquidation 和五个 audit 表；不把大型 archive
+payload 反复展开进报告。完整 DB 原件另留。未初始化的可选 spot orders 表如出现则拒绝本样本。
 
 ## Profiler、系统与 raw
 

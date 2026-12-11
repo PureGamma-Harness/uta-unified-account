@@ -202,10 +202,22 @@ def capture(exchange, matching):
         tables += ["uta_matching_schema", "uta_matches"]
     with exchange.database.read_transaction() as connection:
         schema = [dict(row) for row in connection.execute("SELECT name,type,tbl_name,sql FROM sqlite_master ORDER BY name")]
+        names = [row["name"] for row in schema if row["type"] == "table" and not row["name"].startswith("sqlite_")]
+        require(len(names) <= 64 and "uta_spot_orders" not in names, "unsupported table inventory")
+        all_table_digests = {}
+        for name in names:
+            require(name.replace("_", "").isalnum(), "unexpected table identifier")
+            digest = sha256()
+            count = 0
+            for row in connection.execute('SELECT * FROM "' + name + '" ORDER BY rowid'):
+                digest.update((canonical(dict(row)) + "\n").encode())
+                count += 1
+            all_table_digests[name] = {"rows": count, "canonical_rows_sha256": digest.hexdigest()}
         rows = {name: [dict(row) for row in connection.execute('SELECT * FROM "' + name + '" ORDER BY rowid')]
                 for name in tables}
         ledger_verified = exchange.ledger.verify(connection=connection)
-    return {"schema": schema, "tables": rows, "ledger_verified": ledger_verified}
+    return {"schema": schema, "tables": rows, "all_user_table_digests": all_table_digests,
+            "ledger_verified": ledger_verified}
 
 
 def balance(snapshot, account):
