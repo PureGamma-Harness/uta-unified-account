@@ -63,3 +63,12 @@ reconciliation全部通过，五个runtime源码hash前后相同。该独立后�
 本交付仍是工程Draft；首次远端CI另记，近期仓库有未启动的billing锁定
 记录。原生查询减少不能推广到configured Cross或sharded扫描回退路径，
 不能据此宣称10,000/s、长稳、复制恢复或真实资金上线。
+
+## 后续stdlib copy cache修复
+
+PR76远端文档头f91之后，另行顺序带入2b780098和4cb8feb8的三类定义期
+`__slotnames__`声明，使标准库浅复制不再给原生类新增namespace键而意外禁用snapshot。
+gate及matching实现不变。新精确源码0c175d48的43项matching、18项credit artifact和
+14项reconciliation正常回归通过；历史1f0的delta独审不能外推为新head全面审查，
+旧组合2369/15F和旧firstCI source dfbf均不改写。见
+[本次增量交付说明](matching-copy-cache-forward-20261211.md)及其首份完整证据。

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "qualification": "PASS_PR76_COPY_CACHE_FORWARD_SCOPED_REGRESSION_ONLY",
+  "previous_remote_head": "f91f12497f97ad956d96be52870da0e6b88d8f37",
+  "tested_commit": "0c175d48a3b1fa795743864ce3315795a9734efa",
+  "applied_source_fixes": [
+    "2b7800988941f7aeaa6ce51849ab40c3eb27fc17",
+    "4cb8feb875324ed6c642ff3485ab977abc3ecd60"
+  ],
+  "local_cherry_picks": [
+    "91c70432",
+    "816dcf32"
+  ],
+  "normal_regressions": {
+    "matching": {
+      "tests": 43,
+      "unittest_seconds": 4.644,
+      "name": "matching",
+      "actual_exit_status": 0,
+      "actual_child_reaped": true,
+      "timed_out": false,
+      "wall_seconds": 4.889548307999576
+    },
+    "credit-artifact": {
+      "tests": 18,
+      "unittest_seconds": 1.887,
+      "name": "credit-artifact",
+      "actual_exit_status": 0,
+      "actual_child_reaped": true,
+      "timed_out": false,
+      "wall_seconds": 2.070483620000232
+    },
+    "reconciliation": {
+      "tests": 14,
+      "unittest_seconds": 0.558,
+      "name": "reconciliation",
+      "actual_exit_status": 0,
+      "actual_child_reaped": true,
+      "timed_out": false,
+      "wall_seconds": 0.7156331389996922
+    }
+  },
+  "outer_wall_seconds": 7.702587062999555,
+  "runtime67_source_unchanged": true,
+  "runtime_paths_changed_from_previous_remote": [
+    "uta/service.py",
+    "uta/storage.py"
+  ],
+  "test_paths_changed_from_previous_remote": [
+    "tests/test_matching_native_artifact.py"
+  ],
+  "native_selection_gate_unchanged": true,
+  "definition_time_slotnames_declared": [
+    "Database",
+    "ExchangeService",
+    "DurableLedger"
+  ],
+  "historical_context_source": "1f0c2fd2",
+  "historical_review_scope": "4cb delta CODE plus observed pure tests only; not comprehensive new-head review; prior2369/15F remains FAILED",
+  "first_remote_CI_source_preserved": "dfbf379672666bc4bb8e2a7df7454285d914c3cb",
+  "first_CI_metadata_changed": false,
+  "fullsuite_run": false,
+  "native_fault_or_custom_probe_run": false,
+  "capacity_claim": false,
+  "production_approved": false
+}
