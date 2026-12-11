@@ -81,5 +81,16 @@ their passes are not substituted for final-source results. No lost earlier
 health implementation, lost 14-test/private result or historical authority is
 used as evidence.
 
+The UTF-8 gap was found solely by static inspection of SQLite-to-Python TEXT
+conversion before UDF entry. **No failing probe was executed (未执行失败 probe).**
+There is no observed first-failure command, exit status, stdout/stderr or raw
+failure capsule to retain, and no such result is claimed. The six damaged-TEXT
+subcases first executed within the retained passing 8c2883eb 20-test runs.
+
+Local milestone rule `OPS-QUEUE-HEALTH-001` is appended to
+[rules.csv](../../rules.csv). This rule and the provenance clarification are
+metadata only; source/tests remain candidate 8c2883eb and the existing test
+results were not rerun to produce this metadata update.
+
 These are targeted synthetic checks, not complete CI, production qualification,
 financial readiness or approval to run real funds. Independent review is pending.
