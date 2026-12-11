@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "status": "NOT_RUN_FROZEN_SCOPE",
+  "financial_source_commit": "8af7584c0a2fb184246a492b1913c17301966bd8",
+  "financial_uta_tree": "583a3f7acd877b825c403f6ed143287124e2cc7a",
+  "diagnostic_branch": "diagnostic/cache-config-20261211",
+  "controller_path": "benchmarks/profile_cache_config_short.py",
+  "controller_identity": "Actual clean committed controller HEAD and SHA256 recorded before execution and in context; not the financial runtime identity",
+  "namespace": {
+    "private_new_root": "/workspace/uta-cache-config-20261211-private/run-01",
+    "exclusive_creation": true,
+    "fresh_authority_per_case_and_fixture": true,
+    "old_authority_adoption_or_reseal": false,
+    "retry_or_warmup": false
+  },
+  "variants": [
+    [
+      0,
+      0
+    ],
+    [
+      64,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      64,
+      2
+    ]
+  ],
+  "variant_parameters": [
+    "reserve_cache_size",
+    "market_cache_size"
+  ],
+  "cases": [
+    {
+      "id": 0,
+      "mode": "math",
+      "capacities": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "mode": "math",
+      "capacities": [
+        64,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "math",
+      "capacities": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "math",
+      "capacities": [
+        64,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "native",
+      "capacities": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "mode": "native",
+      "capacities": [
+        64,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "mode": "native",
+      "capacities": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "mode": "native",
+      "capacities": [
+        64,
+        2
+      ]
+    }
+  ],
+  "bounds": {
+    "phase_target_timeout_seconds": 8,
+    "phase_hard_completion_limit_seconds": 10,
+    "host_work_sequence_deadline_seconds": 110,
+    "host_capture_seal_reserve_seconds": 10,
+    "total_active_wall_seconds": 120,
+    "logical_data_bytes_max": 16777216,
+    "files_max": 256,
+    "combined_raw_stdout_stderr_bytes_max": 262144,
+    "profile_function_rows_max_each": 4096,
+    "uncompressed_snapshot_bytes_max_each": 4194304,
+    "report_bytes_max_each": 4194304,
+    "single_new_owned_child_at_a_time": true,
+    "only_own_new_child_object_may_be_terminated": true,
+    "protected_pid_numbers": [
+      4471,
+      8784,
+      122905,
+      122907,
+      123007,
+      123009,
+      310035,
+      310039,
+      310266,
+      310269
+    ],
+    "on_failure": "Stop at first failed/unknown case; retain first raw, partial profiles/DBs; never retry same source to get green; native I/O teardown is not hard realtime",
+    "storage_measurement": "Logical file bytes checked between finite operations and cases, not a kernel filesystem quota or physical peak guarantee"
+  },
+  "common_policy": {
+    "mode": "native legacy_reference linear USD; unconfigured product policy",
+    "scales": {
+      "USD": 8
+    },
+    "symbol": "BTC-PERP",
+    "mark": "100",
+    "initial_margin_rate": "0.1",
+    "maintenance_margin_rate": "0.05",
+    "fee_rate": "0.0004",
+    "max_price_age_seconds": 5,
+    "max_future_skew_seconds": 1,
+    "decision_audit": true,
+    "sqlite": "Actual WAL/FULL write connections; single node no replicas",
+    "class": "Exact native ExchangeService and Matcher; no monkey patch/subclass/observer callbacks",
+    "default_parameters": "Runtime defaults remain unchanged; four opt-in constructor configurations only"
+  },
+  "workload": {
+    "method_reference_commit": "137b9adac6d97d36dbac57bb6de6bbe5536660a4",
+    "method_reference_report": "docs/component-short-20261211.md",
+    "memory_reference_2000_calls": "NOT_RUN; unrelated to caches",
+    "admission": {
+      "accounts": 16,
+      "funded_accounts": 12,
+      "funded_cash_each": "1000",
+      "low_cash_accounts": 4,
+      "low_cash_each": "1",
+      "one_order_each": {
+        "quantity": "1",
+        "limit": "100"
+      },
+      "quote": "One initial quote during setup plus fresh equal-economic native snapshot before each of16 submissions; refresh wall recorded separately, included in case wall",
+      "expected_business_rejection_only": {
+        "count": 4,
+        "code": "insufficient_margin",
+        "status": 409
+      }
+    },
+    "matching": {
+      "accounts": [
+        "buyer",
+        "seller"
+      ],
+      "deposit_each": "1000000",
+      "setup_orders_each_side": 16,
+      "insertion_order": "for i0..15 buyer then seller",
+      "quantities": [
+        "1",
+        "-1"
+      ],
+      "limits": [
+        "100",
+        "100"
+      ],
+      "setup_quote": "One initial quote plus one before each32 setup admissions;33 refresh walls retained inside setup wall",
+      "service_risk": {
+        "calls": 64,
+        "alternating": "buyer/seller32 each",
+        "one_fresh_quote_before_profile": true,
+        "within_profile_refresh_or_retry": false,
+        "includes": "connection/SQL/reserve/BEGIN/COMMIT"
+      },
+      "matching_call": {
+        "calls": 1,
+        "max_matches": 8,
+        "cold_process_local_caches": "New native service instance reopened after risk; all rows/schema exact before any new quote",
+        "quote": "One fresh native quote immediately before matching; no refresh/retry inside call"
+      },
+      "final_reopen": "New native service instance, no initialization of matching schema; all user rows/schema and sqlite_sequence exactly equal; this is same-process new-instance reopen, not a process-crash recovery test"
+    }
+  },
+  "expected_finance": {
+    "admission_requests": 16,
+    "admission_commits": 12,
+    "business_rejections": 4,
+    "admission_open_orders": 12,
+    "reserve_each": "10.04",
+    "reserve_total": "120.48",
+    "admission_customer_cash_total": "12004",
+    "admission_journals": 16,
+    "admission_postings": 32,
+    "matching_setup_admissions": 32,
+    "native_risk_calls": 64,
+    "pretrade_reserve_each": "160.64",
+    "risk_available_each": "999839.36",
+    "matching_calls": 1,
+    "unique_trades": 8,
+    "paired_fills": 16,
+    "unpaired_fills": 0,
+    "filled_orders": 16,
+    "open_orders": 16,
+    "buyer_position": "8",
+    "seller_position": "-8",
+    "buyer_cost": "800",
+    "seller_cost": "-800",
+    "customer_balance_each": "999999.68",
+    "fee_each_fill": "0.04",
+    "total_fees": "0.64",
+    "realized_pnl": "0",
+    "matching_journals": 18,
+    "matching_postings": 36,
+    "strict_matching": "8 matches/16 paired fills/0 unpaired",
+    "independent_cashflow": "reconcile_exchange passed"
+  },
+  "mathematical_evidence": {
+    "clock": "Explicit synthetic_clock returns aware UTC 2026-12-11T00:00:00+00:00 for service and snapshots; no elapsed-time performance claim",
+    "baseline": "case-00 full report SHA256, all-table projections and API outputs sealed to immutable-math-baseline.json before case01; hash rechecked before each comparison",
+    "comparison": "All user-table rows in rowid order, schema and sqlite_sequence; exact API admission outcomes/receipts,64 risk outputs and matching receipt; SHA256 canonical-row comparisons backed by full gzip JSON snapshots",
+    "only_normalizations": [
+      {
+        "table": "uta_risk_policies",
+        "field": "payload.execution_options.reserve_cache_size and payload.execution_options.market_cache_size",
+        "reason": "These explicitly declared constructor options are the treatment; all valuation/admission policy fields remain exact",
+        "replacement": "VARIANT sentinel for those two fields only"
+      },
+      {
+        "table": "uta_risk_policies",
+        "field": "policy_id",
+        "reason": "Content address necessarily changes with the two treatment fields; raw policy hash verified first",
+        "replacement": "SHA256 of payload after the two declared option replacements"
+      },
+      {
+        "table": "uta_risk_decisions",
+        "field": "policy_id",
+        "reason": "Foreign key to the above treatment-dependent policy identity; verified against each actual raw policy before normalization",
+        "replacement": "Corresponding normalized policy content address"
+      }
+    ],
+    "timestamp_exclusions": [],
+    "authority_exclusions": [],
+    "financial_field_exclusions": [],
+    "archive_checks": "Every actual policy, market and artifact content hash; decision ID from kind/account/business, archive foreign references and before/after versions; order/fill decision links; ledger.verify and PRAGMA foreign_key_check; all raw rows preserved",
+    "scope": "Finite identical-input/cache-configuration equivalence, not proof over arbitrary financial inputs or production approval"
+  },
+  "native_evidence": {
+    "clock": "Constructor clock omitted, native default aware UTC; default5s TTL and1s future skew unchanged",
+    "profiles_each_variant": [
+      "admission.prof",
+      "service-risk.prof",
+      "matching.prof"
+    ],
+    "profile_state": "Admission mixed initial/later entries; risk follows32-order setup and one fresh quote; matching uses cold caches after same-source reopen; no artificial cache clear or warmup",
+    "counts": "Counter deltas plus exact cProfile function rows: service _reserve helper distinct from _reserve_reference or reserve_kernel.calculate_reserve core; ReserveKernel.calculate helper is not an uncached core call",
+    "market_decoder_counts": "Direct market_cache.parse->MarketSnapshot.from_json caller count equals cache misses; from_json total also contains audit/validation callers and must not be called cache misses",
+    "timing": "Setup, every recorded market refresh, operations, COMMIT CAPI, source capture/reopen/reconciliation retained; profile wall includes profiler overhead. Case/child/outer lifecycle walls separate",
+    "exclusive_self_groups": "Same mutually exclusive grouping method as reviewed component diagnostic; all cumulative rows overlap and never sum",
+    "unknowns": {
+      "fsync_seconds": null,
+      "end_to_end_tps": null,
+      "percentiles": null
+    },
+    "comparison_scope": "Each variant exact expected economic facts, journal/strict/independent closure; native timestamps and market content addresses differ, so do not claim full raw crossvariant equality"
+  },
+  "source_and_environment": {
+    "system_before_plan_sha256": "1e9476080993f0fd87b358b73a6076906959096964df38204477408d03a826dd",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "target_cpu_affinity": [
+      0
+    ],
+    "host_cpu": "AMD EPYC9V74",
+    "allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cgroup_cpu_max": "400000 100000",
+    "memory_max_bytes": 17179869184,
+    "storage": "overlay; physical medium NOT_OBSERVED",
+    "other_teams_active": true,
+    "process_inventory": "NOT_QUERIED",
+    "source_policy": "67UTA entries/66Python source files exact8af Git blobs before/after; every loaded UTA origin under this new worktree"
+  },
+  "prior_static_read": [
+    "uta/service.py cache option validation, _market, _reserve, _reserve_reference",
+    "uta/reserve_kernel.py",
+    "uta/market_cache.py",
+    "uta/decision_audit.py policy/archive/replay semantics",
+    "tests/test_reserve_kernel.py",
+    "tests/test_kernel_reference.py"
+  ],
+  "pure_checks": "tests/test_cache_config_profile_short_pure.py; import must not import UTA/connect SQL/start profiling/spawn children; exact plan pin; narrow projection and hand units",
+  "non_goals": [
+    "No runtime/default/financial-policy/classguard/schema change",
+    "No old PID query/signal, old DB/authority/profile/controller/observer execution",
+    "No open-loop, throughput capacity,10k/s,30minute,HA,real-funds or production qualification",
+    "No push/deployment; final local evidence reviewed independently; new configurations do not enter root combined integration"
+  ],
+  "deployment_rollback": "Independent synthetic diagnostic only. Stop new tool invocations and retain originals/financial history; restore prior reviewed tool if needed. No service deployment, default change, old authority migration or reseal."
+}
