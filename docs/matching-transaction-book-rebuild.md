@@ -27,7 +27,7 @@ python -m unittest discover -s tests -p 'test_matching*.py' -v
 python -m unittest discover -s tests -p 'test_reconciliation.py' -v
 ```
 
-新原始日志、首次失败、环境与命令、源码摘要、完整差分状态及 SQL trace 存在本轮独立目录 `/workspace/matching-rebuild-20261211-raw`。该目录属于当前环境的本轮原始证据；Git 内本文件与测试不声称替代独立审查或长期存储。
+可公开的精简结果、命令、源码摘要与首次结果历史见 [本轮合成证据](../evidence/matching-rebuild-20261211/README.md)。首次原始失败、完整数据库状态及 SQL trace 保存在当前环境本轮独立的私有证据目录；公开 JSON 记录其摘要，不复制私有绝对路径或完整数据库。这些作者证据不替代独立审查或长期存储。
 
 ## 部署兼容与回滚
 
