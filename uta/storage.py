@@ -62,6 +62,11 @@ class Database:
     File-backed databases are required so every connection sees the same state.
     """
 
+    # Native Database has no slots. Predeclare the stdlib copy protocol's
+    # required list cache so its first copy cannot extend the frozen namespace.
+    # copyreg computes a separate cache from each subclass's own __dict__.
+    __slotnames__ = []
+
     def __init__(self, path: str | Path, *, timeout: float = 10.0,
                  writer_token=None, fence_clock_ns=None, fence_boot_id=None):
         if (not isinstance(path, (str, Path)) or not str(path).strip()

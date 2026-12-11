@@ -3,6 +3,7 @@
 These are static source/loaded-code checks. They never construct a database,
 start an actor, inspect an existing authority, or grant an activation capability.
 """
+from copy import copy
 import json
 from types import FunctionType
 import unittest
@@ -19,6 +20,22 @@ from uta.storage import Database, DurableLedger
 
 
 HOOK_CALLS = []
+
+
+def native_matcher(database=None):
+    if database is None:
+        database = object.__new__(Database)
+        database._fence_clock_ns = None
+    ledger = object.__new__(DurableLedger)
+    ledger.database = database
+    exchange = object.__new__(ExchangeService)
+    exchange.database, exchange.ledger, exchange.audit = database, ledger, None
+    exchange._product_catalog = exchange._portfolio_rules = None
+    exchange.clock = FunctionType(matching._BOOK_CLOCK_CODES[0],
+                                  matching._BOOK_NATIVE_CONSTRUCTOR.__globals__)
+    matcher = object.__new__(Matcher)
+    matcher.exchange = exchange
+    return matcher
 
 
 def read_first(self):
@@ -179,16 +196,38 @@ class MatchingNativeArtifactTests(unittest.TestCase):
     def test_native_snapshot_eligibility_can_be_checked_without_any_database(self):
         # Populate only the raw component relationships read by the selection
         # gate. __new__ avoids every service/storage constructor and DB access.
-        database = object.__new__(Database)
-        database._fence_clock_ns = None
-        ledger = object.__new__(DurableLedger)
-        ledger.database = database
-        exchange = object.__new__(ExchangeService)
-        exchange.database, exchange.ledger, exchange.audit = database, ledger, None
-        exchange._product_catalog = exchange._portfolio_rules = None
-        exchange.clock = FunctionType(matching._BOOK_CLOCK_CODES[0],
-                                      matching._BOOK_NATIVE_CONSTRUCTOR.__globals__)
-        matcher = object.__new__(Matcher)
-        matcher.exchange = exchange
+        matcher = native_matcher()
         self.assertTrue(_snapshot_supported(matcher))
         self.assertEqual(HOOK_CALLS, [])
+
+    def test_stdlib_database_copy_preserves_native_namespace_and_loaded_identity(self):
+        matcher = native_matcher()
+        original = matcher.exchange.database
+        original.synthetic_copy_marker = "no-database"
+        self.assertTrue(_snapshot_supported(matcher))
+        namespace = tuple(vars(Database).items())
+        loaded = _loaded_modules(("storage", "matching"))
+        cloned = copy(original)
+        self.assertIs(type(cloned), Database)
+        self.assertIsNot(cloned, original)
+        self.assertEqual(vars(cloned), vars(original))
+        self.assertEqual(tuple(vars(Database)), tuple(name for name, _ in namespace))
+        self.assertTrue(all(vars(Database)[name] is value for name, value in namespace))
+        self.assertEqual(_loaded_modules(("storage", "matching")), loaded)
+        matcher.exchange.database = matcher.exchange.ledger.database = cloned
+        self.assertTrue(_snapshot_supported(matcher))
+
+    def test_stdlib_database_subclass_copy_preserves_slots_and_scan_fallback(self):
+        class SlottedDatabase(Database):
+            __slots__ = ("synthetic_slot",)
+        original = object.__new__(SlottedDatabase)
+        original._fence_clock_ns = None
+        original.synthetic_copy_marker, original.synthetic_slot = "dictionary", "slot"
+        namespace = tuple(vars(Database).items())
+        cloned = copy(original)
+        self.assertIs(type(cloned), SlottedDatabase)
+        self.assertEqual(vars(cloned), vars(original))
+        self.assertEqual(cloned.synthetic_slot, "slot")
+        self.assertEqual(tuple(vars(Database)), tuple(name for name, _ in namespace))
+        self.assertTrue(all(vars(Database)[name] is value for name, value in namespace))
+        self.assertFalse(_snapshot_supported(native_matcher(cloned)))
