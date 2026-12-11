@@ -1,0 +1,38 @@
+test_additional_guarded_schema_after_full_replay_cannot_extend_frozen_manifest (tests.test_owned_startup.OwnedStartupTests.test_additional_guarded_schema_after_full_replay_cannot_extend_frozen_manifest) ... ok
+test_balance_corruption_is_still_rejected_by_full_original_replay (tests.test_owned_startup.OwnedStartupTests.test_balance_corruption_is_still_rejected_by_full_original_replay) ... ok
+test_changed_existing_business_schema_after_full_replay_cannot_finish (tests.test_owned_startup.OwnedStartupTests.test_changed_existing_business_schema_after_full_replay_cannot_finish) ... ok
+test_context_nested_reused_and_wrong_nonce_are_not_success_capabilities (tests.test_owned_startup.OwnedStartupTests.test_context_nested_reused_and_wrong_nonce_are_not_success_capabilities) ... ok
+test_credit_projection_corruption_rejected_after_successful_full_ledger_replay (tests.test_owned_startup.OwnedStartupTests.test_credit_projection_corruption_rejected_after_successful_full_ledger_replay) ... ok
+test_existing_missing_credit_business_guard_is_not_repaired (tests.test_owned_startup.OwnedStartupTests.test_existing_missing_credit_business_guard_is_not_repaired) ... ok
+test_existing_same_name_weak_match_guard_is_not_repaired (tests.test_owned_startup.OwnedStartupTests.test_existing_same_name_weak_match_guard_is_not_repaired) ... ok
+test_finite_deadline_stops_renewing_and_cannot_finish (tests.test_owned_startup.OwnedStartupTests.test_finite_deadline_stops_renewing_and_cannot_finish) ... ok
+test_full_real_read_verification_spans_multiple_ordinary_leases (tests.test_owned_startup.OwnedStartupTests.test_full_real_read_verification_spans_multiple_ordinary_leases) ... ok
+test_prepared_worker_is_reused_without_any_post_freeze_ddl (tests.test_owned_startup.OwnedStartupTests.test_prepared_worker_is_reused_without_any_post_freeze_ddl) ... ok
+test_private_startup_rejects_historical_migration_before_any_version_change (tests.test_owned_startup.OwnedStartupTests.test_private_startup_rejects_historical_migration_before_any_version_change) ... ok
+test_real_deferred_foreign_key_commit_failure_cannot_finish (tests.test_owned_startup.OwnedStartupTests.test_real_deferred_foreign_key_commit_failure_cannot_finish) ... ok
+test_real_renew_commit_with_lost_response_poisoned_no_success (tests.test_owned_startup.OwnedStartupTests.test_real_renew_commit_with_lost_response_poisoned_no_success) ... ok
+test_real_verified_context_cannot_be_rebound_to_a_different_ledger_object (tests.test_owned_startup.OwnedStartupTests.test_real_verified_context_cannot_be_rebound_to_a_different_ledger_object) ... ok
+test_same_pid_other_thread_token_reuse_is_rejected_then_registry_drains (tests.test_owned_startup.OwnedStartupTests.test_same_pid_other_thread_token_reuse_is_rejected_then_registry_drains) ... ok
+test_stop_before_start_leaves_no_registry_or_keeper_and_allows_clean_retry (tests.test_owned_startup.OwnedStartupTests.test_stop_before_start_leaves_no_registry_or_keeper_and_allows_clean_retry) ... ok
+test_initialization_near_expiry_renews_before_ready_and_executes_commands (tests.test_worker_startup_lease.StartupLeaseTests.test_initialization_near_expiry_renews_before_ready_and_executes_commands) ... ok
+test_initialization_past_expiry_fails_without_ready_or_reviving_generation (tests.test_worker_startup_lease.StartupLeaseTests.test_initialization_past_expiry_fails_without_ready_or_reviving_generation) ... Process SpawnProcess-2:
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/uta-ops-queue-health-20261211/tests/test_worker_startup_lease.py", line 34, in _delayed_owner
+    runtime._run_worker(directory, 0, settings, stop, ready, parent_pid, gate,
+  File "/workspace/uta-ops-queue-health-20261211/uta/durable_process.py", line 502, in _run_worker
+    fence.assert_writer(connection, token)
+  File "/workspace/uta-ops-queue-health-20261211/uta/writer_fence.py", line 718, in assert_writer
+    _assert_token(self.database, state, self.database.writer_token if token is None else token)
+  File "/workspace/uta-ops-queue-health-20261211/uta/writer_fence.py", line 460, in _assert_token
+    raise error
+uta.writer_fence.WriterFenceError: writer lease expired; renew cannot revive it
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 4.068s
+
+OK

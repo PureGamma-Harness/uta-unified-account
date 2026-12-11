@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "review_status": "PASS_WITHIN_SYNTHETIC_SCOPE",
+  "blocking_findings": [],
+  "base_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "implementation_commit": "8c2883ebe318b9e5aba78e9b0939fbd9e70810bb",
+  "evidence_commit": "3f5d0f1b24fb09bb9fbaa03b44a407f8a42bde4f",
+  "review_branch": "review/ops-queue-health-independent-20261211",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "sqlite": "3.53.1"
+  },
+  "independent_tests": [
+    {
+      "private_directory": "/workspace/uta-ops-queue-health-independent-private-20261211/first-8c2883eb",
+      "test_count": 20,
+      "actual_exit_status": 0,
+      "source_sha": "8c2883ebe318b9e5aba78e9b0939fbd9e70810bb",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_ops_queue_health"
+      ],
+      "cwd": "/workspace/uta-ops-queue-health-independent-20261211",
+      "files": {
+        "metadata.json": {
+          "bytes": 473,
+          "sha256": "7a83d4428dc706eda5e6649f621ccdfaef6415a7c9f20022f8c3f5a7157f7e11"
+        },
+        "result.json": {
+          "bytes": 546,
+          "sha256": "f1515912cd2ca636752293a3ca2c4fef911975e72935cd13aa9248e6c6697501"
+        },
+        "stderr.txt": {
+          "bytes": 3405,
+          "sha256": "b596b7a5c45e9a4c7ec70d616a96e85fea1e49052eb4e090560c29f6c6af2cac"
+        },
+        "stdout.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "private_directory": "/workspace/uta-ops-queue-health-independent-private-20261211/first-independent-boundaries-3f5d0f1b",
+      "test_count": 7,
+      "actual_exit_status": 0,
+      "source_sha": "3f5d0f1b24fb09bb9fbaa03b44a407f8a42bde4f",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/uta-ops-queue-health-independent-private-20261211/independent_boundaries.py"
+      ],
+      "cwd": "/workspace/uta-ops-queue-health-independent-20261211",
+      "files": {
+        "input-script.py": {
+          "bytes": 8689,
+          "sha256": "39006cc88fa3e1c16e0f88b319e567f180dd3c86e2dd265f407bdfff94371d8c"
+        },
+        "invocation.json": {
+          "bytes": 583,
+          "sha256": "2e8154f4c670c399890c6754c334867d175c404ca5dd22a7dce34f4b650ed2bf"
+        },
+        "result.json": {
+          "bytes": 656,
+          "sha256": "242ac73114b054f675f1b5ec042f6fc8e2dc61a14d6d833d1857ac5bdd6b6409"
+        },
+        "stderr.txt": {
+          "bytes": 1232,
+          "sha256": "88559e82efddf1bfee88bed6c1f5dcfcacde96cc50e5782c115065024feeb29d"
+        },
+        "stdout.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "private_directory": "/workspace/uta-ops-queue-health-independent-private-20261211/first-inside-aggregate-deadline-3f5d0f1b",
+      "test_count": 1,
+      "actual_exit_status": 0,
+      "source_sha": "3f5d0f1b24fb09bb9fbaa03b44a407f8a42bde4f",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/uta-ops-queue-health-independent-private-20261211/independent_boundaries.py",
+        "IndependentBoundaries.test_real_diagnostic_deadline_expires_inside_aggregate_before_vm_budget"
+      ],
+      "cwd": "/workspace/uta-ops-queue-health-independent-20261211",
+      "files": {
+        "input-script.py": {
+          "bytes": 9858,
+          "sha256": "e64eebcd4483bebfa99245be8ad5d054541cc4e52b61eb37e53fa69fc573eeb9"
+        },
+        "invocation.json": {
+          "bytes": 684,
+          "sha256": "c7ad8557497959c7ce1b6f8cd44b1247f890301222fc9536c02a1344819aaa0c"
+        },
+        "result.json": {
+          "bytes": 757,
+          "sha256": "0e0f7bc1f49ee2f732ac36ca8eae9b53de37792b12fe6bfb1983d80043bdc33d"
+        },
+        "stderr.txt": {
+          "bytes": 281,
+          "sha256": "a4339b58c63f5a743a5d8ad70a5ab3e83fa92c0bd8692a6df2a63842f0acfb77"
+        },
+        "stdout.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "independent_total": 28,
+  "author_test_scope": {
+    "final_health_py312": 20,
+    "final_health_py313": 20,
+    "final_compatibility_and_existing_startup_py312": 57,
+    "reviewer_reexecuted_compatibility_startup": false
+  },
+  "artifact": {
+    "literal_modules": 52,
+    "source_files": 66,
+    "required_functions": [
+      "uta.durable_commands.QueueStore.ops_queue_health",
+      "uta.durable_commands._queue_health_metadata",
+      "uta.durable_commands._queue_health_time",
+      "uta.durable_process._DiagnosticDatabase._read_progress_handler",
+      "uta.storage.Database._read_progress_handler"
+    ],
+    "required_constants": [
+      "uta.durable_commands._QUEUE_HEALTH_KINDS",
+      "uta.durable_commands._QUEUE_HEALTH_OLDEST_SQL",
+      "uta.durable_commands._QUEUE_HEALTH_SQL",
+      "uta.durable_commands._QUEUE_HEALTH_STATES",
+      "uta.durable_commands._QUEUE_HEALTH_VM_INTERVAL",
+      "uta.durable_commands._QUEUE_HEALTH_VM_STEPS"
+    ],
+    "artifact_id": "credit-artifact:b3af475e831aa3458a95bb2f7947880d092a01c0b933a6fa11d736096f8034b9",
+    "source_digest": "eecad4726605c2f18191071a63ffd796df2290710574c571d3d57584ebe5c92a",
+    "runtime": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "assert_current_passed": true
+  },
+  "static_final": {
+    "source_commit": "8c2883ebe318b9e5aba78e9b0939fbd9e70810bb",
+    "evidence_commit": "3f5d0f1b24fb09bb9fbaa03b44a407f8a42bde4f",
+    "copies_verified": 45,
+    "metadata_only_delta_files": 48,
+    "rules_csv_delta": ""
+  },
+  "checks": [
+    "One existing Database.read_transaction snapshot; mode=ro/query_only/read authorizer and guard entry/exit retained.",
+    "No hidden DDL/repair/schema migration, HTTP route, permission extension, or new financial effect.",
+    "Exact bool allow_submit; bounded closed metadata UDFs; malformed UTF-8 crosses as bounded bytes.",
+    "Fixed kind/state matrix, mutually exclusive pending timing and primary dispatch reasons, including NULL-account lane and unknown kind/state.",
+    "Paused submit preserves same-account cancel/repay predecessors and other-account eligibility; head backoff precedes pause.",
+    "Noncanonical/negative metadata explicit UNKNOWN/DEGRADED; invalid/naive/negative/before-oldest clocks and incompatible schema fail503.",
+    "Existing indexed predecessor branches and oldest LIMIT1; actual2m VM exhaustion and fixed Python result-memory author tests independently passed.",
+    "Existing DiagnosticDatabase deadline chained at aggregate interval and restored at interval1 before exit guards; aggregate-internal expiry independently passed.",
+    "Actual artifact literal52/source66 includes all5 new methods/helpers and6 SQL/budget/bucket constants; existing marker identity validation unchanged; no automatic old authority reseal.",
+    "Evidence metadata delta48 files only docs/evidence; final45 copies match retained originals; runtime supplementation explicitly disclosed.",
+    "Original rules CSV bytes preserved; one 15-column LOCAL internal-ops OPS-QUEUE-HEALTH-001 rule added with observation units, limits, tests, compatibility and deployment/rollback scope. No financial/exchange rule changed."
+  ],
+  "limits": [
+    "Synthetic local temporary SQLite evidence only; no production, real-funds, readiness, liveness, latency, throughput, HA or full-CI qualification.",
+    "SQL VM-step budget does not bound SQLite internal byte processing, file I/O or total host memory; mandatory guard validation retains its own behavior.",
+    "No previous health implementation, historical authority, old actor, benchmark, protected process or custom startup fault probe was used."
+  ],
+  "earlier_utf8_provenance": {
+    "discovery": "static self-review only",
+    "executed_failing_probe": false,
+    "raw_failure_claimed": false,
+    "source": "Final metadata README and author statement: solely static inspection; no failing probe executed."
+  },
+  "old_artifact_validation": {
+    "expected_current_identity_rejection": true,
+    "code": "credit_replay_engine_mismatch",
+    "old_file_unchanged": true,
+    "old_file_sha256": "35aa3b58876d4c6b441de4a5e3187c16636be59368847d671c25fe7e06115e76",
+    "scope": "pure retained artifact validation only; no database/authority open"
+  },
+  "final_metadata_commit": "584a7f7c443229c4cbc3005c94126fafa1fea95e",
+  "metadata_completion": {
+    "final_metadata_commit": "584a7f7c443229c4cbc3005c94126fafa1fea95e",
+    "implementation_unchanged": true,
+    "final_metadata_delta_files": [
+      "evidence/rules.csv",
+      "evidence/runs/ops-queue-health-20261211/README.md"
+    ],
+    "rules_original_bytes_preserved": true,
+    "added_rule_id": "OPS-QUEUE-HEALTH-001",
+    "added_rule_columns": 15,
+    "added_rule_source": "LOCAL",
+    "added_rule_account_mode": "internal ops",
+    "copies_verified": 45,
+    "static_utf8_discovery_disclosed": true,
+    "reran_tests_for_metadata": false
+  }
+}

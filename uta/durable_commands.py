@@ -9,6 +9,7 @@ from decimal import Decimal
 from hashlib import sha256
 import json
 import math
+import sqlite3
 import struct
 from typing import Mapping
 
@@ -45,6 +46,119 @@ _TABLE_COLUMNS = {
     "uta_command_inbox": {"sequence", "command_id", "account_id", "kind", "payload", "state", "result", "error",
                           "enqueued_at", "completed_at", "attempts", "last_error", "next_attempt_at"},
 }
+
+# These are execution-step bounds, independent of retained inbox history.
+_QUEUE_HEALTH_VM_STEPS = 2_000_000
+_QUEUE_HEALTH_VM_INTERVAL = 1000
+_QUEUE_HEALTH_KINDS = (*_FIELDS, "UNKNOWN")
+_QUEUE_HEALTH_STATES = ("PENDING", *_TERMINAL, "UNKNOWN")
+_QUEUE_HEALTH_SQL = """WITH metadata AS (
+    SELECT c.sequence,
+        CASE WHEN typeof(c.kind)='text' AND c.kind IN
+            ('SUBMIT_ORDER','CANCEL_ORDER','PUBLISH_MARKET','SET_HALT','REPAY')
+            THEN c.kind ELSE 'UNKNOWN' END AS kind_bucket,
+        CASE WHEN typeof(c.state)='text' AND c.state IN
+            ('PENDING','SUCCEEDED','REJECTED','QUARANTINED')
+            THEN c.state ELSE 'UNKNOWN' END AS state_bucket,
+        uta_queue_health_time(CASE WHEN typeof(c.enqueued_at)='text'
+            AND length(CAST(c.enqueued_at AS BLOB))=32 THEN CAST(c.enqueued_at AS BLOB) ELSE X'' END) AS enqueued_us,
+        uta_queue_health_time(CASE WHEN typeof(c.next_attempt_at)='text'
+            AND length(CAST(c.next_attempt_at AS BLOB))=32 THEN CAST(c.next_attempt_at AS BLOB) ELSE X'' END) AS next_us,
+        uta_queue_health_meta(c.sequence,
+            CASE WHEN c.account_id IS NULL THEN NULL
+                WHEN typeof(c.account_id)='text' AND length(CAST(c.account_id AS BLOB))<=128
+                THEN CAST(c.account_id AS BLOB) ELSE X'00' END,
+            CASE WHEN typeof(c.kind)='text' AND c.kind IN
+                ('SUBMIT_ORDER','CANCEL_ORDER','PUBLISH_MARKET','SET_HALT','REPAY') THEN c.kind ELSE '' END,
+            CASE WHEN typeof(c.state)='text' AND c.state IN
+                ('PENDING','SUCCEEDED','REJECTED','QUARANTINED') THEN c.state ELSE '' END,
+            CASE WHEN typeof(c.enqueued_at)='text' AND length(CAST(c.enqueued_at AS BLOB))=32
+                THEN CAST(c.enqueued_at AS BLOB) ELSE X'' END,
+            CASE WHEN c.completed_at IS NULL THEN NULL
+                WHEN typeof(c.completed_at)='text' AND length(CAST(c.completed_at AS BLOB))=32
+                THEN CAST(c.completed_at AS BLOB) ELSE X'' END,
+            CASE WHEN typeof(c.attempts)='integer' THEN c.attempts ELSE -1 END,
+            CASE WHEN c.next_attempt_at IS NULL THEN NULL
+                WHEN typeof(c.next_attempt_at)='text' AND length(CAST(c.next_attempt_at AS BLOB))=32
+                THEN CAST(c.next_attempt_at AS BLOB) ELSE X'' END) AS valid_metadata,
+        CASE WHEN c.state!='PENDING' THEN 0
+            WHEN c.account_id IS NULL THEN EXISTS (
+                SELECT 1 FROM uta_command_inbox p INDEXED BY uta_command_account_pending
+                WHERE p.account_id IS NULL AND p.state='PENDING' AND p.sequence<c.sequence)
+            ELSE EXISTS (
+                SELECT 1 FROM uta_command_inbox p INDEXED BY uta_command_account_pending
+                WHERE p.account_id=c.account_id AND p.state='PENDING' AND p.sequence<c.sequence)
+            END AS predecessor
+    FROM uta_command_inbox c
+    LIMIT -1 OFFSET 0
+), classified AS (
+    SELECT *,CASE
+        WHEN kind_bucket='UNKNOWN' OR NOT valid_metadata THEN 'UNKNOWN'
+        WHEN predecessor THEN 'predecessor'
+        WHEN next_us>:now_us THEN 'backoff'
+        WHEN NOT :allow_submit AND kind_bucket='SUBMIT_ORDER' THEN 'paused_submit'
+        ELSE 'eligible' END AS dispatch_reason
+    FROM metadata LIMIT -1 OFFSET 0
+)
+SELECT kind_bucket,state_bucket,COUNT(*) AS records,
+    SUM(NOT valid_metadata) AS invalid_metadata,
+    SUM(CASE WHEN state_bucket='PENDING' AND valid_metadata
+        AND (next_us IS NULL OR next_us<=:now_us) THEN 1 ELSE 0 END) AS due,
+    SUM(CASE WHEN state_bucket='PENDING' AND valid_metadata
+        AND next_us>:now_us THEN 1 ELSE 0 END) AS backoff,
+    SUM(CASE WHEN state_bucket='PENDING' AND NOT valid_metadata THEN 1 ELSE 0 END) AS timing_unknown,
+    SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='eligible' THEN 1 ELSE 0 END) AS eligible,
+    SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='backoff' THEN 1 ELSE 0 END) AS head_backoff,
+    SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='predecessor' THEN 1 ELSE 0 END) AS predecessor_blocked,
+    SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='paused_submit' THEN 1 ELSE 0 END) AS paused_submit,
+    SUM(CASE WHEN state_bucket='PENDING' AND dispatch_reason='UNKNOWN' THEN 1 ELSE 0 END) AS dispatch_unknown
+FROM classified GROUP BY kind_bucket,state_bucket"""
+_QUEUE_HEALTH_OLDEST_SQL = """SELECT sequence,uta_queue_health_time(CASE WHEN typeof(enqueued_at)='text'
+        AND length(CAST(enqueued_at AS BLOB))=32 THEN CAST(enqueued_at AS BLOB) ELSE X'' END) AS enqueued_us
+    FROM uta_command_inbox INDEXED BY uta_command_pending
+    WHERE state='PENDING' ORDER BY sequence LIMIT 1"""
+
+
+def _queue_health_time(value):
+    """Read only bounded canonical UTC metadata; never parse customer content."""
+    if type(value) is bytes and len(value) == 32:
+        try:
+            value = value.decode("ascii")
+        except UnicodeDecodeError:
+            return None
+    if type(value) is not str or len(value) != 32:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+        if _stamp(stamp) != value:
+            return None
+        delta = stamp - datetime(1970, 1, 1, tzinfo=timezone.utc)
+        return (delta.days * 86400 + delta.seconds) * 1_000_000 + delta.microseconds
+    except (ValueError, TypeError, OverflowError, ServiceError):
+        return None
+
+
+def _queue_health_metadata(sequence, account, kind, state, enqueued, completed, attempts, next_at):
+    queued_us, next_us = _queue_health_time(enqueued), _queue_health_time(next_at)
+    if (type(sequence) is not int or sequence <= 0 or queued_us is None or queued_us < 0
+            or type(attempts) is not int or not 0 <= attempts <= 100
+            or next_at is not None and (next_us is None or next_us < queued_us)):
+        return 0
+    if kind in (SUBMIT_ORDER, CANCEL_ORDER, REPAY):
+        try:
+            if type(account) is bytes:
+                account = account.decode("ascii")
+            _name(account, "account_id")
+        except (ServiceError, UnicodeDecodeError):
+            return 0
+    elif kind in _CONTROL and account is not None:
+        return 0
+    if state == "PENDING":
+        return int(completed is None)
+    if state in _TERMINAL:
+        completed_us = _queue_health_time(completed)
+        return int(completed_us is not None and completed_us >= queued_us and next_at is None)
+    return 0
 
 
 class CommandExecutionError(RuntimeError):
@@ -236,7 +350,7 @@ class QueueStore:
             found = {item[0] for item in connection.execute(f"SELECT * FROM {table} LIMIT 0").description}
             if found != columns:
                 raise StorageError("unsupported durable inbox columns")
-        rows = connection.execute("SELECT singleton,format,queue_capacity,cancel_reserve,market_capacity FROM uta_command_config").fetchall()
+        rows = connection.execute("SELECT singleton,format,queue_capacity,cancel_reserve,market_capacity FROM uta_command_config LIMIT 2").fetchall()
         if len(rows) != 1 or tuple(rows[0]) != (1, 1, self.queue_capacity, self.cancel_reserve, self.market_capacity):
             raise ServiceError("configuration_conflict", "persisted inbox capacity differs or config is incomplete", 409)
 
@@ -317,6 +431,108 @@ class QueueStore:
             if row is not None and account_id is not None and row["account_id"] != account_id:
                 return None
             return self._record(row)
+
+    def ops_queue_health(self, *, allow_submit=True):
+        """Internal, read-only inbox observation, never a financial readiness ACK.
+
+        One snapshot contains schema checks, a fixed aggregate (at most thirty
+        buckets) and a LIMIT 1 oldest-pending projection. Unknown storage is
+        explicit and never interpreted as an empty healthy queue. Dispatch
+        reasons are exclusive: unknown, predecessor, backoff, paused, eligible.
+        """
+        if type(allow_submit) is not bool:
+            raise ValueError("allow_submit must be a boolean")
+        try:
+            observed_at = _stamp(self.clock())
+            now_us = _queue_health_time(observed_at)
+            if now_us is None or now_us < 0:
+                raise ValueError("negative clock")
+        except Exception:
+            raise ServiceError("invalid_clock", "queue health requires a valid nonnegative UTC clock", 503) from None
+        exhausted = False
+        remaining = _QUEUE_HEALTH_VM_STEPS // _QUEUE_HEALTH_VM_INTERVAL
+        previous_progress = self.database._read_progress_handler()
+
+        def progress():
+            nonlocal remaining, exhausted
+            remaining -= 1
+            exhausted = remaining <= 0
+            return int(exhausted or previous_progress is not None and previous_progress())
+
+        try:
+            with self.database.read_transaction() as connection:
+                # This connection is still owned by Database's existing read
+                # role, query_only setting, authorizer and integrity checks.
+                connection.set_progress_handler(progress, _QUEUE_HEALTH_VM_INTERVAL)
+                try:
+                    if not self._existing(connection):
+                        raise StorageError("durable inbox is missing")
+                    self._validate_existing(connection)
+                    for index, expected in (("uta_command_pending", ("state", "sequence")),
+                            ("uta_command_account_pending", ("account_id", "state", "sequence"))):
+                        columns = connection.execute(f"PRAGMA index_info({index})").fetchmany(4)
+                        if tuple(row["name"] for row in columns) != expected:
+                            raise StorageError("durable inbox index is incompatible")
+                    connection.create_function("uta_queue_health_time", 1, _queue_health_time)
+                    connection.create_function("uta_queue_health_meta", 8, _queue_health_metadata)
+                    rows = connection.execute(_QUEUE_HEALTH_SQL,
+                        {"now_us": now_us, "allow_submit": allow_submit}).fetchmany(31)
+                    if len(rows) > 30:
+                        raise StorageError("queue health aggregate exceeded fixed buckets")
+                    oldest = connection.execute(_QUEUE_HEALTH_OLDEST_SQL).fetchone()
+                finally:
+                    # Keep mandatory Database commit/rollback integrity checks
+                    # intact even after the health aggregate is interrupted.
+                    connection.set_progress_handler(previous_progress, 1 if previous_progress is not None else 0)
+                buckets = {kind: {state: 0 for state in _QUEUE_HEALTH_STATES}
+                           for kind in _QUEUE_HEALTH_KINDS}
+                counts = dict(total=0, pending=0, terminal=0, unknown_kind=0,
+                              unknown_state=0, invalid_metadata=0)
+                timing = dict(due=0, backoff=0, unknown=0)
+                dispatch = dict(eligible=0, backoff=0, predecessor_blocked=0,
+                                paused_submit=0, unknown=0,
+                                cancel_predecessor_blocked=0, repay_predecessor_blocked=0)
+                for row in rows:
+                    kind, state, count = row["kind_bucket"], row["state_bucket"], row["records"]
+                    buckets[kind][state] = count
+                    counts["total"] += count
+                    counts["pending"] += count if state == "PENDING" else 0
+                    counts["terminal"] += count if state in _TERMINAL else 0
+                    counts["unknown_kind"] += count if kind == "UNKNOWN" else 0
+                    counts["unknown_state"] += count if state == "UNKNOWN" else 0
+                    counts["invalid_metadata"] += row["invalid_metadata"]
+                    for name, column in (("due", "due"), ("backoff", "backoff"), ("unknown", "timing_unknown")):
+                        timing[name] += row[column]
+                    for name, column in (("eligible", "eligible"), ("backoff", "head_backoff"),
+                            ("predecessor_blocked", "predecessor_blocked"), ("paused_submit", "paused_submit"),
+                            ("unknown", "dispatch_unknown")):
+                        dispatch[name] += row[column]
+                    if kind in (CANCEL_ORDER, REPAY):
+                        dispatch[("cancel" if kind == CANCEL_ORDER else "repay") + "_predecessor_blocked"] += row["predecessor_blocked"]
+                issues = [name for name in ("unknown_kind", "unknown_state", "invalid_metadata") if counts[name]]
+                oldest_report = None
+                if counts["unknown_state"]:
+                    oldest_report = dict(status="UNKNOWN", sequence=None, age_seconds=None)
+                elif oldest is not None:
+                    queued_us = oldest["enqueued_us"]
+                    if queued_us is not None and queued_us > now_us:
+                        raise ServiceError("invalid_clock", "queue health clock precedes the oldest pending command", 503)
+                    oldest_report = dict(status="UNKNOWN" if queued_us is None or queued_us < 0 else "OK",
+                        sequence=oldest["sequence"],
+                        age_seconds=None if queued_us is None or queued_us < 0 else (now_us - queued_us) / 1_000_000)
+                unknown_pending = counts["unknown_state"] or dispatch["unknown"]
+                report = dict(status="DEGRADED" if issues else "OK", observed_at=observed_at,
+                    allow_submit=allow_submit, counts=counts, kind_state_counts=buckets, issues=issues,
+                    pending=dict(status="UNKNOWN" if unknown_pending else "OK", timing=timing,
+                                 dispatch=dispatch, oldest=oldest_report))
+            return report
+        except ServiceError as exc:
+            if exc.code == "invalid_clock":
+                raise
+            raise ServiceError("queue_health_unavailable", "queue health observation is unavailable", 503) from None
+        except (StorageError, sqlite3.Error, OSError):
+            code = "queue_health_budget_exceeded" if exhausted else "queue_health_unavailable"
+            raise ServiceError(code, "queue health observation is unavailable", 503) from None
 
     def _check_exchange(self, exchange):
         if not isinstance(exchange, ExchangeService) or exchange.database.path != self.database.path:
