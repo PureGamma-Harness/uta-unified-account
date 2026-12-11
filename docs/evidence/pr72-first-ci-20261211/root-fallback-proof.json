@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-11T01:10:03.865693+00:00",
+  "collector_role": "Root collected bounded public HTTP fallback; CI collector only read/hash/JSON verified the supplied files and made no network request for this addendum.",
+  "scope": {
+    "scope": "read-only fallback for unavailable connector endpoint",
+    "URLs": [
+      "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/check-runs/149650500338",
+      "https://api.github.com/repos/PureGamma-Harness/uta-unified-account/check-runs/149650500338/annotations"
+    ],
+    "max_requests": 2,
+    "max_body_bytes_each": 262144,
+    "timeout_seconds": 20,
+    "authentication_headers_supplied": false,
+    "mutations": 0
+  },
+  "http_status_root_reported": [
+    200,
+    200
+  ],
+  "http_status_limit": "Original body files do not include HTTP headers; 200 status is root collector reported.",
+  "files": [
+    {
+      "path": "public-check-details/plan.json",
+      "bytes": 436,
+      "sha256": "25118e10173624ab33a5639066db1cc82fedefaaa6130359b43badacd118952d"
+    },
+    {
+      "path": "public-check-details/0-response.json",
+      "bytes": 3706,
+      "sha256": "544859da3e54167bfb7a0c7907b6664bd9b421f6d48a4e54f4dd2900cfd2bfad"
+    },
+    {
+      "path": "public-check-details/1-response.json",
+      "bytes": 359,
+      "sha256": "d54dcc98d9796c2e263f2438609de461aa84a9eed9efcb4cbeeb58663a06e762"
+    }
+  ],
+  "representative_job": {
+    "id": 149650500338,
+    "head_sha": "c278984714e07032b3ca0cb724868dbc7b6e7c80",
+    "url": "https://github.com/PureGamma-Harness/uta-unified-account/actions/runs/48686483268/job/149650500338",
+    "conclusion": "failure",
+    "annotations_count": 1,
+    "annotation": {
+      "path": ".github",
+      "blob_href": "https://github.com/PureGamma-Harness/uta-unified-account/blob/c278984714e07032b3ca0cb724868dbc7b6e7c80/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not started because your account is locked due to a billing issue.",
+      "raw_details": ""
+    },
+    "execution_status": "NOT_STARTED according to exact provider annotation"
+  },
+  "other_seven_job_annotations": "NOT_QUERIED; their specific reasons remain individually unverified",
+  "all_eight_job_metadata_pattern": "runner_id=0, runner_name empty, steps=[]",
+  "source_failure_established": false,
+  "production_approved": false,
+  "initial_snapshot_path_aliases": {
+    "admin/summary.json": "admin/summary-initial-unknown.json"
+  },
+  "initial_snapshot_alias_note": "Initial manifest hashes remain byte-original. Its old admin/summary.json hash is verified against the preserved alias; all other paths are unchanged."
+}

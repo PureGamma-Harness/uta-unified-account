@@ -1,0 +1,56 @@
+{
+  "retrieved_utc": "2026-12-11T01:02:08.999Z",
+  "response": {
+    "status": "fulfilled",
+    "value": {
+      "key": "pr72-info-initial",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/72",
+          "number": 72,
+          "state": "open",
+          "merged": false,
+          "mergeable": true,
+          "draft": true,
+          "body": "当给定历史中的 last_dispatch_us 达到或超过首次 deadline 时，原目标构造器仍接受它，参考模型已拒绝。补充四例暴露了这一完整响应分歧。本改动在 WaitRecord 构造校验中要求 last_dispatch_us < deadline_us，沿用 dispatch_time_inconsistent；合法的晚观察仍可返回 DEFAULT_REVIEW，且不增加查询或释放义务。\n\n源码修复 9644e62ccb11fcd6fe2ec41851884fbd119021bd；独立规则与代码审查 42084c9a3f7c3132d331deda2bfcf713fc5dbd23。独立首轮 Python3.12 验证：117 项资金费测试零失败/错误/跳过，16 个手写边界完整 typed 响应一致；原 1024 流仍为 OK512/REJECT414/UNSUPPORTED98，原请求/响应 hash 保持不变。参考实现、生成器、旧完整比较驱动均未改。命令、完整首轮输出和限制在 docs/funding-hold-deadline-fix-independent-review.md 及 evidence/reviews/funding-hold-deadline-independent/。\n\n发布头 c278984714e07032b3ca0cb724868dbc7b6e7c80（tree 0b96b996c3f57ba980668ea05e1086989d8ff25e）。首次远端 push/PR CI 待收集，不将专项通过称为完整回归通过。最新 main 与本修复的集成回归另有独立候选，未混用结果。\n\n无数据库迁移、风险参数调整或能力启用；D1 仍为调用方给定数据的纯模型。runtime 内容身份变化，旧 code-bound authority 不得自动采用或重新密封；部署使用匹配完整 artifact 的新合成工程 authority。回滚回到先前完整工程版本并保留失败/经济历史。兼容、故障与回滚说明：docs/funding-historical-dispatch-deadline.md；规则追溯：evidence/rules.csv 的 FUNDING-WAIT-HISTORY-001。\n\n生产 NO_GO。真实派发/ACK/outbox、D2 金融集成、复制恢复、持续万笔容量、长稳和真实资金批准均未关闭。",
+          "title": "Reject funding query history at or after its fixed deadline",
+          "base": "delivery/funding-hold-v3-independent",
+          "base_sha": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+          "head": "delivery/funding-historical-deadline",
+          "head_sha": "c278984714e07032b3ca0cb724868dbc7b6e7c80",
+          "head_repo_id": 1457814529,
+          "head_repo_full_name": "PureGamma-Harness/uta-unified-account",
+          "merge_commit_sha": "86de477858ed72caabf27d3be43cdbb8216bc56f",
+          "user": {
+            "login": "PureGammaChris",
+            "name": "PureGammaChris",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/48395094?v=4",
+            "id": 48395094
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": null,
+          "comments": null,
+          "created_at": "2026-12-11T01:00:43Z",
+          "updated_at": "2026-12-11T01:00:43Z",
+          "closed_at": null,
+          "merged_at": null,
+          "commits": 4,
+          "changed_files": 13,
+          "additions": 4761,
+          "deletions": 1,
+          "display_url": "https://github.com/PureGamma-Harness/uta-unified-account/pull/72",
+          "display_title": "Reject funding query history at or after its fixed deadline"
+        },
+        "isError": false
+      }
+    }
+  }
+}
