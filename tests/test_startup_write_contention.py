@@ -1,10 +1,10 @@
-"""Deterministic real SQLite writer ordering, without synthetic busy errors."""
+"""Real SQLite writer ordering with an isolated positive-case lease clock."""
 import json
 import sqlite3
 from collections import deque
 from decimal import Decimal
 from pathlib import Path
-from threading import Event, current_thread
+from threading import Event, Lock, current_thread
 from time import monotonic, monotonic_ns, sleep
 import unittest
 from unittest.mock import patch
@@ -27,9 +27,32 @@ def describe_error(error):
     return result
 
 
+class ControlledLeaseClock:
+    """Test-only lease time, independent from real SQLite and scheduler delays."""
+
+    def __init__(self):
+        self._lock = Lock()
+        self._now = 1000000000
+
+    def __call__(self):
+        with self._lock:
+            return self._now
+
+    def advance(self, nanoseconds):
+        if type(nanoseconds) is not int or nanoseconds < 0:
+            raise ValueError("a nonnegative integer clock step is required")
+        with self._lock:
+            self._now += nanoseconds
+
+
 class StartupWriteContentionTests(unittest.TestCase):
     def setUp(self):
         self.fixture = fixture.OwnedStartupTests()
+        if self._testMethodName in {
+                "test_own_short_financial_writer_does_not_poison_live_startup_renewal",
+                "test_controlled_clock_exact_expiry_still_rolls_back"}:
+            self.lease_clock = ControlledLeaseClock()
+            self.fixture._fence_clock_ns = self.lease_clock
         if self._testMethodName == "test_uncoordinated_producer_writer_busy_is_still_technical_poison":
             # This negative tests external SQLite BUSY after healthy setup,
             # using the real production-default lease from FIRST acquisition.
@@ -111,8 +134,11 @@ class StartupWriteContentionTests(unittest.TestCase):
                     mark("construct_return")
                     initialization.check()
                     # A real owned financial BEGIN IMMEDIATE retains the writer
-                    # lock through COMMIT. The pause is >.4/12 busy wait, but
-                    # comfortably below the unchanged .4-second lease.
+                    # lock through COMMIT. Real contention lasts beyond the
+                    # unchanged .4/12 busy wait. Lease time is independently
+                    # controlled: scheduling/fsync delay cannot expire this
+                    # ordering test's positive-case lease.
+                    self.lease_clock.advance(100000000)
                     mark("writer_before")
                     with self.fixture.bound.transaction() as conn:
                         mark("writer_body_enter")
@@ -126,6 +152,7 @@ class StartupWriteContentionTests(unittest.TestCase):
                         sleep(.08)
                         mark("sleep_return")
                     held.clear()
+                    self.lease_clock.advance(100000000)
                     mark("writer_return_and_held_cleared")
                     mark("finish_before")
                     initialization.finish()
@@ -144,6 +171,28 @@ class StartupWriteContentionTests(unittest.TestCase):
         with self.fixture.database.read_transaction() as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM ledger_events").fetchone()[0], 0)
             self.assertGreaterEqual(conn.execute("SELECT COUNT(*) FROM writer_fence_events WHERE kind='renewed'").fetchone()[0], 2)
+
+    def test_controlled_clock_exact_expiry_still_rolls_back(self):
+        initialization = self.fixture.context()
+        initialization.__enter__()
+        try:
+            self.fixture.construct(initialization)
+            initialization.check()
+            with self.assertRaises(WriterFenceError) as expired:
+                with self.fixture.bound.transaction() as conn:
+                    conn.execute("INSERT INTO startup_fk_parent VALUES (12)")
+                    # Expiry equality remains a real guard failure. This changes
+                    # only the fixture's supplied clock, with no runtime hook.
+                    self.lease_clock.advance(400000000)
+            self.assertEqual(expired.exception.code, "lease_expired")
+            with self.assertRaises((StartupError, WriterFenceError)):
+                initialization.finish()
+            self.assertFalse(initialization._finished)
+        finally:
+            initialization._cleanup()
+        with self.fixture.database.read_transaction() as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM startup_fk_parent WHERE id=12").fetchone()[0], 0)
+        self.assertFalse(self.fixture.fence.status()["active"])
 
     def test_uncoordinated_producer_writer_busy_is_still_technical_poison(self):
         initialization = self.fixture.context()

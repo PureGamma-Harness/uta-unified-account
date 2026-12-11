@@ -31,11 +31,13 @@ class _CommitFaultDatabase(Database):
 
 class OwnedStartupTests(unittest.TestCase):
     _lease_seconds = .4  # Test-fixture parameter; production defaults are untouched.
+    _fence_clock_ns = None  # Optional test-only injected lease clock, from first acquisition.
 
     def setUp(self):
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.database = _CommitFaultDatabase(Path(self.tmp.name) / "authority.sqlite3")
+        self.database = _CommitFaultDatabase(Path(self.tmp.name) / "authority.sqlite3",
+                                            fence_clock_ns=self._fence_clock_ns)
         exchange = ExchangeService(self.database, {"USD": 2})
         CreditService(exchange)
         with self.database.transaction() as conn:
