@@ -1,0 +1,68 @@
+{
+  "execution_status": "NO_GO",
+  "network_execution": "NOT_RUN",
+  "parent_blocked_proposal_commit": "b033c7f9e6af86401f994d59dd2c4f9276fd9301",
+  "independent_blocked_review_commit": "3991fee549889a513ed9c80b21654fe4556f1a30",
+  "independent_review_cherry_pick": "c29a30c3",
+  "fixed_findings": [
+    "F1: known-length premature EOF must remain prefix GAP",
+    "F2: unknown transport/accounting anomaly poisons shared Budget before later target open/read"
+  ],
+  "offline_test_command": "python evidence/sources/official-20261211-v3-proposed/test_collector_v3.py",
+  "offline_tests_final": 25,
+  "offline_test_exit_code_final": 0,
+  "offline_test_logged_seconds_final": 0.029,
+  "offline_attempt1_tests": 25,
+  "offline_attempt1_exit_code": 1,
+  "offline_attempt1_failures": 3,
+  "offline_attempt1_reason": "LazyFile synthetic stream lacked flush; HTTPResponse cleanup raised AttributeError, masking expected outcomes; test fixture corrected, original failure log retained",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "v2_frozen_files_unchanged": true,
+  "same_eight_targets_and_limits": true,
+  "files": [
+    {
+      "path": "collector_v3.py",
+      "bytes": 15189,
+      "sha256": "c22bfdd60375c28b2906aaad5d0450424cd0ebc17d592d3736767bf81c238790"
+    },
+    {
+      "path": "test_collector_v3.py",
+      "bytes": 17502,
+      "sha256": "b5498abef72d2ceae8d069be841979bca1eb64c4c717ad1f7f9f4e8c814f9c78"
+    },
+    {
+      "path": "request-plan-proposed.json",
+      "bytes": 6174,
+      "sha256": "eb78b9c1263504ac74fcb47c71748e3aab0bd78fb7abb8bbf8ed0b6f31edff20"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3415,
+      "sha256": "f4c501b14f85f7906f374d884a77ef96971e41be9b107fc768484a01b22cb909"
+    },
+    {
+      "path": "offline-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "offline-tests.stderr.txt",
+      "bytes": 3610,
+      "sha256": "31860f44c485d03ebd1f608836aff8a41fb1ed38f65e7b43b62fbcf3f62a6dc0"
+    },
+    {
+      "path": "offline-tests-attempt1.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "offline-tests-attempt1.stderr.txt",
+      "bytes": 5667,
+      "sha256": "63ed0602ed0491113d4b03a529bbbebc85325399d0d720a97fded2393378f793"
+    }
+  ],
+  "hard_native_deadline_proven": false,
+  "os_wire_byte_cap_proven": false,
+  "financial_policy_changed": false,
+  "production_approved": false
+}

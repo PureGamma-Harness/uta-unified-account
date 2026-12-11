@@ -1,0 +1,120 @@
+{
+  "base_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "observations": [
+    {
+      "source_id": "BYBIT-WALLET-20261211",
+      "review_status": "OBSERVED_FIELD_NAMES_ONLY",
+      "summary": "正文分别列出 accountMMRate、totalEquity 与 totalWalletBalance；短摘录明确 totalEquity 的 USD 估值说明。不能从一个钱包字段重建总资产、全部债务、冻结或实际账户资格。",
+      "retrieved_at_utc": "2026-12-11T01:42:49.487795+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": {
+        "retrieved_at": "2026-11-14T14:48:46.440250+00:00",
+        "sha256": "031c2d6e304b70aa46dab7479c195ffcec6bdfe3342f8bfc0bcad6ab838fc61d"
+      },
+      "hash_comparison": "DIFFERENT_BYTES_DO_NOT_PROVE_RULE_CHANGE"
+    },
+    {
+      "source_id": "BYBIT-COLLATERAL-20261211",
+      "review_status": "OBSERVED_DEPRECATION_AND_SWITCH_ONLY",
+      "summary": "正文区分平台抵押资格与用户 collateralSwitch；collateralRatio 标注弃用并注明 2025-02-19 后不准确。实际阶梯、参数、币种资格及用户状态仍未知。",
+      "retrieved_at_utc": "2026-12-11T01:42:49.769696+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": {
+        "retrieved_at": "2026-11-14T14:48:46.721345+00:00",
+        "sha256": "f33ea87bf377b5e3e4a1e85194ce8f969782adfba36846d13a6d99a444f468e7"
+      },
+      "hash_comparison": "DIFFERENT_BYTES_DO_NOT_PROVE_RULE_CHANGE",
+      "supporting_excerpt": "collateralRatio string Deprecated field. Due to the new Tiered Collateral value logic, this field will no longer be accurate starting on February 19, 2025."
+    },
+    {
+      "source_id": "BYBIT-POSITION-20261211",
+      "review_status": "OBSERVED_MODE_CAVEAT_ONLY",
+      "summary": "正文对 portfolio margin 的 riskId 返回0给出特例。0不能在本地适配中解释为零风险、无MM或产品已获准；liqPrice 字段存在不证明外部清算触发与执行过程。",
+      "retrieved_at_utc": "2026-12-11T01:42:49.929800+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": null,
+      "hash_comparison": "NO_SAME_URL_PRIOR_RECORD"
+    },
+    {
+      "source_id": "BINANCE-PM-20261211",
+      "review_status": "PARTIAL_CAPTURE_GAP",
+      "summary": "2MiB上限内出现账户字段与 /papi/v1/account 文本，但响应未完整取得。记录的是前缀hash，不是全文版本hash；不能据此核验完整接口、公式或参数。",
+      "retrieved_at_utc": "2026-12-11T01:42:50.176530+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": {
+        "retrieved_at": "2026-11-14T14:48:47.311680+00:00",
+        "sha256": "dc4fbc05c721a159f2d660f51657e89dd72346da75e5486aa841dc98605e24f6"
+      },
+      "hash_comparison": "NOT_COMPARABLE_PARTIAL_CAPTURE"
+    },
+    {
+      "source_id": "BINANCE-PRO-20261211",
+      "review_status": "OBSERVED_SEPARATE_INTERFACE_NAMES_ONLY",
+      "summary": "完整目录分别列出 PM Pro /sapi/v1/portfolio/account 与 PM Pro SPAN /sapi/v2/portfolio/account，且后者限定SPAN用户。接口名称分开不证明其风险公式、单位、抵消或参数相同。",
+      "retrieved_at_utc": "2026-12-11T01:42:53.472123+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": {
+        "retrieved_at": "2026-11-14T14:48:49.726099+00:00",
+        "sha256": "9feea110a9431e26eb3dcb46e4dfbed23618dddcdf6469609154c016344abb7e"
+      },
+      "hash_comparison": "DIFFERENT_BYTES_DO_NOT_PROVE_RULE_CHANGE",
+      "supporting_excerpt": "Get Portfolio Margin Pro SPAN Account Info (For Portfolio Margin Pro SPAN users only) GET /sapi/v2/portfolio/account"
+    },
+    {
+      "source_id": "BINANCE-PRO-SPAN-20261211",
+      "review_status": "GENERIC_PAGE_GAP",
+      "summary": "专页重定向后返回HTTP200通用开发者页面，目标语义marker为空。不得用页面可达或目录链接代替专页契约核验；完整Pro目录的独立观察不能关闭此专页缺口。",
+      "retrieved_at_utc": "2026-12-11T01:42:55.833902+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": null,
+      "hash_comparison": "NO_SAME_URL_PRIOR_RECORD"
+    },
+    {
+      "source_id": "CME-SPAN-OVERVIEW-20261211",
+      "review_status": "OBSERVED_METHOD_CONCEPT_ONLY",
+      "summary": "完整概览说明SPAN以情景风险分析计算performance bond要求；它不能授予本系统清算所资格或提供可直接复刻的产品参数。",
+      "retrieved_at_utc": "2026-12-11T01:42:56.976295+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": null,
+      "hash_comparison": "NO_SAME_URL_PRIOR_RECORD"
+    },
+    {
+      "source_id": "CME-SPAN2-20261211",
+      "review_status": "OBSERVED_METHOD_COMPONENTS_ONLY",
+      "summary": "完整方法页可支持市场、流动性与集中度风险概念的追溯；未取得专有参数、完整适用产品表、校准资料或认证。",
+      "retrieved_at_utc": "2026-12-11T01:42:57.757958+00:00",
+      "official_effective_date": "UNDETERMINED",
+      "external_parameter_or_formula_equivalence": "UNDETERMINED",
+      "account_access_or_execution_validated": false,
+      "review_kind": "agent documentation inspection only; no human financial signoff",
+      "previous_same_url_observation": {
+        "retrieved_at": "2026-11-14T14:48:51.740439+00:00",
+        "sha256": "c3ee17a4da5b10b4cecb1088993a658f26ad916f0e36201c6554cc940e10fe75"
+      },
+      "hash_comparison": "DIFFERENT_BYTES_DO_NOT_PROVE_RULE_CHANGE"
+    }
+  ],
+  "policy_changed": false,
+  "production_approved": false
+}

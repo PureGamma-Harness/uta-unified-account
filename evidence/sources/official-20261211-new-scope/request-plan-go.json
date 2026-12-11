@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "base_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "execution_status": "GO",
+  "network_authorized": true,
+  "authorization_required": "root GO after independent static source and scope review; a new plan/scope, never overwrite this proposal or first attempt",
+  "purpose": "first-party document capture proposal only; no runtime, financial policy, signatures or production authority",
+  "superseded_attempt": "official-20261211 first attempt retained; whole-read budget UNDETERMINED because default redirect handler drained intermediate bodies",
+  "limits": {
+    "per_terminal_body_bytes": 2097152,
+    "total_application_body_read_bytes": 16777216,
+    "max_requests_including_redirects": 10,
+    "max_unique_urls": 10,
+    "max_redirects_per_target": 3,
+    "per_target_logical_deadline_seconds": 30.0,
+    "retry_count": 0
+  },
+  "byte_scope": "only bytes returned from explicit terminal HTTPResponse.read1(n); intermediate redirects close without reads; excludes socket/TLS/proxy/header/parser buffering and wire bytes",
+  "deadline_scope": "absolute monotonic logical target deadline includes all redirects/open/read/close; guard before and after blocking calls; cannot interrupt native call; socket timeout is per operation, not hard end-to-end wall time",
+  "hard_native_deadline_proven": false,
+  "os_wire_byte_cap_proven": false,
+  "network": {
+    "https_only": true,
+    "preserve_system_proxy": true,
+    "verify_tls": true,
+    "authorization_header": false,
+    "cookie_handler": false,
+    "customer_apis": false,
+    "redirect_query_allowed": false,
+    "exact_first_party_hosts": [
+      "bybit-exchange.github.io",
+      "developers.binance.com",
+      "www.cmegroup.com"
+    ],
+    "redirect_body_policy": "close without read; all default redirect methods replaced",
+    "customer_authorization_or_cookie_headers_added": false,
+    "proxy_values_inspected_or_logged": false
+  },
+  "new_private_directory_required": true,
+  "new_public_output_required": true,
+  "raw_html_and_fulltext_publication": false,
+  "public_text_policy": "short commentary and hashes only; no new excerpts in collector output; original per-site short excerpt totals remain frozen",
+  "sources": [
+    {
+      "source_id": "BYBIT-WALLET-20261211",
+      "source_family": "BYBIT-WALLET",
+      "url": "https://bybit-exchange.github.io/docs/v5/account/wallet-balance",
+      "markers": [
+        "totalEquity",
+        "totalWalletBalance",
+        "accountMMRate",
+        "portfolio margin"
+      ],
+      "intended_scope": "V5 unified-wallet fields and account-mode caveats"
+    },
+    {
+      "source_id": "BYBIT-COLLATERAL-20261211",
+      "source_family": "BYBIT-COLLATERAL",
+      "url": "https://bybit-exchange.github.io/docs/v5/account/collateral-info",
+      "markers": [
+        "collateralRatio",
+        "Tiered Collateral",
+        "collateralSwitch"
+      ],
+      "intended_scope": "V5 collateral eligibility and field deprecation; no actual tier parameter inference"
+    },
+    {
+      "source_id": "BYBIT-POSITION-20261211",
+      "source_family": "BYBIT-POSITION",
+      "url": "https://bybit-exchange.github.io/docs/v5/position",
+      "markers": [
+        "portfolio margin",
+        "liqPrice",
+        "riskId"
+      ],
+      "intended_scope": "V5 position response PM/liquidation field limitations; no execution-algorithm claim"
+    },
+    {
+      "source_id": "BINANCE-PM-20261211",
+      "source_family": "BINANCE-PM",
+      "url": "https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account",
+      "markers": [
+        "uniMMR",
+        "accountEquity",
+        "accountMaintMargin",
+        "/papi/v1/account"
+      ],
+      "intended_scope": "Portfolio Margin REST account fields and explicit documented units"
+    },
+    {
+      "source_id": "BINANCE-PRO-20261211",
+      "source_family": "BINANCE-PRO-SPAN",
+      "url": "https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/account",
+      "markers": [
+        "Portfolio Margin Pro Account Info",
+        "/sapi/v1/portfolio/account",
+        "accountEquity"
+      ],
+      "intended_scope": "Portfolio Margin Pro account namespace; no PM or SPAN equivalence inference"
+    },
+    {
+      "source_id": "BINANCE-PRO-SPAN-20261211",
+      "source_family": "BINANCE-PRO-SPAN",
+      "url": "https://developers.binance.com/docs/derivatives/portfolio-margin-pro/account/Get-Portfolio-Margin-Pro-SPAN-Account-Info",
+      "markers": [
+        "Portfolio Margin Pro SPAN Account Info",
+        "/sapi/v2/portfolio/account",
+        "accountEquity"
+      ],
+      "intended_scope": "Dedicated SPAN account documentation if actually returned; generic landing page is a gap"
+    },
+    {
+      "source_id": "CME-SPAN-OVERVIEW-20261211",
+      "source_family": "CME-SPAN2",
+      "url": "https://www.cmegroup.com/clearing/risk-management/span-overview.html",
+      "markers": [
+        "SPAN",
+        "margin",
+        "risk"
+      ],
+      "intended_scope": "Public SPAN framework overview; no clearing parameter license or certification"
+    },
+    {
+      "source_id": "CME-SPAN2-20261211",
+      "source_family": "CME-SPAN2",
+      "url": "https://www.cmegroup.com/clearing/risk-management/span-overview/span-2-methodology.html",
+      "markers": [
+        "concentration",
+        "liquidity",
+        "market risk"
+      ],
+      "intended_scope": "SPAN2 published method components; parameters remain UNDETERMINED"
+    }
+  ],
+  "previous_blocked_proposal_commit": "b033c7f9e6af86401f994d59dd2c4f9276fd9301",
+  "independent_blocked_review_commit": "3991fee549889a513ed9c80b21654fe4556f1a30",
+  "terminal_transport": "exact stdlib http.client.HTTPResponse; unknown transport aborts shared scope",
+  "body_complete_requirement": "EOF plus validated Content-Length state, stdlib completed chunk framing or close-delimited EOF; empty read alone insufficient",
+  "scope_fail_stop": "unknown transport/framing, read exception, invalid return type or read1 size contract anomaly poisons Budget; all later targets reject before open/read",
+  "root_authorization": {
+    "recorded_at_utc": "2026-12-11T02:26:07.697876+00:00",
+    "grantor": "root agent in this task, under persistent user authorization",
+    "scope_id": "official-20261211-new-scope",
+    "authorization_text": "Root已读33 CODE终报告与冻结proposal，批准NEW scope的一次普通第一手公开文档采集；reviewed collector_v3 bytes不变，同8固定URLs、10requests/unique、每页2MiB合计16MiB explicit returned-body、每target30s逻辑deadline/0retry；先commit新plan，唯一执行；不扩大网络、不重写旧记录，不merge/资金启用。",
+    "execution_count_authorized": 1,
+    "financial_or_production_permission": false
+  },
+  "pins": {
+    "source_commit": "33b54e2bac034c082de92629c94a9e9f61cffb9c",
+    "collector_sha256": "c22bfdd60375c28b2906aaad5d0450424cd0ebc17d592d3736767bf81c238790",
+    "proposal_sha256": "eb78b9c1263504ac74fcb47c71748e3aab0bd78fb7abb8bbf8ed0b6f31edff20",
+    "independent_code_review_commit": "b0747ead571d26ac931c7551e9ea4babacdc99b3",
+    "independent_code_review_cherry_pick": "6c754ffc010c8b2d41a4f2443f66155031d7906a",
+    "independent_code_outcome": "PASS_WITH_DECLARED_LIMITS"
+  },
+  "execution_paths": {
+    "private_scope": "/workspace/uta-official-rules-private-new-scope-20261211",
+    "collector_copy": "/workspace/uta-official-rules-private-new-scope-20261211/collector_v3.py",
+    "private_raw_dir": "/workspace/uta-official-rules-private-new-scope-20261211/raw",
+    "public_output": "/workspace/uta-official-rules-20261211/evidence/sources/official-20261211-new-scope/responses.json",
+    "private_stdout": "/workspace/uta-official-rules-private-new-scope-20261211/capture.stdout.jsonl",
+    "private_stderr": "/workspace/uta-official-rules-private-new-scope-20261211/capture.stderr.txt",
+    "receipt": "/workspace/uta-official-rules-20261211/evidence/sources/official-20261211-new-scope/run-result.json"
+  },
+  "execution_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/uta-official-rules-private-new-scope-20261211/collector_v3.py",
+    "--plan",
+    "/workspace/uta-official-rules-20261211/evidence/sources/official-20261211-new-scope/request-plan-go.json",
+    "--private-dir",
+    "/workspace/uta-official-rules-private-new-scope-20261211/raw",
+    "--public-output",
+    "/workspace/uta-official-rules-20261211/evidence/sources/official-20261211-new-scope/responses.json"
+  ]
+}

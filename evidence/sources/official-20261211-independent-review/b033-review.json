@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "review_type": "SAFE CODE: static local source and memory-only synthetic correctness review",
+  "reviewed_commit": "b033c7f9e6af86401f994d59dd2c4f9276fd9301",
+  "base_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "decision": "BLOCKED",
+  "new_network_scope_recommendation": "NO_GO until a separately frozen corrected candidate passes independent review",
+  "network_execution": "NOT_RUN",
+  "production_approved": false,
+  "financial_policy_changed": false,
+  "reviewed_named_paths": [
+    "evidence/sources/official-20261211-v2-proposed/collector_v2.py",
+    "evidence/sources/official-20261211-v2-proposed/test_collector_v2.py",
+    "evidence/sources/official-20261211-v2-proposed/request-plan-proposed.json",
+    "evidence/sources/official-20261211-v2-proposed/README.md",
+    "evidence/sources/official-20261211-v2-proposed/proposal-manifest.json",
+    "evidence/sources/official-20261211-v2-proposed/offline-tests.stdout.txt",
+    "evidence/sources/official-20261211-v2-proposed/offline-tests.stderr.txt",
+    "evidence/sources/official-20261211-review/stdlib-static-review.json",
+    "evidence/sources/official-20261211-review/first-attempt-freeze.json",
+    "evidence/sources/official-20261211-review/traceability-reviewed.csv",
+    "evidence/sources/official-20261211-review/traceability-reviewed.json",
+    "evidence/sources/official-20261211-review/test-id-static-verification.csv",
+    "evidence/sources/official-20261211-review/test-id-static-verification.json",
+    "evidence/sources/official-20261211-review/source-difference-review.csv",
+    "docs/official-rule-evidence-20261211.md"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking correctness",
+      "source": "evidence/sources/official-20261211-v2-proposed/collector_v2.py:176",
+      "problem": "b'' from HTTPResponse.read1 is treated as a complete body without verifying declared framing completion",
+      "observed": "A standard-library HTTPResponse over BytesIO with Content-Length 10 and body abc returns captured_bytes=3, remaining length=7, body_complete=true and no failure_kind",
+      "expected": "known-length premature EOF must remain an incomplete prefix GAP"
+    },
+    {
+      "id": "F2",
+      "severity": "blocking accounting correctness",
+      "source": "evidence/sources/official-20261211-v2-proposed/collector_v2.py:173",
+      "problem": "A read1 size-contract violation does not poison the shared Budget, so later targets still open and read",
+      "observed": "After one read1(65536) returns 65537 and is marked TRANSPORT_READ1_CONTRACT_VIOLATION, the next capture using the same Budget opens once and calls read1 twice",
+      "expected": "an accounting/transport-contract anomaly stops all later open/read calls for this scope"
+    }
+  ],
+  "validation": {
+    "author_suite": {
+      "tests": 19,
+      "result": "PASS",
+      "elapsed_seconds": 0.021
+    },
+    "independent_memory_checks": {
+      "cases": 3,
+      "blocking_mismatches": 2,
+      "unknown_read1_rejection": "PASS",
+      "artifact": "b033-memory-checks.json"
+    },
+    "metadata": {
+      "result": "PASS",
+      "original_public_files": 10,
+      "manifest_members": 6,
+      "traceability_rows": 10,
+      "git_object_test_ids": 18,
+      "financial_tests_executed": false,
+      "artifact": "b033-metadata-checks.json"
+    }
+  },
+  "accepted_static_facts": [
+    "All five redirect aliases directly return fp, and the build_opener subclass rule suppresses the default redirect handler",
+    "Manual redirect closure follows the inspected stdlib close path without a body drain",
+    "safe_url restricts scheme, host, port, path, query, fragment and userinfo; requests add no customer Authorization or Cookie",
+    "Default system proxy and TLS verification behavior is retained",
+    "Only explicit terminal read1 returns are counted; late returned bytes are counted before timeout rejection",
+    "Per-target absolute logical guards and cleanup checks are present; no native hard deadline or OS/wire byte cap is proved",
+    "NO_GO proposal refuses before opener/output creation",
+    "The proposal carries the same eight URLs as the frozen original plan"
+  ],
+  "retained_old_limits": {
+    "whole_attempt_body_budget": "UNDETERMINED",
+    "budget_acceptance": "BLOCKED",
+    "terminal_receipt_byte_sum": 3799636,
+    "private_objects_independently_read": false,
+    "complete_flags_reinterpreted": false,
+    "content_gaps": [
+      "BINANCE-PM truncated prefix",
+      "BINANCE-PRO-SPAN generic page"
+    ],
+    "external_parameters": "UNDETERMINED"
+  },
+  "review_scope_exclusions": [
+    "No HTTP/network execution",
+    "No old collector execution",
+    "No PID/proc/actor/SQL operations",
+    "No archive/source-capture identity proof",
+    "No financial-policy or external-behavior validation",
+    "No network GO granted by this review"
+  ]
+}
