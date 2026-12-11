@@ -1,0 +1,49 @@
+{
+  "scope": "official-20261211-new-scope independent local RAW and semantic review",
+  "reviewed_commit": "ba82d5b6afa84a15e0f4ee37dc69183573b395cb",
+  "network_execution": "NOT_RUN; no collector command is executed",
+  "local_file_read_limits": {
+    "max_explicit_file_bytes": 16777216,
+    "max_unique_named_files": 64,
+    "scope": "one audit-script invocation, exact allowlisted files; this is not the capture network budget or an OS-level read cap"
+  },
+  "public_directory": "evidence/sources/official-20261211-new-scope",
+  "public_files": [
+    "request-plan-go.json",
+    "responses.json",
+    "run-result.json",
+    "capture.stdout.jsonl",
+    "capture.stderr.txt",
+    "raw-object-manifest.json",
+    "assessment.json",
+    "semantic-review-draft.json",
+    "traceability.csv",
+    "traceability.json",
+    "README.md"
+  ],
+  "new_private_root": "/workspace/uta-official-rules-private-new-scope-20261211",
+  "new_private_allowlist": "exact 22 relative_private_path entries in frozen raw-object-manifest.json; regular files only, each size/hash/mode checked",
+  "old_private_allowlist_root": "/workspace/uta-official-rules-private-20261211/first-response",
+  "old_private_allowlist": [
+    "BYBIT-WALLET-20261211.visible-text.txt",
+    "BYBIT-COLLATERAL-20261211.visible-text.txt",
+    "BYBIT-POSITION-20261211.visible-text.txt",
+    "BINANCE-PM-20261211.visible-text.txt",
+    "BINANCE-PRO-20261211.visible-text.txt",
+    "BINANCE-PRO-SPAN-20261211.visible-text.txt",
+    "CME-SPAN-OVERVIEW-20261211.visible-text.txt",
+    "CME-SPAN2-20261211.visible-text.txt"
+  ],
+  "other_private_files": "excluded, including all original first raw .bin",
+  "publication": "hashes, counts, narrow paraphrases and short verification windows only; no raw HTML or extracted fulltext",
+  "semantic_initial_state": "UNREVIEWED until manual assessment of mechanical extraction and context",
+  "forbidden": [
+    "HTTP",
+    "server/socket",
+    "collector execution",
+    "old actors/PIDs/proc",
+    "SQL",
+    "financial tests",
+    "retry or GAP closure by new requests"
+  ]
+}

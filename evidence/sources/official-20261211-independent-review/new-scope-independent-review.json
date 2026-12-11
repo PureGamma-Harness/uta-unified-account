@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "review_kind": "SAFE independent RAW and semantic review; local exact-file reads only",
+  "reviewed_commit": "ba82d5b6afa84a15e0f4ee37dc69183573b395cb",
+  "go_plan_commit": "c45c8cd3d9abf887db28e8b840b7dbdd1fe75ac7",
+  "decision": "ACCEPT_NEW_SCOPE_EVIDENCE_WITH_TWO_CONTENT_GAPS_AND_DECLARED_LIMITS",
+  "network_execution_by_reviewer": "NOT_RUN",
+  "collector_reexecuted_by_reviewer": false,
+  "unresolved_raw_integrity_blockers": [],
+  "pins": {
+    "collector_sha256": "c22bfdd60375c28b2906aaad5d0450424cd0ebc17d592d3736767bf81c238790",
+    "plan_sha256": "9ae7091a8b9688a3b20831ba5e6b94d6cf5050e2cf2d5890ef10824db540c7ad",
+    "reviewed_source_commit": "33b54e2bac034c082de92629c94a9e9f61cffb9c",
+    "independent_code_review": "b0747ead571d26ac931c7551e9ea4babacdc99b3"
+  },
+  "raw_validation": {
+    "public_named_files": 11,
+    "new_private_manifest_members": 22,
+    "new_private_manifest_bytes": 3995795,
+    "all_size_hash_mode_matches": true,
+    "new_private_directory_modes": "root/raw 0700; all 22 regular files 0600",
+    "source_copy_hash_matches": true,
+    "private_public_admin_copies_equal": true,
+    "stdout_records_equal_to_receipts": true,
+    "same_eight_sources_and_limits_as_reviewed_proposal": true,
+    "derived_requests": 10,
+    "derived_unique_urls": 10,
+    "manual_redirect_records": 2,
+    "recorded_intermediate_body_read_bytes": 0,
+    "terminal_http_200_count": 8,
+    "recorded_complete_bodies": 7,
+    "total_returned_terminal_body_bytes": 3799638,
+    "per_terminal_body_limit_bytes": 2097152,
+    "total_returned_body_limit_bytes": 16777216,
+    "recorded_scope_poison": null,
+    "collector_exit_code": 1,
+    "recording_wrapper_exit_code": 0,
+    "recorded_execution_count": 1,
+    "recorded_retries": 0,
+    "outer_elapsed_seconds": 6.349279444,
+    "utc_window": [
+      "2026-12-11T02:26:33.784086+00:00",
+      "2026-12-11T02:26:40.133378+00:00"
+    ],
+    "per_target_absolute_utc_recorded": false,
+    "artifact": "new-scope-raw-checks.json"
+  },
+  "local_read_ledger": {
+    "audit_named_artifact_bytes": 4252267,
+    "audit_unique_named_files": 41,
+    "semantic_context_revisit_bytes": 20322,
+    "semantic_context_revisit_unique_new_files": 0,
+    "recorded_artifact_content_bytes_including_revisit": 4272589,
+    "max_planned_bytes": 16777216,
+    "max_planned_unique_files": 64,
+    "scope": "explicit named artifact-content reads in the audit script and three short visible-text context revisits; script/config/runtime/static-Git processing excluded from this ledger",
+    "old_private_reads": "eight exact allowlisted first visible-text files only; no first raw .bin or other old private objects"
+  },
+  "semantic_review": {
+    "initial_collector_records": "All eight remain immutable UNREVIEWED_MANUAL_CONTENT_REVIEW_REQUIRED",
+    "final_independent_limited_observations": 6,
+    "content_gaps": 2,
+    "manual_review_completed": true,
+    "independent_marker_checks": "HTMLParser text excluding script/style/noscript/template confirms target markers in raw body text for six limited records and the PM prefix; dedicated SPAN has none",
+    "extraction_equivalence": "No byte-for-byte reproduction of the author's visible-text extraction algorithm is claimed; independent parser has a broader text scope. Stored visible-file integrity and raw marker/context agreement were checked separately.",
+    "new_visible_equal_to_first_bytes": 8,
+    "semantic_records": [
+      {
+        "source_id": "BYBIT-WALLET-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 83321,
+        "body_complete": true,
+        "observation": "钱包权益、余额与MM rate分别命名；权益字段使用USD估值说明。",
+        "limits": "不能恢复完整资产/负债/冻结，不能认定账户资格或将外部比率直接映射本地E/MM。"
+      },
+      {
+        "source_id": "BYBIT-COLLATERAL-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 65416,
+        "body_complete": true,
+        "observation": "平台抵押资格与用户开关分开；collateralRatio弃用说明以2025-02-19为不再准确的日期。",
+        "limits": "真实阶梯、币种资格、用户状态和校准仍UNDETERMINED。"
+      },
+      {
+        "source_id": "BYBIT-POSITION-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 92922,
+        "body_complete": true,
+        "observation": "PM模式的riskId字段有返回0的文档特例。",
+        "limits": "不能解释为零风险/零MM，也不证明外部清算触发、次序或幂等行为。"
+      },
+      {
+        "source_id": "BINANCE-PM-20261211",
+        "state": "PARTIAL_CAPTURE_GAP",
+        "captured_bytes": 2097152,
+        "body_complete": false,
+        "observation": "前缀含PM账户目标字段与接口名。",
+        "limits": "宣告长度2259315B，大于已捕获2MiB；SHA仅标识前缀，完整接口契约仍GAP。"
+      },
+      {
+        "source_id": "BINANCE-PRO-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 1002238,
+        "body_complete": true,
+        "observation": "目录分别命名PM Pro v1与PM Pro SPAN v2账户接口，后者说明针对SPAN用户。",
+        "limits": "接口分别存在不能证明风险公式、单位、参数或抵消政策相同。"
+      },
+      {
+        "source_id": "BINANCE-PRO-SPAN-20261211",
+        "state": "GENERIC_OR_DYNAMIC_PAGE_GAP",
+        "captured_bytes": 87851,
+        "body_complete": true,
+        "observation": "专页请求发生第一方重定向，HTTP200返回通用页面且目标marker为空。",
+        "limits": "不构成专页契约；Pro目录的观察不能替代此缺口。"
+      },
+      {
+        "source_id": "CME-SPAN-OVERVIEW-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 185954,
+        "body_complete": true,
+        "observation": "公开方法页面以情景分析描述performance bond要求。",
+        "limits": "不提供本地可直接使用的产品参数、许可或认证。"
+      },
+      {
+        "source_id": "CME-SPAN2-20261211",
+        "state": "LIMITED_DOCUMENT_TEXT_OBSERVED",
+        "captured_bytes": 184784,
+        "body_complete": true,
+        "observation": "公开页面列出市场、流动性与集中度风险概念。",
+        "limits": "权重、抵消、产品适用、校准和认证仍UNDETERMINED。"
+      }
+    ],
+    "new_third_party_quotes_published": false
+  },
+  "traceability": {
+    "csv_json_equal_rows": 10,
+    "local_financial_policy_changed": false,
+    "external_ratios_units_parameters": "UNDETERMINED; no equivalence to local E/MM",
+    "local_numeric_and_zero_account_component_boundaries_preserved": true,
+    "test_ids": "Existing 18 baseline Git-object IDs remain static references; no financial tests run"
+  },
+  "history": {
+    "original_whole_attempt_body_budget": "UNDETERMINED",
+    "original_budget_acceptance": "BLOCKED",
+    "b033_candidate": "BLOCKED with F1/F2 preserved",
+    "original_v2_v3_and_boundary_directories_unchanged": true,
+    "old_budget_borrowed_for_new_scope": false,
+    "two_CME_raw_objects": "each one byte larger than original receipt metadata; new visible texts match original visible bytes; no rule-change inference"
+  },
+  "evidence_limits": {
+    "application_counter_only": true,
+    "all_wire_tls_proxy_parser_buffer_cap_proven": false,
+    "native_hard_deadline_proven": false,
+    "raw_body_snapshots_replay_headers_or_chunk_parser_state": false,
+    "per_read_call_lengths_separately_logged": false,
+    "framing_basis": "exact reviewed collector hash plus receipt path; five complete Content-Length bodies have raw size equal declared length; PM prefix is short of declared length; two complete chunked flags follow validated EOF code, not an independent wire replay",
+    "redirect_zero_basis": "recorded zero plus pinned reviewed manual-close code; no intermediate body object or packet capture",
+    "single_execution_basis": "frozen authorization, argv/admin receipts and exactly the named retained output set; no OS/PID/process-history inspection",
+    "hash_identity": "captured bytes only, no independent third-party timestamp or perpetual archive",
+    "additional_network_authorization": false,
+    "human_financial_signoff": false,
+    "financial_policy_changed": false,
+    "production_approved": false
+  },
+  "prohibited_actions_not_performed": [
+    "HTTP/network/server/socket execution",
+    "collector rerun",
+    "old raw body read",
+    "PID/proc/actor query or signal",
+    "SQL or financial tests",
+    "gap-filling requests",
+    "raw HTML/fulltext publication",
+    "push or merge"
+  ]
+}
