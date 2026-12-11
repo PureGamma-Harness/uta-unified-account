@@ -9,7 +9,7 @@ from __future__ import annotations
 import dataclasses
 from datetime import timedelta, timezone
 from decimal import Decimal
-from enum import Enum
+from enum import Enum, EnumMeta
 from fractions import Fraction
 from hashlib import sha256
 import importlib
@@ -21,7 +21,8 @@ import re
 import sqlite3
 import ssl
 import sys
-from types import CodeType, MappingProxyType
+from types import (BuiltinFunctionType, CodeType, FunctionType,
+                   GetSetDescriptorType, MappingProxyType, MemberDescriptorType)
 
 from . import __version__
 from .decision_audit import _code_value
@@ -88,6 +89,21 @@ def _static(value, *, depth=0):
         return {"bytes": value.hex()}
     if type(value) is CodeType:
         return {"code_type": _code_value(value)}
+    if type(value) in (staticmethod, classmethod):
+        return {"descriptor_type": type(value).__name__,
+                "function": _static(value.__func__, depth=depth + 1)}
+    if type(value) is property:
+        # Exact builtin descriptors expose stored accessors without invoking
+        # __get__. Their functions/code/defaults/closures remain fingerprinted.
+        return {"descriptor_type": "property",
+                "fget": _static(value.fget, depth=depth + 1),
+                "fset": _static(value.fset, depth=depth + 1),
+                "fdel": _static(value.fdel, depth=depth + 1),
+                "doc": _static(value.__doc__, depth=depth + 1)}
+    if type(value) in (GetSetDescriptorType, MemberDescriptorType):
+        return {"descriptor_type": type(value).__name__,
+                "owner": _static(value.__objclass__, depth=depth + 1),
+                "name": value.__name__}
     if type(value) is float:
         return {"float": value.hex()}
     if type(value) is complex:
@@ -110,7 +126,7 @@ def _static(value, *, depth=0):
         return {"dataclass": "MISSING"}
     if value is getattr(dataclasses, "_HAS_DEFAULT_FACTORY", None):
         return {"dataclass": "DEFAULT_FACTORY"}
-    if isinstance(value, Enum):
+    if issubclass(type(value), Enum):
         return {"enum": type(value).__module__ + "." + type(value).__qualname__,
                 "name": value.name, "value": _static(value.value, depth=depth + 1)}
     if type(value) is re.Pattern:
@@ -129,12 +145,26 @@ def _static(value, *, depth=0):
     from .scenario_margin import _Scenario
     if type(value) is _Scenario:
         return {"scenario": _static(vars(value), depth=depth + 1)}
-    if inspect.isclass(value):
-        return {"class": value.__module__ + "." + value.__qualname__}
-    if inspect.isbuiltin(value):
-        return {"builtin": (value.__module__ or "builtins") + "." + value.__qualname__}
-    if inspect.isfunction(value):
-        return {"function": value.__module__ + "." + value.__qualname__,
+    # Exact types avoid inspect/isinstance consulting an unknown object's
+    # __class__ hook. Unknown custom descriptors and metaclasses fail closed.
+    if type(value) in (type, EnumMeta):
+        module = type.__getattribute__(value, "__module__")
+        name = type.__getattribute__(value, "__qualname__")
+        if type(module) is not str or type(name) is not str:
+            raise CreditArtifactError("credit_artifact_unavailable", "invalid loaded class identity")
+        return {"class": module + "." + name}
+    if type(value) is BuiltinFunctionType:
+        module, name = value.__module__, value.__qualname__
+        if module is None:
+            module = "builtins"
+        if type(module) is not str or type(name) is not str:
+            raise CreditArtifactError("credit_artifact_unavailable", "invalid loaded builtin identity")
+        return {"builtin": module + "." + name}
+    if type(value) is FunctionType:
+        module, name = value.__module__, value.__qualname__
+        if type(module) is not str or type(name) is not str:
+            raise CreditArtifactError("credit_artifact_unavailable", "invalid loaded function identity")
+        return {"function": module + "." + name,
                 "code": _code_value(value.__code__),
                 "defaults": _static(value.__defaults__, depth=depth + 1),
                 "kwdefaults": _static(value.__kwdefaults__, depth=depth + 1),

@@ -6,6 +6,8 @@
 
 首个候选 `c97e74da` 已被[独审导入前扩展反例](matching-preimport-independent-finding.md)阻断：其导入时原生身份采样会误认事先替换的服务类方法，漏掉扩展新增订单；原 41 项通过不足以证明扩展兼容。首失败与该候选保留在祖先提交。当前修复改为定义时身份记录，新增 fresh interpreter 回归，结果与来源另见[修复证据](../evidence/matching-native-definition-fix-20261211/README.md)，须再次独审。
 
+第二候选 `1e41bd4f` 的选择回归通过独审，但[credit artifact 构建失败](matching-artifact-registry-independent-finding.md)构成另一阻断。其 47 项与 native 差分结果保留在该候选来源，不能替代 artifact 兼容性。后续 [descriptor 静态编码修复](../evidence/matching-artifact-definition-fix-20261211/README.md)单独增加 credit 回归，不隐藏身份记录或扩大 decision 的 loaded-code 范围。
+
 ## 选择与扩展边界
 
 原生路径在已经取得 `BEGIN IMMEDIATE` 写锁后读取一次盘口，使用 Fraction 价格和权威 rowid 排序，双侧 deque 仅存身份及不可变字段。每次候选通过复合主键重读。终态/零剩余量直接出队；rowid、账户、订单、symbol、原数量、限价、reduce-only、created_at 改变、候选消失或剩余量增加/反向时 fail closed。没有 SQLite 浮点、REAL、NUMERIC 排价，也没有跨事务盘口缓存。
@@ -33,9 +35,13 @@ python -m unittest discover -s tests -p 'test_reconciliation.py' -v
 
 ## 部署兼容与回滚
 
-当前源代码相对于公开基线改变四个运行时文件：`uta/matching.py`、`uta/service.py`、`uta/storage.py`、`uta/decision_audit.py`。后三个模块增加定义时身份记录，避免 matching 首次导入前扩展被采为原生。运行时 inventory 仍为 `uta/` 的 67 个受跟踪文件（66 个 Python 文件及 dashboard），没有增删运行时文件。新 inventory 必须记录四个新 hash，并重新核验整个当前 source tree；旧候选的“仅 matching 一个文件改变”只属于旧证据，不能套用当前修复。
+当前源代码相对于公开基线改变五个运行时文件：`uta/matching.py`、`uta/service.py`、`uta/storage.py`、`uta/decision_audit.py` 和 `uta/credit_artifact.py`。三个定义模块增加原始身份记录，credit artifact 增加这些 raw descriptor 的静态表示，避免 matching 首次导入前扩展被采为原生，也避免身份根使 artifact 不可构建。运行时 inventory 仍为 `uta/` 的 67 个受跟踪文件（66 个 Python 文件及 dashboard），没有增删运行时文件。新 inventory 必须记录五个新 hash，并重新核验整个当前 source tree；旧候选的一文件/四文件 inventory 只属于各自旧证据。
 
 service/storage/decision_audit 的源摘要参与审计 engine/artifact 与 authority 绑定。虽然没有数据/schema 迁移，也不能据此自动复用旧 financial capability、seal 或历史 engine 身份；新 source 必须独立审查并按既有交接规则重新核验，历史记录继续绑定其原始 artifact。当前修复不自动采用、重封或部署旧 authority。
+
+credit identity 的静态内容契约新增精确 builtin property、staticmethod、classmethod、getset/member descriptor 表示；访问器的函数/code/defaults/closure 参与 hash，未知类型或循环仍有界拒绝，不执行 getter 或自定义钩子。原生身份记录及 imported aliases 继续属于 loaded financial constants，没有重命名或加入 live exclusions。外层 retained JSON format 1 未改，旧 manifest 可按原格式读回，但新 source/loaded identity 产生新 artifact，不能作为 current engine 或金融权限自动采用旧记录。
+
+decision artifact 仍保存全部 66 个 Python 源码摘要，但其 loaded-engine 仅原有九个 risk/replay 模块；这不是 matching 的完整 loaded-code 认证。credit 的既有固定模块范围包含 matching，纳入新 helper 与常量。此修复不扩大 decision 范围或任何 financial permission。
 
 API、CLI、数据库 schema、事件类型、journal 格式、撮合回执和版本号均未改变。已配置 Cross 或使用扩展回调的部署保持 scan 行为，因此不应把原生选择查询的减少外推到该部署。此作者提交没有部署、启动 actor 或更改真实 venue 连接，也没有查询/操作旧受保护 actor 或 H1 authority 数据库。
 

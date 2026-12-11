@@ -1,5 +1,7 @@
 # 撮合原生身份定义时修复
 
+此目录保留 `1e41bd4f` 的历史作者验证。该候选后来因 [credit artifact 无法构建](../../docs/matching-artifact-registry-independent-finding.md)被第二次阻断；选择回归的通过不覆盖该集成失败。后续 [artifact 修复证据](../matching-artifact-definition-fix-20261211/README.md)单独记录第五个运行时文件与新静态回归，原 JSON 不修改。
+
 旧候选 `c97e74dae74c81e4ab841be34a7a1fec26860e85` 因[独审反例](../../docs/matching-preimport-independent-finding.md)阻断，反例与首结果保留在祖先 `2b82bc3eae905733fbbfe669a6caf35e2d5fe056`。旧 41 项通过没有覆盖首次导入前类扩展，不代表该问题已闭合。
 
 修复在 service、storage、decision_audit 各模块完成类定义时记录原始类对象与完整 namespace/raw descriptors。matching 验证原始键与 descriptor 身份，不再把后来可变的类现态采成原生；比较过程中不执行 property getter。修改、添加或删除类属性、实例覆盖及子类会回退扫描。clock code 从保存的原始构造器取得，导入前非 function callable 构造器替换不会导致 matching 导入期读取不存在的 `__code__`。
