@@ -120,3 +120,17 @@ methods/helpers and six SQL/budget/bucket constants are included in loaded code
 identity, and the complete artifact binds all 66 deployed Python sources. New
 source changes artifact identity while preserving its serialization format;
 this is why the compatibility run creates a fresh synthetic authority.
+
+## 交叉审查后的发布
+
+实现源码 `8c2883ebe318b9e5aba78e9b0939fbd9e70810bb` 与元数据
+`584a7f7c` 已完成另一组审查，报告 `716607e9`。作者首轮分别在 Python3.12
+和3.13通过20项 health 测试，另有57项兼容/正常启动测试；独立组的20项
+原测试及8项额外边界也全部通过。这些数字分别表示不同运行范围，不合并为
+独立用例总数。完整命令、环境、首次记录和未验证项见
+[独立报告](ops-queue-health-independent-review.md)。
+
+后续仅合入审查及本节说明，代码和测试字节保持已测源码。首次远端 CI
+结果单独记录；最近的仓库 CI 已因账户账单锁定未能启动，不能借用本地
+测试填补远端证据。发布仍为工程 Draft，不启用客户 HTTP、金融能力或产品，
+不宣称生产、复制恢复或容量验收。
