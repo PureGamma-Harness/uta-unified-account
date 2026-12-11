@@ -1,0 +1,18 @@
+# Independent SAFE CODE review — b033 BLOCKED
+
+Candidate `b033c7f9e6af86401f994d59dd2c4f9276fd9301` is **BLOCKED** for a fresh network scope. This review used local source, Git objects, the author's 19 passing offline tests, and independent memory-only fixtures. No HTTP, server, socket, old collector, PID/proc, actor, SQL or financial test was executed. A corrected candidate requires a new frozen commit; this failure history remains intact.
+
+Two independent fixtures expose material correctness gaps:
+
+| Finding | Trigger and observed result | Required behavior |
+| --- | --- | --- |
+| F1, `collector_v2.py:176` | A real stdlib `HTTPResponse` over `BytesIO` advertises `Content-Length: 10` but contains `abc`. `read1` reaches premature EOF with `length=7`; the collector marks the 3-byte prefix `body_complete=true` with no failure. | Verify known framing completion before declaring a full terminal body. Preserve a truncated prefix and GAP. |
+| F2, `collector_v2.py:173` | A lazy fake returns 65,537 bytes to `read1(65536)`. The current record fails, but a later target sharing its `Budget` still opens once, reads twice and completes. | Poison or stop the shared accounting scope after a transport/counting anomaly, preventing later open/read calls. |
+
+[Observed fixture results](../evidence/sources/official-20261211-independent-review/b033-memory-checks.json) retain the exact mismatches. [Machine-readable review](../evidence/sources/official-20261211-independent-review/b033-review.json) identifies the reviewed named paths and scope. The independently run author suite passes 19 tests in 0.021s; it does not cover either failing fixture. Unknown/missing `read1` correctly rejects without an unbounded-read fallback.
+
+The redirect replacement is structurally sound on the inspected stdlib: all 301/302/303/307/308 aliases return the response directly, `build_opener` suppresses its default redirect handler for the subclass, and manual closure invokes the inspected close path without draining intermediate bodies. `safe_url` restricts HTTPS to the three first-party documentation hosts and allowed paths, rejecting userinfo, unexpected ports, query, fragment and encoded path traversal. Explicit request headers add no customer Authorization or Cookie; default proxy and TLS verification behavior remains. The NO_GO proposal refuses before creating an opener or output paths.
+
+The application counter only measures explicit terminal `read1` return bytes. The target deadline is an absolute monotonic logical guard across redirect/open/read/close; an expired pre-close guard still permits cleanup and records failure. These facts provide neither a native hard deadline nor an OS/TLS/parser/wire byte cap. A new run would still need root's separately frozen authorization and fresh outputs; this review grants no execution GO.
+
+[Static metadata checks](../evidence/sources/official-20261211-independent-review/b033-metadata-checks.json) verify all 10 original public files against the freeze, six proposed manifest members, the same eight target URLs, 10 equal CSV/JSON traceability rows, and 18 test IDs/lines in baseline Git objects. Those test IDs were located, not executed. The old receipt terminal sum is 3,799,636 bytes; private raw objects were not independently read here, and legacy receipt completeness flags are not reinterpreted. Original whole-attempt read budget remains UNDETERMINED/BLOCKED, with Binance PM truncated-prefix and dedicated SPAN generic-page content gaps retained. Hashes identify captured bytes, and the tables keep external ratios/units, local numeric policy and zero-account component policies separate. No exchange behavior, rule change, financial parameter, signature or production approval is established.

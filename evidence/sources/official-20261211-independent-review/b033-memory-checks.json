@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "case": "premature_eof_with_content_length",
+      "network_execution": "NOT_RUN",
+      "fixture": "stdlib HTTPResponse over BytesIO; advertised Content-Length 10, available body 3",
+      "captured_bytes": 3,
+      "captured_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "remaining_declared_body_bytes": 7,
+      "actual_body_complete": true,
+      "expected_body_complete": false,
+      "failure_kind": null,
+      "body_hash_scope_correct": false
+    },
+    {
+      "case": "accounting_anomaly_fail_stop",
+      "network_execution": "NOT_RUN",
+      "first_failure_kind": "TRANSPORT_READ1_CONTRACT_VIOLATION",
+      "first_returned_bytes": 65537,
+      "first_requested_bytes": [
+        65536
+      ],
+      "second_open_calls": 1,
+      "second_read1_calls": [
+        65536,
+        65536
+      ],
+      "expected_second_open_calls": 0,
+      "expected_second_read1_calls": [],
+      "second_body_complete": true
+    },
+    {
+      "case": "unknown_read1_fails_without_read_fallback",
+      "network_execution": "NOT_RUN",
+      "failure_kind": "BOUNDED_READ1_UNAVAILABLE",
+      "captured_bytes": 0,
+      "closed": true,
+      "body_complete": false
+    }
+  ]
+}

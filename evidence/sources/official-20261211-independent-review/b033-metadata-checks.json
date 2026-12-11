@@ -1,0 +1,223 @@
+{
+  "reviewed_commit": "b033c7f9e6af86401f994d59dd2c4f9276fd9301",
+  "network_execution": "NOT_RUN",
+  "original_public_files": [
+    {
+      "path": "evidence/sources/official-20261211/README.md",
+      "bytes": 3629,
+      "sha256": "77c9973d5d06c86f4e726585fe99a3dfa1910970d23b89881873aa66a22b3320",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/assessment.json",
+      "bytes": 7211,
+      "sha256": "dffd3e24de5bc1e68fa9bcc57a26ef74dc2bf9c9d514ec39ef8e3bc61eebedfd",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/capture.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/capture.stdout.jsonl",
+      "bytes": 2234,
+      "sha256": "487e16254885727067d2615e5b35a84c22b2a670c0f66caaf882cdc6a17de7bb",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/collector.py.txt",
+      "bytes": 8614,
+      "sha256": "1f6bbe52faa9fc00d5cc272a52ab360a1300017a21a64312fb3b604f633a4a29",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/request-plan.json",
+      "bytes": 4027,
+      "sha256": "1662f0f25e327ebbeb6f8077b6db6f935d4f05fd628fbd8c20dccdb043ef887e",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/responses.json",
+      "bytes": 14896,
+      "sha256": "7e2089ac47252884dc79cd89921e3e8623a5748c472f24c39fd8bea941e1668e",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/run-result.json",
+      "bytes": 1393,
+      "sha256": "67971283f0e07a9961c28331f1b2bf3575f62cc6183932e9c85c2a6d735db22c",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/traceability.csv",
+      "bytes": 9223,
+      "sha256": "16263e59a3e8f69d431c6db98a54d6339f24e5d0df916c02c4fc0e19c2cd7771",
+      "matches_freeze": true
+    },
+    {
+      "path": "evidence/sources/official-20261211/traceability.json",
+      "bytes": 13545,
+      "sha256": "4390008e74baf0399d7c73824906bd0f73d68db8c43d1584743543513a8edfee",
+      "matches_freeze": true
+    }
+  ],
+  "proposed_manifest_checks": [
+    {
+      "path": "collector_v2.py",
+      "bytes": 11689,
+      "sha256": "7c08aaa34f34559164cf5d32f81656d534465463fe3382685232407695564d06",
+      "matches_manifest": true
+    },
+    {
+      "path": "test_collector_v2.py",
+      "bytes": 12372,
+      "sha256": "2b65ddc8c13ae094c4be89c85bb6f796ffe3a7ddb39bf3d86d56c8129a734ac4",
+      "matches_manifest": true
+    },
+    {
+      "path": "request-plan-proposed.json",
+      "bytes": 5569,
+      "sha256": "d3f86c7f09066759b21a055ba483787c5e2beef5f0f96199b13d873e94ee32c8",
+      "matches_manifest": true
+    },
+    {
+      "path": "offline-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    },
+    {
+      "path": "offline-tests.stderr.txt",
+      "bytes": 2724,
+      "sha256": "1fc011fac92b8af362c5ea0680e2e435bde0036206e0caa5e42f1b3ecedce551",
+      "matches_manifest": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2847,
+      "sha256": "1eeee4a73660ccec899b82dd47f4a19f52ceb72605b9a17bf081f557c93898d1",
+      "matches_manifest": true
+    }
+  ],
+  "same_eight_target_urls": true,
+  "old_receipt_record_count": 8,
+  "old_receipt_terminal_byte_sum": 3799636,
+  "private_objects_independently_read": false,
+  "old_receipt_complete_flags_not_reinterpreted": true,
+  "traceability_csv_json_equal_rows": 10,
+  "old_budget_and_two_content_gaps_retained": true,
+  "test_id_checks": [
+    {
+      "test_id": "tests/test_credit.py::CreditTests.test_funded_borrow_preserves_gross_assets_and_debt_haircut",
+      "source_blob_id": "844b5aabc3f7a14550658fd5ac74b856b0279bcf",
+      "method_line": 53,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_credit.py::CreditTests.test_interest_has_no_invented_rate_clock_or_implicit_compounding",
+      "source_blob_id": "844b5aabc3f7a14550658fd5ac74b856b0279bcf",
+      "method_line": 179,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_credit.py::CreditTests.test_separate_interest_and_repayment_order_have_reconcilable_cashflows",
+      "source_blob_id": "844b5aabc3f7a14550658fd5ac74b856b0279bcf",
+      "method_line": 65,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_cross_margin.py::PortfolioTests.test_assets_and_liabilities_are_never_netted_before_haircut",
+      "source_blob_id": "127e3b5a319a4170e325c6e133a82be6d72b8c41",
+      "method_line": 55,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_cross_margin.py::PortfolioTests.test_hand_computed_tiers_gross_loans_interest_freeze_and_multiplier",
+      "source_blob_id": "127e3b5a319a4170e325c6e133a82be6d72b8c41",
+      "method_line": 35,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_cross_margin.py::PortfolioTests.test_maintenance_equality_is_unsafe_even_with_zero_mm",
+      "source_blob_id": "127e3b5a319a4170e325c6e133a82be6d72b8c41",
+      "method_line": 70,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_cross_margin.py::PortfolioTests.test_stress_reference_has_no_spot_perpetual_offsets_and_cannot_activate_pm",
+      "source_blob_id": "127e3b5a319a4170e325c6e133a82be6d72b8c41",
+      "method_line": 109,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_cross_margin.py::PortfolioTests.test_unsupported_modes_products_prices_and_bad_rules_fail_closed",
+      "source_blob_id": "127e3b5a319a4170e325c6e133a82be6d72b8c41",
+      "method_line": 93,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_durable_liquidation.py::DurableLiquidationTests.test_fresh_after_ack_is_enforced_across_restart",
+      "source_blob_id": "72fa38b802e22e488646277f581fe165f2c1399c",
+      "method_line": 63,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_durable_liquidation.py::DurableLiquidationTests.test_pending_action_and_history_survive_restart",
+      "source_blob_id": "72fa38b802e22e488646277f581fe165f2c1399c",
+      "method_line": 47,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_numeric_contract_reference.py::NumericContractReferenceTests.test_18_place_credit_and_8_place_deposit_are_distinct_existing_contracts",
+      "source_blob_id": "693a64dcddf00c75e1f50a2d38d4001c2f9ccd60",
+      "method_line": 94,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_numeric_contract_reference.py::NumericContractReferenceTests.test_cumulative_fee_partition_keeps_one_cent_not_three",
+      "source_blob_id": "693a64dcddf00c75e1f50a2d38d4001c2f9ccd60",
+      "method_line": 142,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_numeric_contract_reference.py::NumericContractReferenceTests.test_display_ratio_can_equal_one_while_exact_amounts_are_above_mm",
+      "source_blob_id": "693a64dcddf00c75e1f50a2d38d4001c2f9ccd60",
+      "method_line": 187,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_numeric_contract_reference.py::NumericContractReferenceTests.test_settlement_floor_and_fee_ceiling_ignore_caller_context",
+      "source_blob_id": "693a64dcddf00c75e1f50a2d38d4001c2f9ccd60",
+      "method_line": 124,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_service_supervisor.py::ServiceSupervisorTests.test_distress_cancels_and_queues_once_across_restarts",
+      "source_blob_id": "12212c0239df6c6d3ef20824eac93413ef78f3ac",
+      "method_line": 42,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_service_supervisor.py::ServiceSupervisorTests.test_flat_zero_account_is_normal_and_flat_negative_equity_is_bankrupt",
+      "source_blob_id": "12212c0239df6c6d3ef20824eac93413ef78f3ac",
+      "method_line": 110,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_service_supervisor.py::ServiceSupervisorTests.test_partial_fill_replans_remaining_position_and_market_version",
+      "source_blob_id": "12212c0239df6c6d3ef20824eac93413ef78f3ac",
+      "method_line": 70,
+      "executed": false
+    },
+    {
+      "test_id": "tests/test_service_supervisor.py::ServiceSupervisorTests.test_recovery_uses_hysteresis_and_cancels_pending_local_plan",
+      "source_blob_id": "12212c0239df6c6d3ef20824eac93413ef78f3ac",
+      "method_line": 85,
+      "executed": false
+    }
+  ],
+  "financial_tests_executed": false,
+  "result": "PASS"
+}
