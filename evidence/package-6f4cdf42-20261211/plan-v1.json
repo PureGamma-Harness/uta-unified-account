@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-11T01:39:22.618230+00:00",
+  "source_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "source_tree": "22b58637d3a8e95fc1035082bbd14c8c894ec3ca",
+  "source_worktree": "/workspace/uta-package-6f4cdf42-20261211",
+  "namespace": "/workspace/package-6f4cdf42-20261211",
+  "task_user": {
+    "uid": 1000,
+    "gid": 1000,
+    "root": false
+  },
+  "bounds": {
+    "wall_seconds_per_command": 120,
+    "active_seconds_total": 600,
+    "retained_logical_bytes": 134217728,
+    "retained_logical_files": 512
+  },
+  "preflight": {
+    "tracked_files": 8122,
+    "tracked_bytes": 230759769,
+    "runtime_bytes": 1495609,
+    "build_dependencies_existing": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "standard_sdist_temporary_stage_exceeds_retained_output_bound": true,
+    "budget_interpretation": "Await root clarification of whether standard temporary source staging/tooling and archive members are excluded from retained logical outputs."
+  },
+  "commands": [
+    {
+      "phase": "build-env",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        "--system-site-packages",
+        "/workspace/package-6f4cdf42-20261211/tooling/build-env"
+      ],
+      "cwd": "/workspace/package-6f4cdf42-20261211/outside",
+      "dependency_policy": "Read existing compatible build deps. No system modification; any necessary install is only this user-owned buildenv via normal pip CLI with configured mirror/proxy/TLS."
+    },
+    {
+      "phase": "wheel",
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/build-env/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        ".",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "/workspace/package-6f4cdf42-20261211/output/dist"
+      ],
+      "cwd": "/workspace/uta-package-6f4cdf42-20261211"
+    },
+    {
+      "phase": "sdist",
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/build-env/bin/python",
+        "-c",
+        "import setuptools.build_meta as backend; print(backend.build_sdist('/workspace/package-6f4cdf42-20261211/output/dist'))"
+      ],
+      "cwd": "/workspace/uta-package-6f4cdf42-20261211"
+    },
+    {
+      "phase": "verify-archives",
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/build-env/bin/python",
+        "/workspace/uta-package-6f4cdf42-20261211/tools/verify_release_archives.py",
+        "--source",
+        "/workspace/uta-package-6f4cdf42-20261211",
+        "--commit",
+        "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+        "--wheel",
+        "<single newly built wheel>",
+        "--sdist",
+        "<single newly built sdist>",
+        "--output",
+        "/workspace/package-6f4cdf42-20261211/output/artifact-manifest.json"
+      ],
+      "cwd": "/workspace/package-6f4cdf42-20261211/outside"
+    },
+    {
+      "phase": "install-env",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env"
+      ],
+      "cwd": "/workspace/package-6f4cdf42-20261211/outside"
+    },
+    {
+      "phase": "install-wheel",
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "--no-deps",
+        "<exact newly built wheel>"
+      ],
+      "cwd": "/workspace/package-6f4cdf42-20261211/outside"
+    },
+    {
+      "phase": "installed-acceptance",
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/python",
+        "-I",
+        "/workspace/uta-package-6f4cdf42-20261211/tools/validate_installed_release.py",
+        "--source",
+        "/workspace/uta-package-6f4cdf42-20261211",
+        "--artifact-manifest",
+        "/workspace/package-6f4cdf42-20261211/output/artifact-manifest.json",
+        "--output",
+        "/workspace/package-6f4cdf42-20261211/output/installed-validation"
+      ],
+      "cwd": "/workspace/package-6f4cdf42-20261211/outside",
+      "environment": "inherit proxy/CA/TLS; remove PYTHONPATH only; no credential values recorded",
+      "expected_scope": "Existing 8 tests plus 8 real CLI commands; fresh test-owned DBs/process handles only."
+    }
+  ],
+  "source_read_hashes": {
+    ".github/workflows/ci.yml": "aec9acb103184c984cda33d17c6dd1641db1f652131cb9aa13857b5397347edc",
+    "pyproject.toml": "fbfbaebcb92f4fa4fbe37cd0c53965437ba559072eab1745ce58e916ebb0315c",
+    "MANIFEST.in": "5481cbc4ef214bd62f5dbf32e3de24eecbcf083512762988da27c7ef3f7fe909",
+    "tools/verify_release_archives.py": "5e45cd110df625db900435336d4e906f3ab6ccfc10ff362d1c7034de67afbfbc",
+    "tools/validate_installed_release.py": "4bd057848f445d6750c83527020f7d49e8a6645aa7584781a7fb1d03d9eeda0c",
+    "tests/test_durable_cli.py": "401638704e0b0c0d0ba7bd3b1e116b1db266eb16c31f880518021b04a242bf3f"
+  },
+  "standard_verifier_scope": "Compares all tracked sdist members, reads pinned legacy fixture bytes/provenance and opens one nested tar only for LICENSE listing; no nested profile execution.",
+  "recording": "First stdout/stderr/exit, safe Python/SQLite/build dependency versions, artifact SHA, sourceclean before/after. Pip/network logs stay private; public evidence gets only vetted metadata and safe standard reports.",
+  "cleanup": "Only fresh process/session handles created by this scope, never old PID lookup/signaling. Keep owned venv/artifacts for review unless a fresh process needs cleanup.",
+  "additional_funding_installed_tests": "PLAN_ONLY; no additional harness or tests assembled/executed yet.",
+  "production_approved": false
+}

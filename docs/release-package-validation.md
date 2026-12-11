@@ -1,6 +1,15 @@
 # Independent release package validation
 
-The current frozen candidate `763202df9cb3ce089721e5281371aff3eab58089` passes a
+The frozen source `6f4cdf42efc9cc8cb3593a6c11742599c62a84df` has a new local
+Python 3.12 package receipt: seven archive checks, an isolated installed
+8-test/8-CLI exercise, and a separately authorized installed 117-test pure
+funding exercise with its actual complete 1024-case marker. The
+[6f4cdf42 report](release-package-6f4cdf42-20261211.md) records exact artifacts,
+nonhermetic build dependencies, logical resource limits, retained-byte recovery,
+and deployment/rollback procedure limits. No binaries or production deployment
+are published by this documentation change; `production_approved` remains false.
+
+The earlier frozen candidate `763202df9cb3ce089721e5281371aff3eab58089` passes a
 new complete package exercise. Its sdist contains all **1475 tracked files**
 with exact bytes, including the original historical CI ZIP. Both archives have
 the dynamic **49 Python files plus dashboard**, with runtime tree SHA-256
