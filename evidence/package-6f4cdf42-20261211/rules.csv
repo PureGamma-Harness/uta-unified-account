@@ -1,0 +1,13 @@
+rule_id,scope,requirement,evidence,result,limit
+PKG-LOCAL-001,LOCAL_ENGINEERING,Bind artifacts to exact source commit and runtime bytes,artifact-manifest.json,PASS,Source 6f4cdf42 only; documentation descendants do not rebuild it
+PKG-LOCAL-002,LOCAL_ENGINEERING,Retain exact binary size and SHA-256,retained-byte-audit.json,PASS,Binaries local only; no registry publication
+PKG-LOCAL-003,LOCAL_ENGINEERING,Record actual build dependencies and environment isolation,build-dependency-versions.json,PASS,Build nonhermetic; actual pip25.0.1; install venv isolated
+PKG-LOCAL-004,LOCAL_ENGINEERING,Require exact tracked source membership in sdist,artifact-manifest.json,PASS,8122 tracked files exact; 8129 regular tar entries
+PKG-LOCAL-005,LOCAL_ENGINEERING,Run installed ordinary smoke with module paths outside source checkout,installed-report.json,PASS,8 tests and 8 CLI only; Python3.12.14
+PKG-LOCAL-006,LOCAL_ENGINEERING,Pin additional test/helper/JSON inputs without copying uta source,funding-addon-inputs.json,PASS,15 regular inputs321566bytes
+PKG-LOCAL-007,LOCAL_ENGINEERING,Keep installed additional test result distinct from identity-only checks,installed-funding-result.json,PASS,117 methods; pre/post identity each0functionaltests
+PKG-LOCAL-008,LOCAL_ENGINEERING,Preserve actual finite full-field marker and complete stream hashes,raw/installed-funding-tests.stdout.txt,PASS,1024 unique declared cases; no broader financial qualification
+PKG-LOCAL-009,LOCAL_ENGINEERING,Preserve first plans and outputs without pip or credential publication,copy-receipts.json,PASS,Raw pip/build logs private; hashes public
+PKG-LOCAL-010,LOCAL_ENGINEERING,State logical phase observations without claiming OS quota or peak proof,phase-summary.json,PASS,Before/after observations only; native peak unknown
+PKG-LOCAL-011,LOCAL_ENGINEERING,Retain previous environment and reviewed data recovery procedure before stateful cutover,../../docs/release-package-6f4cdf42-20261211.md,PROCEDURE_ONLY,No deployment or rollback executed; no database reversibility claim
+PKG-LOCAL-012,LOCAL_ENGINEERING,Require separate production and financial acceptance authority,installed-funding-result.json,NOT_GRANTED,production_approved=false; no human financial sign-off

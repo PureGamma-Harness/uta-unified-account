@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-11T01:49:26.897029+00:00",
+  "scope": "Additional authorized installed-wheel pure funding tests, separate from standard 8",
+  "source_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "runtime_tree_sha256": "6586867dfce973df7340df3d5a9ab93e8149014a3bfe7994b77398b85b064b2c",
+  "proposal_sha256": "1f40f3dbce75c61add23e3e6800fd5f483f096d780ace6b52a2d79712c549581",
+  "tests": {
+    "run": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 4.922
+  },
+  "all_expected_method_ids_plain_ok": true,
+  "observed_method_ids": [
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_collection_support_limits_do_not_accept_malformed_inputs",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_default_deadline_and_attempt_cap_precede_interval_rejection",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_dispatch_at_interval_minus_one_equal_and_plus_one",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_included_base_is_unsupported_and_nontext_flag_is_rejected",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_nonpayable_is_unsupported_and_missing_own_duty_is_rejected",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_observation_before_interval_keeps_the_attempt_and_dispatch_time",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_original_seed_0321_remains_a_rejected_dispatch_request",
+    "test_funding_hold_contract_boundaries_v3.FundingHoldContractBoundaryV3Tests.test_stage_cap_and_final_limits_preserve_CAS_and_lineage_rejections",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_all_1024_declared_statuses_no_target_comparison",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_backing_equality_other_hold_and_zero_lock_negative_cash",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_conditional_external_payment_accrual_identity",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_duty_canonical_literal_and_natural_slot",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_final_representation_immutable_and_stale_cap_rejected",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_json_closed_keys_duplicates_and_native_money",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_large_units_exact_without_i64_or_float",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_lineage_context_and_provided_immutable_history_must_agree",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_lineage_direct_and_via_U_all_final_kinds_compare_complete_stage",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_lineage_missing_partial_changed_and_foreign_pairs_reject",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_m10_provided_cap_to_each_final_not_rate_derivation",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_m23_queries_are_charged_before_unknown_results",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_manual_decomposition_hand_entered_fields_only",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_manual_payment_hand_entered_fields_only",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_original_27_matrix_is_slice_only_or_unsupported",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_prior_unresolved_and_crossing_wait_have_no_effect",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_receivable_does_not_offset_hold_or_spend",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_seed_domain_is_closed_native_integer",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_seed_wire_determinism_and_two_mib_bound",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_shared_action_dedup_does_not_select_larger_policy",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_spot_freeze_only_counted_in_supplied_base_once",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_unassessed_required_duty_never_zero",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_unknown_internal_exception_is_not_business_rejection",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_unsupported_borrowable_and_d2_never_return_success",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_action_identity_payload_and_scale_exclusion",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_complete_expected_stage_and_legacy_keyword",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_deadline_interval_equality_and_default_at_maxrevision",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_epoch_and_period_alignment",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_full_output_schema_action_ids_and_transport_boundaries",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_maximum_revision_only_genuine_noop_permitted",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_normal_noop_retains_revision_and_query_budget",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_v3_policy_identity_literal_payload_and_digest",
+    "test_funding_hold_exact_reference_v3.FundingHoldExactReferenceDefinitions.test_wait_deadline_boundary_no_automatic_release",
+    "test_funding_hold_full_field_v3.FundingHoldFullFieldV3Tests.test_comparison_preserves_native_types_array_order_and_all_fields",
+    "test_funding_hold_full_field_v3.FundingHoldFullFieldV3Tests.test_escaped_implementation_exception_is_technical",
+    "test_funding_hold_full_field_v3.FundingHoldFullFieldV3Tests.test_full_declared_stream_matches_complete_typed_responses",
+    "test_funding_hold_full_field_v3.FundingHoldFullFieldV3Tests.test_matching_rejection_cannot_pass_a_declared_valid_case",
+    "test_funding_hold_full_field_v3.FundingHoldFullFieldV3Tests.test_missing_stream_case_is_technical_with_seed_context",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_constructor_refuses_deadline_or_later_even_after_default_review",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_historical_boundary_remains_exact_at_int64_time_limit",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_legal_last_dispatch_survives_late_observation_without_extra_query",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_preview_rejects_complete_late_history_in_both_front_doors",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_wait_collection_cannot_launder_a_late_dispatch",
+    "test_funding_hold_pure.PureFundingHoldTests.test_checked_1000_duty_aggregate_has_auditable_python_integer_bound",
+    "test_funding_hold_pure.PureFundingHoldTests.test_complete_stage_CAS_rejects_foreign_malformed_and_legacy_expectation",
+    "test_funding_hold_pure.PureFundingHoldTests.test_complete_stage_CAS_rejects_stale_exposure_amount_and_kind",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m01_m02_gross_payables_never_net_pending_receivers",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m03_only_given_original_rounded_units_are_aggregated",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m04_loans_fees_and_funding_are_given_separate_base_components",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m05_m25_zero_frozen_negative_cash_keeps_other_H_once",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m06_receiver_has_no_preview_cash_and_other_payable_stays",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m07_m18_duplicate_slots_and_foreign_ref_do_not_create_extra_debt",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m08_m09_given_margin_arithmetic_is_not_liquidation_or_admission",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m10_m19_cap_resolution_has_one_active_stage_and_history",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m11_m12_provided_USD_base_values_do_not_revalue_collateral",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m13_m17_given_receivables_do_not_grant_risk_or_capital",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m14_m15_m27_and_other_unsupported_operations_have_no_fallback",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m18_exact_canonical_identity_precedes_schedule",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m19_sign_zero_cap_breach_and_CAS_ref_conflicts",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m20_m24_frozen_backing_wait_and_given_true_release_projection",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m21_m22_prior_confirmed_fill_or_unknown_ack_does_not_release_backing",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m23_deadline_and_highwater_not_reset_by_observations",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m23_unknown_dispatched_query_consumes_budget_and_CAS_once_in_projection",
+    "test_funding_hold_pure.PureFundingHoldTests.test_m26_given_capital_snapshot_does_not_authorize_financing",
+    "test_funding_hold_pure.PureFundingHoldTests.test_money_scale_exact_types_limits_and_no_user_hash_hook",
+    "test_funding_hold_pure.PureFundingHoldTests.test_shared_action_cannot_take_second_policy_or_duty_budget",
+    "test_funding_hold_pure.PureFundingHoldTests.test_shared_root_action_scale_mismatch_cannot_create_second_tuple_budget",
+    "test_funding_hold_pure.PureFundingHoldTests.test_unknown_unassessed_missing_or_cross_scope_is_not_zero",
+    "test_funding_hold_pure.PureFundingHoldTests.test_wait_interval_and_deadline_equality_do_not_grant_late_query",
+    "test_funding_hold_pure.PureFundingHoldTests.test_wait_revision_changes_once_for_highwater_or_dispatch",
+    "test_funding_hold_pure.PureFundingHoldTests.test_wait_revision_exhaustion_allows_only_actual_noop",
+    "test_funding_hold_pure.PureFundingHoldTests.test_wait_same_time_noop_preserves_original_normal_and_default_records",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_action_ID_elements_have_wire_native_type_and_format",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_all_schema_branches_are_checked_before_value_selection",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_codec_rejects_duplicate_nonfinite_BOM_and_inferred_UTF16",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_complete_DTO_output_and_original_request_are_preserved",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_encoding_known_target_exception_is_not_business_rejection",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_finite_float_and_bool_are_not_coerced_into_valid_integer_inputs",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_intermediate_bad_field_or_downstream_rejection_is_technical",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_invalid_intermediate_type_never_reaches_downstream_target",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_known_input_rejection_retains_valid_case_identity",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_legacy_single_reference_is_unsupported_without_inference",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_malformed_target_returns_are_technical_failures",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_native_natural_slot_is_not_coerced_from_another_iterable",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_query_counted_integer_zero_is_not_boolean_false",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_supported_alternatives_preserve_exact_native_integer_rules",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_transport_never_fabricates_response_for_invalid_envelope",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_unexpected_target_and_constructor_exceptions_remain_technical",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_unsupported_schema_cannot_be_hidden_by_another_oneof_branch",
+    "test_funding_hold_target_adapter_v2.TargetFundingAdapterV2Tests.test_validator_actual_return_order_is_not_sorted_or_replaced_by_adapter",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_action_ID_elements_have_wire_native_type_and_format",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_all_schema_branches_are_checked_before_value_selection",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_codec_rejects_duplicate_nonfinite_BOM_and_inferred_UTF16",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_complete_DTO_output_and_original_request_are_preserved",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_encoding_known_target_exception_is_not_business_rejection",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_finite_float_and_bool_are_not_coerced_into_valid_integer_inputs",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_intermediate_bad_field_or_downstream_rejection_is_technical",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_invalid_intermediate_type_never_reaches_downstream_target",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_known_input_rejection_retains_valid_case_identity",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_legacy_single_reference_is_unsupported_without_inference",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_malformed_target_returns_are_technical_failures",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_native_natural_slot_is_not_coerced_from_another_iterable",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_previous_envelope_version_is_not_implicitly_translated",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_query_counted_integer_zero_is_not_boolean_false",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_supported_alternatives_preserve_exact_native_integer_rules",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_transport_never_fabricates_response_for_invalid_envelope",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_unexpected_target_and_constructor_exceptions_remain_technical",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_unsupported_schema_cannot_be_hidden_by_another_oneof_branch",
+    "test_funding_hold_target_adapter_v3.TargetFundingAdapterV3Tests.test_validator_actual_return_order_is_not_sorted_or_replaced_by_adapter"
+  ],
+  "historical_deadline_method_ids": [
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_constructor_refuses_deadline_or_later_even_after_default_review",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_historical_boundary_remains_exact_at_int64_time_limit",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_legal_last_dispatch_survives_late_observation_without_extra_query",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_preview_rejects_complete_late_history_in_both_front_doors",
+    "test_funding_hold_historical_deadline.HistoricalDispatchDeadlineTests.test_wait_collection_cannot_launder_a_late_dispatch"
+  ],
+  "full_field_record": {
+    "D2": "BLOCKED",
+    "activation_permission": false,
+    "capacity_claim": false,
+    "completed": 1024,
+    "declared_statuses": {
+      "OK": 512,
+      "REJECT": 414,
+      "UNSUPPORTED": 98
+    },
+    "families": {
+      "aggregate": 128,
+      "backing": 128,
+      "bounds": 128,
+      "decompose": 128,
+      "identity": 128,
+      "shared_action": 128,
+      "stage": 128,
+      "wait": 128
+    },
+    "operations": [
+      "action_identity",
+      "aggregate",
+      "decompose",
+      "duty_identity",
+      "payment_precondition",
+      "policy_identity",
+      "stage_advance",
+      "unsupported",
+      "wait_preview",
+      "wait_records"
+    ],
+    "partitions": {
+      "negative": 512,
+      "valid": 512
+    },
+    "reference_observed": {
+      "OK": 512,
+      "REJECT": 414,
+      "UNSUPPORTED": 98
+    },
+    "reference_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+    "request_stream_sha256": "2f3aa186af89944f3429efc05fb9ba5d67c05c932ded00012f4a1ebc75f28a9f",
+    "schema": 1,
+    "target_observed": {
+      "OK": 512,
+      "REJECT": 414,
+      "UNSUPPORTED": 98
+    },
+    "target_response_stream_sha256": "304358380e96d40b7b786c87c6bba365504084da5120b9ef80f7742c461233fc",
+    "unique_cases": 1024
+  },
+  "input_files_unchanged": [
+    {
+      "path": "tests/test_funding_hold_contract_boundaries_v3.py",
+      "sha256": "37f56a53d2aefb941913d14374a2e0652e27ff2096989b6a76ecc20847963cdc",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_exact_reference_v3.py",
+      "sha256": "e5f7d52fbf0bb534178626f82b7efe5ed53c6035fbf7ce3994b1a358d08009fd",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_full_field_v3.py",
+      "sha256": "b6c82ad93093c4c67d55ef3945924b779a36cf86b45e6fc5fc28176199f43dd9",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_historical_deadline.py",
+      "sha256": "0803591df5825838f8fd6111faf316915614760c641b60e7571de29b504851c1",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_pure.py",
+      "sha256": "9d0d5834617b892ceb60ec2e9b69bec1adf01adf76ffd229145634726ce6a6f2",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_target_adapter_v2.py",
+      "sha256": "6741029e150a9455af1f75c1e1b71c3d478474a175cc24118ec671c983c6670e",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/test_funding_hold_target_adapter_v3.py",
+      "sha256": "c42d2a813ff59963ffbeb3ca09f89cc42abc47c7302d02201411ab9006e9546f",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/funding_hold_target_adapter_v2.py",
+      "sha256": "104b92d6de6f0dafd28b71827501ffad23d9d2c97da666a2ffab995ae9a39fa3",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/funding_hold_target_adapter_v3.py",
+      "sha256": "5953f9b5ccc1730f1ebb2d57707d73b339376a9a96159f244a1e256241eb6821",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/reference_funding_hold_d1_v3.py",
+      "sha256": "bc8532370fbb32e36ccdc0a5aa254dfa3e442390352c7e362fd25b69f3e3a2fa",
+      "before_after_match": true
+    },
+    {
+      "path": "tests/funding_hold_d1_reference_cases_v3.py",
+      "sha256": "2ad94723458b584c962c01983b4f92995d965561c2bb48e468751e53ed63e582",
+      "before_after_match": true
+    },
+    {
+      "path": "evidence/designs/funding-hold-target-adapter-v2/wire-contract.json",
+      "sha256": "d7d782e8007a0b4f9602483fb5ea2a373ac4bc42324f0fef94ba311bc7c2e3be",
+      "before_after_match": true
+    },
+    {
+      "path": "evidence/designs/funding-hold-target-adapter-v3/wire-contract.json",
+      "sha256": "6dd60f660a9a16c836b3572c7183d5a2085f2ff3ffae82fa66c7d4bdbf2b3bcd",
+      "before_after_match": true
+    },
+    {
+      "path": "evidence/designs/funding-hold-exact-reference-v3/wire-contract.json",
+      "sha256": "6dd60f660a9a16c836b3572c7183d5a2085f2ff3ffae82fa66c7d4bdbf2b3bcd",
+      "before_after_match": true
+    },
+    {
+      "path": "evidence/designs/funding-hold-exact-reference-v3/manual-slices.json",
+      "sha256": "930cc07f583f2ad5b0a51084a15005f50981293ecd16e0b38e0618790348994c",
+      "before_after_match": true
+    }
+  ],
+  "installed_site": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages",
+  "actual_uta_import_trace_lines": [
+    "# /workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__pycache__/__init__.cpython-312.pyc matches /workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__init__.py",
+    "# code object from '/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__pycache__/__init__.cpython-312.pyc'",
+    "# /workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__pycache__/funding_hold_pure.cpython-312.pyc matches /workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/funding_hold_pure.py",
+    "# code object from '/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__pycache__/funding_hold_pure.cpython-312.pyc'"
+  ],
+  "source_checkout_absent_from_import_trace": true,
+  "source_checkout_absent_from_identity_sys_paths": true,
+  "pre_post_identity_passed": true,
+  "identity_only_functional_tests_executed": 0,
+  "stdout_bytes": 1036,
+  "stdout_sha256": "3be0ed6b89cf3d0e0a02fbd5cdb6664fab0082c7a68947fee2cf7e4198463386",
+  "stderr_bytes": 97315,
+  "stderr_sha256": "a029a8d83793e4d714f335e707385ab42971b4ac0bff46750cd9d4e6d498439f",
+  "python_verbose_total_bytes": 98351,
+  "trace_publication_review": "Pure-model unittest/import trace only; no pip/network logs or credential values copied.",
+  "production_approved": false
+}

@@ -1,0 +1,134 @@
+{
+  "artifacts": {
+    "uta_reference_exchange-0.5.0a1-py3-none-any.whl": {
+      "bytes": 404816,
+      "sha256": "53e0fb72392492321bdffe50aee9eb31eee768f37ff7fba68209101ab8ba96da"
+    },
+    "uta_reference_exchange-0.5.0a1.tar.gz": {
+      "bytes": 56107407,
+      "sha256": "de7818589038e567187e5a2f0e1905ad60f419ddfa130fc69081e2e6a0689916"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta-durable",
+        "--help"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta-ops",
+        "--help"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta",
+        "demo"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta",
+        "acceptance"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta",
+        "scenario"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta-durable",
+        "init",
+        "--directory",
+        "/workspace/package-6f4cdf42-20261211/output/installed-validation/empty-cli-authority"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta-durable",
+        "inspect",
+        "--directory",
+        "/workspace/package-6f4cdf42-20261211/output/installed-validation/empty-cli-authority"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/package-6f4cdf42-20261211/tooling/install-env/bin/uta-durable",
+        "status",
+        "--directory",
+        "/workspace/package-6f4cdf42-20261211/output/installed-validation/empty-cli-authority"
+      ],
+      "returncode": 0
+    }
+  ],
+  "console_script_targets": {
+    "uta": "uta.__main__:main",
+    "uta-durable": "uta.durable_cli:main",
+    "uta-ops": "uta.ops:main"
+  },
+  "copied_helper_sha256": "401638704e0b0c0d0ba7bd3b1e116b1db266eb16c31f880518021b04a242bf3f",
+  "expected_tests": 8,
+  "helper_root_override": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages",
+  "helper_sha256": "401638704e0b0c0d0ba7bd3b1e116b1db266eb16c31f880518021b04a242bf3f",
+  "installed_site": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages",
+  "interpreter": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "isolated": true,
+  "modules": {
+    "uta": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/__init__.py",
+    "uta.admission": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/admission.py",
+    "uta.credit": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/credit.py",
+    "uta.decision_audit": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/decision_audit.py",
+    "uta.durable_commands": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/durable_commands.py",
+    "uta.durable_process": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/durable_process.py",
+    "uta.failure_diagnostics": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/failure_diagnostics.py",
+    "uta.gateway": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/gateway.py",
+    "uta.ledger": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/ledger.py",
+    "uta.market": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/market.py",
+    "uta.market_cache": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/market_cache.py",
+    "uta.matching": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/matching.py",
+    "uta.models": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/models.py",
+    "uta.portfolio": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/portfolio.py",
+    "uta.products": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/products.py",
+    "uta.request_signing": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/request_signing.py",
+    "uta.reserve_kernel": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/reserve_kernel.py",
+    "uta.risk": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/risk.py",
+    "uta.scenario_margin": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/scenario_margin.py",
+    "uta.service": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/service.py",
+    "uta.sharding": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/sharding.py",
+    "uta.spot": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/spot.py",
+    "uta.startup": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/startup.py",
+    "uta.storage": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/storage.py",
+    "uta.writer_fence": "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages/uta/writer_fence.py"
+  },
+  "passed": true,
+  "production_approved": false,
+  "pythonpath": null,
+  "runtime_tree_sha256": "6586867dfce973df7340df3d5a9ab93e8149014a3bfe7994b77398b85b064b2c",
+  "source_commit": "6f4cdf42efc9cc8cb3593a6c11742599c62a84df",
+  "sqlite": "3.53.1",
+  "sys_path": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload",
+    "/workspace/package-6f4cdf42-20261211/tooling/install-env/lib/python3.12/site-packages"
+  ],
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 8,
+    "skipped": 0
+  },
+  "version": "0.5.0a1"
+}
