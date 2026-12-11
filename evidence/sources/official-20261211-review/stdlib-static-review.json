@@ -1,0 +1,28 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "urllib_request_source_sha256": "6ffc7d993de64319a40fad631966bd1fd643d355a5c154c1a8b1821f49e5c470",
+  "http_client_source_sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+  "old_failure": "HTTPRedirectHandler.http_error_302 invokes fp.read() with no size after redirect_request returns; aliases 301/303/307/308 use this implementation in the inspected stdlib",
+  "default_handler_suppression": "build_opener skips default handler class if provided handler is its subclass",
+  "candidate_path": "NoAutomaticRedirects overrides http_error_301/302/303/307/308, returns fp directly, no base call; capture_one handles Location, closes response and opens next request itself",
+  "close_path": "HTTPResponse.close calls IOBase.close then _close_conn; _close_conn sets self.fp=None and closes fp; these inspected methods contain no body read",
+  "candidate_read_path": "only explicit response.read1(size); response errors and redirect bodies are closed without body read",
+  "stdlib_methods": {
+    "HTTPRedirectHandler.http_error_302": {
+      "source_sha256": "2a8691454b001cd6a9af613cf7e4332347529232497456c18afde05c466f21c0",
+      "source": "    def http_error_302(self, req, fp, code, msg, headers):\n        # Some servers (incorrectly) return multiple Location headers\n        # (so probably same goes for URI).  Use first header.\n        if \"location\" in headers:\n            newurl = headers[\"location\"]\n        elif \"uri\" in headers:\n            newurl = headers[\"uri\"]\n        else:\n            return\n\n        # fix a possible malformed URL\n        urlparts = urlparse(newurl)\n\n        # For security reasons we don't allow redirection to anything other\n        # than http, https or ftp.\n\n        if urlparts.scheme not in ('http', 'https', 'ftp', ''):\n            raise HTTPError(\n                newurl, code,\n                \"%s - Redirection to url '%s' is not allowed\" % (msg, newurl),\n                headers, fp)\n\n        if not urlparts.path and urlparts.netloc:\n            urlparts = list(urlparts)\n            urlparts[2] = \"/\"\n        newurl = urlunparse(urlparts)\n\n        # http.client.parse_headers() decodes as ISO-8859-1.  Recover the\n        # original bytes and percent-encode non-ASCII bytes, and any special\n        # characters such as the space.\n        newurl = quote(\n            newurl, encoding=\"iso-8859-1\", safe=string.punctuation)\n        newurl = urljoin(req.full_url, newurl)\n\n        # XXX Probably want to forget about the state of the current\n        # request, although that might interact poorly with other\n        # handlers that also use handler-specific request attributes\n        new = self.redirect_request(req, fp, code, msg, headers, newurl)\n        if new is None:\n            return\n\n        # loop detection\n        # .redirect_dict has a key url if url was previously visited.\n        if hasattr(req, 'redirect_dict'):\n            visited = new.redirect_dict = req.redirect_dict\n            if (visited.get(newurl, 0) >= self.max_repeats or\n                len(visited) >= self.max_redirections):\n                raise HTTPError(req.full_url, code,\n                                self.inf_msg + msg, headers, fp)\n        else:\n            visited = new.redirect_dict = req.redirect_dict = {}\n        visited[newurl] = visited.get(newurl, 0) + 1\n\n        # Don't close the fp until we are sure that we won't use it\n        # with HTTPError.\n        fp.read()\n        fp.close()\n\n        return self.parent.open(new, timeout=req.timeout)\n"
+    },
+    "build_opener": {
+      "source_sha256": "789892cb1150406cac1ff6a68e8d0a1aacf8a66af2ba4c81d76d9ec3bd546ffb",
+      "source": "def build_opener(*handlers):\n    \"\"\"Create an opener object from a list of handlers.\n\n    The opener will use several default handlers, including support\n    for HTTP, FTP and when applicable HTTPS.\n\n    If any of the handlers passed as arguments are subclasses of the\n    default handlers, the default handlers will not be used.\n    \"\"\"\n    opener = OpenerDirector()\n    default_classes = [ProxyHandler, UnknownHandler, HTTPHandler,\n                       HTTPDefaultErrorHandler, HTTPRedirectHandler,\n                       FTPHandler, FileHandler, HTTPErrorProcessor,\n                       DataHandler]\n    if hasattr(http.client, \"HTTPSConnection\"):\n        default_classes.append(HTTPSHandler)\n    skip = set()\n    for klass in default_classes:\n        for check in handlers:\n            if isinstance(check, type):\n                if issubclass(check, klass):\n                    skip.add(klass)\n            elif isinstance(check, klass):\n                skip.add(klass)\n    for klass in skip:\n        default_classes.remove(klass)\n\n    for klass in default_classes:\n        opener.add_handler(klass())\n\n    for h in handlers:\n        if isinstance(h, type):\n            h = h()\n        opener.add_handler(h)\n    return opener\n"
+    },
+    "HTTPResponse.close": {
+      "source_sha256": "1823abf6dfad550c8f0da641b98afc66a9b68025c666529b1f29b41c849122b1",
+      "source": "    def close(self):\n        try:\n            super().close() # set \"closed\" flag\n        finally:\n            if self.fp:\n                self._close_conn()\n"
+    },
+    "HTTPResponse._close_conn": {
+      "source_sha256": "99d77bd5b8a7fc7f3a94eaf66e305b605531acd18080265511b3f8520c0e8574",
+      "source": "    def _close_conn(self):\n        fp = self.fp\n        self.fp = None\n        fp.close()\n"
+    }
+  }
+}

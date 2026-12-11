@@ -1,5 +1,9 @@
 # 证据库与本系统政策
 
+2026-12-11 补充观察：[本轮报告与边界更正](official-rule-evidence-20261211.md) 和 [复核追溯表](../evidence/sources/official-20261211-review/traceability-reviewed.csv) 基于交付提交 `6f4cdf42`。首轮 8 个目标、10 个 unique URL 的终端正文合计 3,799,636B，八个 private 原文均与 receipt hash 相符；但默认 redirect handler 对两个中间响应执行未计数的无界 `fp.read()`，**首轮整体读取预算为 UNDETERMINED，预算验收 BLOCKED**。六项完整目标正文仅可作披露此缺口的窄文字观察；Binance PM 前缀截断和 SPAN 专页泛页面两项内容缺口保留。原 collector/receipts/原文冻结不改；新 collector 与同 8 目标计划仅供静态复核，**NO_GO、没有新 HTTP**。本次不改金融政策、不运行金融测试、不开启 PM、不取得负责人签字；所有未知外部参数为 `UNDETERMINED`。
+
+## 2026-11-14 原有观察（按原记录保留）
+
 远端代码证据补充：初次检出之后出现的 `main@f8d72ef` 已在本分支合并，其六条基准已原样复跑；[复跑报告](main-baseline-rerun.md) 更正了初始 checkout 缺少基准材料的时间线。新增场景 PM 与控制台保留为研究系统，不绕过认证交易链路的产品启用门槛。
 
 观察日期：2026-11-14 UTC。首次拉取的 main 为 `30deff6`；没有获得客户账户、交易所后台参数、历史逐笔盘口或生产事故的授权数据。所有测试账户、资金、成交、借贷和压力场景均为合成数据。官方网页只用于理解接口和方法，不证明本项目复现了任何交易所的规则或实测行为。

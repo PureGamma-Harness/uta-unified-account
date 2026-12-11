@@ -1,0 +1,135 @@
+"""Bounded public documentation capture. Raw bodies stay outside the repository."""
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+from html.parser import HTMLParser
+import json, os
+from pathlib import Path
+import re, ssl, sys, time
+from urllib.error import HTTPError
+from urllib.parse import urlsplit, urljoin
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+ALLOWED = {'bybit-exchange.github.io','developers.binance.com','www.cmegroup.com'}
+BODY_CAP = 2 * 1024 * 1024
+TOTAL_CAP = 16 * 1024 * 1024
+
+def utc(): return datetime.now(timezone.utc).isoformat()
+def safe_url(value):
+    p=urlsplit(value)
+    if p.scheme!='https' or p.hostname not in ALLOWED or p.username or p.password or p.query or p.fragment:
+        raise ValueError('URL_OUTSIDE_FIXED_PUBLIC_DOCUMENT_SCOPE')
+    return value
+
+class Visible(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip=[]; self.in_main=0; self.in_title=0; self.main=[]; self.all=[]; self.title=[]
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script','style','nav','header','footer','aside','noscript'): self.skip.append(tag)
+        if tag in ('main','article'): self.in_main+=1
+        if tag=='title': self.in_title+=1
+    def handle_endtag(self, tag):
+        if tag in self.skip: self.skip.remove(tag)
+        if tag in ('main','article'): self.in_main=max(0,self.in_main-1)
+        if tag=='title': self.in_title=max(0,self.in_title-1)
+    def handle_data(self, data):
+        if self.in_title: self.title.append(data)
+        if not self.skip:
+            self.all.append(data)
+            if self.in_main: self.main.append(data)
+    def text(self): return re.sub(r'\s+',' ',' '.join(self.main or self.all)).strip()
+
+def public_excerpt(text, markers):
+    positions=[text.lower().find(m.lower()) for m in markers]
+    positions=[p for p in positions if p>=0]
+    if not positions: return ''
+    p=min(positions)
+    value=' '.join(text[max(0,p-24):].split()[:28])
+    value=re.sub(r'https?://\S+','[URL]',value)
+    value=re.sub(r'\b[A-Za-z0-9_-]{40,}\b','[long identifier omitted]',value)
+    return value
+
+class Redirects(HTTPRedirectHandler):
+    def __init__(self, state): self.state=state
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target=urljoin(req.full_url,newurl)
+        event={'status':code,'from':req.full_url,'to':None,'allowed':False}
+        self.state['events'].append(event)
+        safe_url(target)
+        event['to']=target
+        if len(self.state['events'])>3: raise ValueError('REDIRECT_COUNT_LIMIT')
+        self.state['seen'].add(target)
+        if len(self.state['seen'])>10: raise ValueError('UNIQUE_URL_LIMIT')
+        event['allowed']=True
+        return super().redirect_request(req,fp,code,msg,headers,target)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--plan',required=True,type=Path)
+    ap.add_argument('--private-dir',required=True,type=Path)
+    ap.add_argument('--public-output',required=True,type=Path)
+    args=ap.parse_args()
+    os.umask(0o077)
+    plan=json.loads(args.plan.read_text())
+    assert len(plan['sources'])==8
+    assert len({safe_url(s['url']) for s in plan['sources']})==8
+    assert not args.public_output.exists()
+    args.private_dir.mkdir(mode=0o700,parents=True,exist_ok=False)
+    seen={s['url'] for s in plan['sources']}; total=0; records=[]
+    command={'argv':sys.argv,'base_commit':plan['base_commit'],'plan_sha256':sha256(args.plan.read_bytes()).hexdigest(),'collector_sha256':sha256(Path(__file__).read_bytes()).hexdigest(),'python':sys.version,'started_at':utc(),'proxy':'system default retained; values not read or recorded','tls':'default certificate verification retained','auth_or_cookie_headers_added':False}
+    (args.private_dir/'command.json').write_text(json.dumps(command,indent=2)+'\n')
+    for source in plan['sources']:
+        name=source['source_id']; started=time.monotonic()
+        state={'seen':seen,'events':[]}; raw=bytearray(); complete=False
+        rec={'source_id':name,'source_family':source['source_family'],'requested_url':source['url'],'retrieved_at_utc':utc(),'http_status':None,'resolved_url':source['url'],'redirects':state['events'],'body_complete':False,'intended_scope':source['intended_scope'],'authorization':'public documentation only; no customer API, Authorization header or Cookie handler','timeout_seconds':30}
+        private_error=None; response=None
+        try:
+            request=Request(safe_url(source['url']),headers={'User-Agent':'UTA-Public-Docs-Review/20261211','Accept':'text/html,application/xhtml+xml;q=0.9','Accept-Encoding':'identity'})
+            opener=build_opener(Redirects(state))
+            try: response=opener.open(request,timeout=30)
+            except HTTPError as exc: response=exc
+            with response:
+                rec['http_status']=response.getcode(); rec['resolved_url']=safe_url(response.geturl())
+                rec['content_type']=response.headers.get('Content-Type','')[:100]
+                rec['content_encoding']=response.headers.get('Content-Encoding','identity')[:30]
+                rec['declared_content_length']=response.headers.get('Content-Length')
+                while len(raw)<BODY_CAP and total<TOTAL_CAP:
+                    if time.monotonic()-started>=30: raise TimeoutError('PER_PAGE_DEADLINE')
+                    size=min(65536,BODY_CAP-len(raw),TOTAL_CAP-total)
+                    chunk=response.read1(size) if hasattr(response,'read1') else response.read(size)
+                    if not chunk: complete=True; break
+                    raw.extend(chunk); total+=len(chunk)
+                if not complete: rec['failure_kind']='BODY_OR_TOTAL_LIMIT_REACHED'
+        except Exception as exc:
+            private_error=repr(exc)
+            rec['failure_kind']=type(exc).__name__
+            if rec['http_status'] is None and state['events']: rec['http_status']=state['events'][-1]['status']
+        raw=bytes(raw)
+        (args.private_dir/(name+'.response.bin')).write_bytes(raw)
+        if private_error: (args.private_dir/(name+'.private-error.txt')).write_text(private_error+'\n')
+        rec.update(captured_bytes=len(raw),captured_sha256=sha256(raw).hexdigest(),hash_scope='exact captured response body bytes; full body only when body_complete=true',body_complete=complete,elapsed_seconds=round(time.monotonic()-started,6))
+        text=''; parser=Visible()
+        if rec.get('content_encoding','identity') in ('','identity'):
+            parser.feed(raw.decode('utf-8','replace')); text=parser.text()
+        (args.private_dir/(name+'.visible-text.txt')).write_text(text)
+        rec['document_title']=' '.join(parser.title).strip()[:140]
+        rec['visible_text_chars']=len(text)
+        rec['visible_markers_found']=[m for m in source['markers'] if m.lower() in text.lower()]
+        rec['excerpt']=public_excerpt(text,source['markers'])
+        rec['content_state']='VISIBLE_TEXT_CAPTURED_REVIEW_REQUIRED'
+        if rec['http_status']!=200 or not complete: rec['content_state']='HTTP_OR_CAPTURE_GAP'
+        elif len(text)<500 or not rec['visible_markers_found']: rec['content_state']='DYNAMIC_OR_GENERIC_PAGE_GAP'
+        elif rec.get('content_encoding','identity') not in ('','identity'): rec['content_state']='CONTENT_ENCODING_GAP'
+        rec['external_parameters']='UNDETERMINED'
+        rec['production_or_policy_permission']=False
+        records.append(rec)
+        print(json.dumps({'source_id':name,'http_status':rec['http_status'],'captured_bytes':len(raw),'captured_sha256':rec['captured_sha256'],'body_complete':complete,'content_state':rec['content_state'],'elapsed_seconds':rec['elapsed_seconds']}),flush=True)
+    assert total<=TOTAL_CAP
+    result={'schema_version':1,'base_commit':plan['base_commit'],'plan_sha256':command['plan_sha256'],'collector_sha256':command['collector_sha256'],'started_at_utc':command['started_at'],'finished_at_utc':utc(),'target_url_count':len(records),'unique_url_count':len(seen),'total_captured_bytes':total,'limits':plan['limits'],'records':records,'financial_policy_changed':False,'production_approved':False}
+    args.public_output.parent.mkdir(parents=True,exist_ok=True)
+    with args.public_output.open('x') as f: json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+    (args.private_dir/'capture-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    return int(any(r['content_state']!='VISIBLE_TEXT_CAPTURED_REVIEW_REQUIRED' for r in records))
+
+if __name__=='__main__': raise SystemExit(main())
