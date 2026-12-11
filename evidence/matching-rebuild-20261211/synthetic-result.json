@@ -1,0 +1,424 @@
+{
+  "schema": "matching-rebuild-local-result-v1",
+  "scope": "new private temporary synthetic SQLite databases; local matching and reconciliation only",
+  "base_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "prior_public_snapshot_reviewed": "112e5444d170a4fcdab747c4d23671058a6ec6c5",
+  "runtime_author_commit": "85270e4954f5f33e4fe97d9e9620d15a380bc884",
+  "execution_provenance": {
+    "capture_evidence": "before runtime author commit; HEAD was base commit and working tree was dirty; runtime hash below equals runtime author commit content",
+    "author_verification": "after runtime author commit; exact committed content; clean worktree at test start",
+    "new_metadata_commit": "contains only rules/docs/evidence; not an execution SHA for earlier tests"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "sqlite": "3.53.1"
+  },
+  "source_bindings": {
+    "baseline_matching_sha256": "d94c31a760e17faaaea64da89ba3a181e3c48e44094a5ecf2af126515264786d",
+    "precommit_files": [
+      {
+        "path": "uta/matching.py",
+        "sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+      },
+      {
+        "path": "tests/test_matching_snapshot.py",
+        "sha256": "92c9b797067c1e91f649a7b139f6d42ec33e9bf0d4da43a869c9121081d1b257"
+      },
+      {
+        "path": "tests/fixtures/matching_scan_reference.py",
+        "sha256": "9bf026402ee2cf3b69d62fc49564350b2634548084d7aec80729ce4db0d96a56"
+      },
+      {
+        "path": "docs/matching-settlement.md",
+        "sha256": "00e7d894a1531d57d1260bfc6f4ca96c293c7fe664d49ef085861fade4a7d21b"
+      },
+      {
+        "path": "docs/matching-transaction-book-rebuild.md",
+        "sha256": "940aa8fa34111855edc7d91de0ecea6569d25c1b760b3b718027f952ca496182"
+      }
+    ],
+    "runtime_author_files": [
+      {
+        "path": "docs/matching-settlement.md",
+        "sha256": "00e7d894a1531d57d1260bfc6f4ca96c293c7fe664d49ef085861fade4a7d21b"
+      },
+      {
+        "path": "docs/matching-transaction-book-rebuild.md",
+        "sha256": "940aa8fa34111855edc7d91de0ecea6569d25c1b760b3b718027f952ca496182"
+      },
+      {
+        "path": "tests/fixtures/matching_scan_reference.py",
+        "sha256": "9bf026402ee2cf3b69d62fc49564350b2634548084d7aec80729ce4db0d96a56"
+      },
+      {
+        "path": "tests/test_matching_snapshot.py",
+        "sha256": "00453ac9ac4b3221b29ea1564670aaa03ec1eac715c5cf4d2f22c11e252b9f38"
+      },
+      {
+        "path": "uta/matching.py",
+        "sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+      }
+    ]
+  },
+  "results": {
+    "matching_tests": 27,
+    "new_matching_tests": 13,
+    "reconciliation_tests": 14,
+    "failed_tests": 0,
+    "total_tests": 41,
+    "fullsuite_executed": false,
+    "benchmark_executed": false,
+    "tps_claim": null
+  },
+  "selection_sql": {
+    "scope": "one synthetic three-trade batch; query counts are not TPS",
+    "complete_state_equal": true,
+    "comparisons": [
+      {
+        "label": "old-scan",
+        "native_snapshot_gate": false,
+        "confirmed_trades": 3,
+        "fullbook_queries": 4,
+        "indexed_candidate_queries": 0,
+        "point_query_plan": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 39,
+            "detail": "SEARCH uta_orders USING INDEX sqlite_autoindex_uta_orders_1 (account_id=? AND order_id=?)"
+          }
+        ],
+        "result_sha256": "fee50dce73d6b9419fc0883c8ab51afda8954b19206d730d2c8037ad6db8ba8d",
+        "complete_state_sha256": "a979a18a4d9157a6b2dcb8fb0edb056102a028fe1c6681628bc103c4bff5ac41"
+      },
+      {
+        "label": "new-snapshot",
+        "native_snapshot_gate": true,
+        "confirmed_trades": 3,
+        "fullbook_queries": 1,
+        "indexed_candidate_queries": 10,
+        "point_query_plan": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 39,
+            "detail": "SEARCH uta_orders USING INDEX sqlite_autoindex_uta_orders_1 (account_id=? AND order_id=?)"
+          }
+        ],
+        "result_sha256": "fee50dce73d6b9419fc0883c8ab51afda8954b19206d730d2c8037ad6db8ba8d",
+        "complete_state_sha256": "a979a18a4d9157a6b2dcb8fb0edb056102a028fe1c6681628bc103c4bff5ac41"
+      }
+    ]
+  },
+  "runtime_inventory": {
+    "count": 67,
+    "python_files": 66,
+    "dashboard_files": 1,
+    "changed": [
+      {
+        "path": "uta/matching.py",
+        "base_sha256": "d94c31a760e17faaaea64da89ba3a181e3c48e44094a5ecf2af126515264786d",
+        "new_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+      }
+    ],
+    "added": [],
+    "removed": [],
+    "complete_inventory_private_artifact_sha256": "03ac296589eac3089e2c62efffdcf8af3f7ad29f9010f8f865985a59425599de",
+    "authority": "source evidence only; no old financial-authority adoption/reseal/deployment"
+  },
+  "lost_prior_state": "previous unpushed 63b3a3a1 source and private evidence were lost; old 33-test and query-count claims are not inherited",
+  "commands": [
+    {
+      "stage": "dirty-before-author",
+      "execution_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+      "working_tree_dirty": true,
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching*.py",
+        "-v"
+      ],
+      "cwd": "repository root",
+      "started_utc": "2026-12-11T00:57:13.510123+00:00",
+      "finished_utc": "2026-12-11T00:57:15.447073+00:00",
+      "exit_code": 0,
+      "tests": 27,
+      "runtime_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+    },
+    {
+      "stage": "dirty-before-author",
+      "execution_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+      "working_tree_dirty": true,
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reconciliation.py",
+        "-v"
+      ],
+      "cwd": "repository root",
+      "started_utc": "2026-12-11T00:57:15.447407+00:00",
+      "finished_utc": "2026-12-11T00:57:16.071262+00:00",
+      "exit_code": 0,
+      "tests": 14,
+      "runtime_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+    },
+    {
+      "stage": "clean-runtime-author",
+      "execution_commit": "85270e4954f5f33e4fe97d9e9620d15a380bc884",
+      "working_tree_dirty": false,
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching*.py",
+        "-v"
+      ],
+      "cwd": "repository root",
+      "started_utc": "2026-12-11T00:58:23.670553+00:00",
+      "finished_utc": "2026-12-11T00:58:25.814344+00:00",
+      "exit_code": 0,
+      "tests": 27,
+      "runtime_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+    },
+    {
+      "stage": "clean-runtime-author",
+      "execution_commit": "85270e4954f5f33e4fe97d9e9620d15a380bc884",
+      "working_tree_dirty": false,
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reconciliation.py",
+        "-v"
+      ],
+      "cwd": "repository root",
+      "started_utc": "2026-12-11T00:58:25.814359+00:00",
+      "finished_utc": "2026-12-11T00:58:26.483870+00:00",
+      "exit_code": 0,
+      "tests": 14,
+      "runtime_sha256": "f76483107bd587ff5280f1a66ae1677e704388758c8b11b255cc35e8d1ab7d63"
+    }
+  ],
+  "first_result_history": [
+    {
+      "log_name": "first-matching-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching.py",
+        "-v"
+      ],
+      "tests": 14,
+      "outcome": "pass; 14 baseline matching tests; exploratory source digest not recorded at this exact run",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "f38d1b9d462d9d32d5ee69a726f44bc2fd5cfbebe870973bb73957964333b55d"
+    },
+    {
+      "log_name": "first-snapshot-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_snapshot.py",
+        "-v"
+      ],
+      "tests": 10,
+      "outcome": "10 errors: frozen clock returned base datetime while patched service validated FrozenDateTime",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "7d2e6f7ae4c5a4c4d0eb7bd154121848c4481e23033b0b36865d2ba5d76d3f9f"
+    },
+    {
+      "log_name": "second-snapshot-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_snapshot.py",
+        "-v"
+      ],
+      "tests": 10,
+      "outcome": "8 pass; 2 errors: fixture exceeded supported eight fractional digits and used nonexistent private admission helper",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "e99b0cfb70ea1a4dcc5176b381232158c259b9eb7effa2e1f982f06545b02cb8"
+    },
+    {
+      "log_name": "third-snapshot-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_snapshot.py",
+        "-v"
+      ],
+      "tests": 10,
+      "outcome": "10 pass after supported high-precision fixture and _admit_order correction",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "9ed635c46551b104cc7335bece7b2b998f5bc07c6151783c9d76d942803196c5"
+    },
+    {
+      "log_name": "fourth-snapshot-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_snapshot.py",
+        "-v"
+      ],
+      "tests": 12,
+      "outcome": "12 pass after native-gate trace instrumentation and invariant/fallback tests",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "7663467dcd344ad2a56e1d4b1a183dd66bd70dcaade0a7c5a3f1ce03e6159480"
+    },
+    {
+      "log_name": "fifth-snapshot-tests.log",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_snapshot.py",
+        "-v"
+      ],
+      "tests": 13,
+      "outcome": "13 pass including native decision audit",
+      "source_sha256_at_exact_exploratory_run": null,
+      "provenance_limit": "exploratory logs retained; exact source digest was not captured for each intermediate edit; only later source-bound runs establish final result",
+      "raw_log_sha256": "88fc33d852df41f61e466a5db501ede4572cb39089951cb6301e8f48d4cdbcea"
+    }
+  ],
+  "private_artifact_hashes": [
+    {
+      "name": "environment-first.json",
+      "bytes": 748,
+      "sha256": "4801cabb12db606f0138bf907dfefb65b016ec0a95182acc0b2efeb5bc4cd3d7"
+    },
+    {
+      "name": "source-bindings.json",
+      "bytes": 1000,
+      "sha256": "d9e8896493a8659d688635a9ba3bdcdf2dc306361b702fb67553040476507edb"
+    },
+    {
+      "name": "verification-commands.json",
+      "bytes": 1648,
+      "sha256": "1dc361920e23357982e7947c4e20f3f382525e6441b37555db3a9c75f47221a6"
+    },
+    {
+      "name": "author-commit-verification.json",
+      "bytes": 2992,
+      "sha256": "9f4324ca2e66f78c7b644c900856d694799d088e56410fa1a5beeb039907cc97"
+    },
+    {
+      "name": "matching-verified.stderr",
+      "bytes": 4725,
+      "sha256": "bd7d27e7f34ca252ce756594e4494f13325e16c80f8b5e48b8675330092af5ab"
+    },
+    {
+      "name": "reconciliation-verified.stderr",
+      "bytes": 2657,
+      "sha256": "2d4316682b975738fc4f4008512629629108f51c1dd01c583cfdee2f20367692"
+    },
+    {
+      "name": "author-matching.stderr",
+      "bytes": 4725,
+      "sha256": "e79ad678b2ce72b25d9d1a585833836ee1d26d8b28117968512cac4c99132bcf"
+    },
+    {
+      "name": "author-reconciliation.stderr",
+      "bytes": 2657,
+      "sha256": "05b322cf45b62ad68802a32a47f4171a422af64d613d6e682dfd0a4762699e6a"
+    },
+    {
+      "name": "old-scan-complete-state.json",
+      "bytes": 35820,
+      "sha256": "a979a18a4d9157a6b2dcb8fb0edb056102a028fe1c6681628bc103c4bff5ac41"
+    },
+    {
+      "name": "new-snapshot-complete-state.json",
+      "bytes": 35820,
+      "sha256": "a979a18a4d9157a6b2dcb8fb0edb056102a028fe1c6681628bc103c4bff5ac41"
+    },
+    {
+      "name": "old-scan-result.json",
+      "bytes": 2311,
+      "sha256": "fee50dce73d6b9419fc0883c8ab51afda8954b19206d730d2c8037ad6db8ba8d"
+    },
+    {
+      "name": "new-snapshot-result.json",
+      "bytes": 2311,
+      "sha256": "fee50dce73d6b9419fc0883c8ab51afda8954b19206d730d2c8037ad6db8ba8d"
+    },
+    {
+      "name": "old-scan-sql-trace.json",
+      "bytes": 34175,
+      "sha256": "15269af49240b09a7ba77d50c5a57dd6a663fb0b59c92403613a7234b774398d"
+    },
+    {
+      "name": "new-snapshot-sql-trace.json",
+      "bytes": 34941,
+      "sha256": "6e385bfd975353356d313ba2b1938d9a451d5921cb2c84d515519bbde84b9ff0"
+    },
+    {
+      "name": "sql-comparison.json",
+      "bytes": 1330,
+      "sha256": "32f58de3a65cb2b635334392e543284a49f9200304ed11055b05791e72280f15"
+    },
+    {
+      "name": "capture_evidence.py",
+      "bytes": 5201,
+      "sha256": "9985d50787bfb1f9bf65ec4cfbb216c873072d25f26ea10c1f972997d596c95c"
+    },
+    {
+      "name": "verify_author_commit.py",
+      "bytes": 2105,
+      "sha256": "e0b178f2c6291649f20b3bdf0566359ff83722804a565b4c10890d81b7bffe92"
+    }
+  ]
+}

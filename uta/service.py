@@ -100,6 +100,10 @@ class ExchangeService:
     system. The global halt starts enabled and survives process restarts.
     """
 
+    # Read-only reconciliation copies the native service without constructing
+    # financial state. Keep copy's list cache inside the original definition.
+    __slotnames__ = []
+
     @property
     def product_catalog(self) -> ProductCatalog | None:
         return self._product_catalog
@@ -1292,3 +1296,9 @@ class ExchangeService:
                         "reason": "trading_halted" if halted else "ready", **self._policy_versions()}
         except (ServiceError, sqlite3.DatabaseError, LedgerError):
             return {"ready": False, "reason": "storage_or_market_unavailable"}
+
+
+# Capture the definition here, before any importing caller can extend the class.
+# Matching must not learn its native baseline from the class's later live state.
+# Keep raw descriptors (including properties), so checking never calls a getter.
+_MATCHING_NATIVE_EXCHANGE_DEFINITION = (ExchangeService, tuple(vars(ExchangeService).items()))

@@ -62,6 +62,11 @@ class Database:
     File-backed databases are required so every connection sees the same state.
     """
 
+    # Native Database has no slots. Predeclare the stdlib copy protocol's
+    # required list cache so its first copy cannot extend the frozen namespace.
+    # copyreg computes a separate cache from each subclass's own __dict__.
+    __slotnames__ = []
+
     def __init__(self, path: str | Path, *, timeout: float = 10.0,
                  writer_token=None, fence_clock_ns=None, fence_boot_id=None):
         if (not isinstance(path, (str, Path)) or not str(path).strip()
@@ -297,6 +302,10 @@ class DurableLedger:
     existing Database transaction without committing it. A failed post rolls
     back its own savepoint without discarding the caller's other changes.
     """
+
+    # Native ledgers have no slots and are shallow-copied for read-only replay.
+    # Defining this copy cache now preserves the frozen raw class namespace.
+    __slotnames__ = []
 
     def __init__(self, database: Database, scales: Mapping[str, int], *, _existing_connection=None):
         if not isinstance(database, Database):
@@ -554,3 +563,9 @@ class DurableLedger:
             if stored != projected:
                 raise LedgerError("materialized balances differ from journal replay")
             return len(rows)
+
+
+# Definition-time identities for matching's conservative scan fallback. These
+# include every raw class descriptor and cannot be recaptured by a later import.
+_MATCHING_NATIVE_DATABASE_DEFINITION = (Database, tuple(vars(Database).items()))
+_MATCHING_NATIVE_LEDGER_DEFINITION = (DurableLedger, tuple(vars(DurableLedger).items()))

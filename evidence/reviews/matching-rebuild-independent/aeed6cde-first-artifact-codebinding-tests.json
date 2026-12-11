@@ -1,0 +1,30 @@
+{
+  "credit_artifact_source_sha256": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f",
+  "custom_startup_or_lease_fault_probe": false,
+  "errors": 0,
+  "explicit_test_names": [
+    "test_decision_audit.AuditedServiceTests.test_replay_refuses_claims_from_a_different_artifact",
+    "test_decision_audit.AuditedServiceTests.test_validly_hashed_old_source_artifact_is_not_authorized_by_startup_cache",
+    "test_decision_audit.AuditedServiceTests.test_loaded_financial_code_change_is_rejected_even_when_source_files_match",
+    "test_existing_services.ExistingServicesTests.test_unmanaged_existing_constructor_uses_one_real_read_snapshot",
+    "test_existing_services.ExistingServicesTests.test_current_audit_artifact_and_archived_execution_options_are_read"
+  ],
+  "failures": 0,
+  "log": "evidence/reviews/matching-rebuild-independent/aeed6cde-first-artifact-codebinding-tests.txt",
+  "log_sha256": "a56215eabfbf4f62ab8d1f48faa158e81ca63fbf947da37c1fc5eb7a0eccd917",
+  "normal_matching_47_repeated": false,
+  "patterns": [
+    "test_matching_native_artifact.py",
+    "test_credit_artifact.py",
+    "test_credit_v2_code_binding.py"
+  ],
+  "production_approved": false,
+  "python": "3.12.14",
+  "scope": "one targeted artifact/loaded-code suite plus normal fresh synthetic read-only reopen and audit cache regressions",
+  "skipped": 0,
+  "source_commit": "aeed6cde6174929be44fbc33e13f1ed370cceac2",
+  "source_tree": "a7c117984ae7c15dd78ee09195ec108ad55760ad",
+  "sqlite": "3.53.1",
+  "successful": true,
+  "tests_run": 33
+}

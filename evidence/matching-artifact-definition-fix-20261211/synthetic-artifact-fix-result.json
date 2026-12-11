@@ -1,0 +1,461 @@
+{
+  "schema": "matching-credit-descriptor-fix-local-result-v1",
+  "status": "AUTHOR_FIX_PENDING_INDEPENDENT_REVIEW",
+  "public_base": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "blocked_candidate": "1e41bd4fd819010ce7caae2757032858882ba655",
+  "preserved_second_blocked_ancestor": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+  "preserved_first_artifact_failure": {
+    "path": "evidence/reviews/matching-rebuild-independent/1e41bd4f-first-artifact-build.json",
+    "sha256": "6c40fcc270b346d10715b849d464b554352b050fd164046f978d34801987a2f8",
+    "credit_error": "credit_artifact_unavailable: unsupported loaded financial constant type",
+    "decision_build_passed": true
+  },
+  "execution_provenance": {
+    "head_at_execution": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+    "working_tree_dirty": true,
+    "runtime_sha256": {
+      "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+      "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+      "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+      "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+      "uta/credit_artifact.py": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f"
+    },
+    "new_regression_test_sha256": "924ea139ea9211c54336dce1eabcfe3640e7b0174c796fc1e7565bde7a8093c1",
+    "summary_script_sha256": "4e837a4d177f004ea4ce746ecd70e85e8c4d512f86761943706d19d146e26d66",
+    "note": "all commands precede the author fix commit; dirty content identified by hashes; no later commit is claimed as execution SHA"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "sqlite": "3.53.1"
+  },
+  "first_result_history": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_native_artifact.py",
+        "-v"
+      ],
+      "head_before": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+      "working_tree_dirty": true,
+      "started_utc": "2026-12-11T01:18:00.433282+00:00",
+      "source_sha256": {
+        "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+        "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+        "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+        "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+        "uta/credit_artifact.py": "7cd909bf0b84716f5bdf376149d7ccfdcb26bece9912112b5b82061bfb910ea9",
+        "tests/test_matching_native_artifact.py": "0127fc231f7be723924ee0646f926c1732b28fa6d9a3ac164f98e618c59963bc"
+      },
+      "returncode": 1,
+      "finished_utc": "2026-12-11T01:18:00.627393+00:00",
+      "tests": 5,
+      "stderr_sha256": "45a177fc53c08f36f5234ab337eda85f8408583099f953307ae11e54856dd679",
+      "interpretation": "new regression first failed on blocked serializer: descriptor unsupported plus unknown __class__ hook execution"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_native_artifact.py",
+        "-v"
+      ],
+      "head_before": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+      "working_tree_dirty": true,
+      "started_utc": "2026-12-11T01:19:02.295448+00:00",
+      "source_sha256": {
+        "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+        "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+        "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+        "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+        "uta/credit_artifact.py": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f",
+        "tests/test_matching_native_artifact.py": "8fb02f00cfc3b06c769dee12f2d84161ab940a34fe16898552708afe5d154128"
+      },
+      "returncode": 1,
+      "finished_utc": "2026-12-11T01:19:03.079451+00:00",
+      "tests": 5,
+      "stderr_sha256": "9f872d4c2e4e10b37e9a35c23617789ee9c76d301ac7fe1fc28a98bbb2c57016",
+      "interpretation": "production build/identity paths passed; one regression harness constructed hostile property without explicit doc and failed before _static"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_native_artifact.py",
+        "-v"
+      ],
+      "head_before": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+      "working_tree_dirty": true,
+      "started_utc": "2026-12-11T01:19:32.204892+00:00",
+      "source_sha256": {
+        "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+        "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+        "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+        "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+        "uta/credit_artifact.py": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f",
+        "tests/test_matching_native_artifact.py": "9a9e3b940592e9b680c3e7b0908f1495a5b0498198f41527cf9430343851fe61"
+      },
+      "prior_harness_correction": "second run added hostile wrapped fixture; property constructor read __doc__ before _static. Explicit safe doc avoids constructor access; no production failure attributed to this.",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T01:19:32.932211+00:00",
+      "tests": 5,
+      "stderr_sha256": "c253244936940d0588c2d373c76797c3a7198fba6afbdb042d198b7f9b37f327",
+      "interpretation": "five regression tests passed after harness construction correction"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_matching_native_artifact.py",
+        "-v"
+      ],
+      "head_before": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+      "working_tree_dirty": true,
+      "started_utc": "2026-12-11T01:20:45.864307+00:00",
+      "source_sha256": {
+        "uta/matching.py": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+        "uta/service.py": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d",
+        "uta/storage.py": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813",
+        "uta/decision_audit.py": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e",
+        "uta/credit_artifact.py": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f",
+        "tests/test_matching_native_artifact.py": "924ea139ea9211c54336dce1eabcfe3640e7b0174c796fc1e7565bde7a8093c1"
+      },
+      "scope": "strengthened static artifact regression only; old artifact rejection and cycle bounds; no runtime edit or database",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T01:20:46.648939+00:00",
+      "tests": 6,
+      "stderr_sha256": "0570a5aa917d4d55482c8e784a4a309685e4c987914449d8d5da987b019996ea",
+      "interpretation": "six final regressions passed, including explicit old-artifact rejection and bounded cyclic structures"
+    }
+  ],
+  "existing_static_verification": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_credit_artifact.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T01:20:25.558487+00:00",
+      "finished_utc": "2026-12-11T01:20:27.628432+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8a1c021286ac1dd231610f6d7f54a3b3b664cf9156c0569ace680b73debb4969",
+      "tests": 18
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_credit_v2_code_binding.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T01:20:27.628610+00:00",
+      "finished_utc": "2026-12-11T01:20:27.940000+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "501316e59989f95075539e798b48e3ac81edc56d2cab00da618be6e44b49076f",
+      "tests": 4
+    },
+    {
+      "argv": [
+        "python",
+        "-c",
+        "import sys,unittest; sys.path.insert(0,'tests'); names=['test_credit_lease_observation_tag.LeaseObservationTagArtifactTests.test_complete_artifact_includes_tag_member_and_loaded_class_code','test_credit_lease_observation_tag.LeaseObservationTagArtifactTests.test_unsupported_objects_and_financial_code_constants_still_reject','test_credit_lease_observation_tag.LeaseObservationTagArtifactTests.test_enum_value_and_same_value_other_type_change_loaded_identity']; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(not result.wasSuccessful())"
+      ],
+      "started_utc": "2026-12-11T01:20:27.940201+00:00",
+      "finished_utc": "2026-12-11T01:20:28.298492+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5ac92b0d9677912f3cbe790033c82f6c338628a15d85113aab3c79856f64725c",
+      "tests": 3
+    }
+  ],
+  "direct_build_summary": {
+    "credit": {
+      "activation_permission": false,
+      "artifact_id": "credit-artifact:64a4d8700e17f86b687508322934741aa26434ff15680a8b494488e1eff39220",
+      "build_validate_roundtrip_current": true,
+      "loaded_engine_digest": "7da72792522c18f7d04a222e88e58883a0cfa9ec4ba620e03b4a1b512e413cb2",
+      "native_guard_root_constant_count": 13,
+      "native_guard_root_constants": {
+        "uta.decision_audit._MATCHING_NATIVE_AUDIT_DEFINITION": "69ad975badfdc04e8978fec043f1d001d28d86636500374529bf3915d93ecaf8",
+        "uta.matching._BOOK_AUDIT_BINDINGS": "69ad975badfdc04e8978fec043f1d001d28d86636500374529bf3915d93ecaf8",
+        "uta.matching._BOOK_DATABASE_BINDINGS": "50c1c09a8203dbbc360453f41152125517305a7422a39da42fec741ed2789633",
+        "uta.matching._BOOK_LEDGER_BINDINGS": "87195474a43fb99c7d2e72eb7924ae5d1951d229eaca7cf0a9e810ec577b8f23",
+        "uta.matching._BOOK_MATCHER_BINDINGS": "a3678be3ef4ec9c9d323721166be30d7950d44c5ed36714e634312f816a56307",
+        "uta.matching._BOOK_SERVICE_BINDINGS": "cad8723f88cdce4a48a621a0f40e89302c97aa7e8af719b7ae3d811eea3c1f1f",
+        "uta.matching._MATCHING_NATIVE_AUDIT_DEFINITION": "69ad975badfdc04e8978fec043f1d001d28d86636500374529bf3915d93ecaf8",
+        "uta.matching._MATCHING_NATIVE_DATABASE_DEFINITION": "50c1c09a8203dbbc360453f41152125517305a7422a39da42fec741ed2789633",
+        "uta.matching._MATCHING_NATIVE_EXCHANGE_DEFINITION": "cad8723f88cdce4a48a621a0f40e89302c97aa7e8af719b7ae3d811eea3c1f1f",
+        "uta.matching._MATCHING_NATIVE_LEDGER_DEFINITION": "87195474a43fb99c7d2e72eb7924ae5d1951d229eaca7cf0a9e810ec577b8f23",
+        "uta.service._MATCHING_NATIVE_EXCHANGE_DEFINITION": "cad8723f88cdce4a48a621a0f40e89302c97aa7e8af719b7ae3d811eea3c1f1f",
+        "uta.storage._MATCHING_NATIVE_DATABASE_DEFINITION": "50c1c09a8203dbbc360453f41152125517305a7422a39da42fec741ed2789633",
+        "uta.storage._MATCHING_NATIVE_LEDGER_DEFINITION": "87195474a43fb99c7d2e72eb7924ae5d1951d229eaca7cf0a9e810ec577b8f23"
+      },
+      "runtime_state_excluded": [
+        "_ACTIVE",
+        "_ACTIVE_LOCK",
+        "_CONTROL_DDL_OVERRIDE",
+        "_EXISTING_ONLY_OPEN",
+        "_REGISTRY",
+        "_REGISTRY_LOCK"
+      ],
+      "source_digest": "d1075bd5fb2f44a822b325cec532db00b9958f5cbd2ea1dce58f8559d48f7a2f",
+      "source_file_count": 66
+    },
+    "decision": {
+      "build_and_json_serialization": true,
+      "loaded_modules": [
+        "decision_audit",
+        "ledger",
+        "market",
+        "models",
+        "portfolio",
+        "products",
+        "reserve_kernel",
+        "service",
+        "storage"
+      ],
+      "manifest_sha256": "fc566e737c89ab5391b2479f6242f824ab0fc799ca43f09f5935bb1830d1c1ce",
+      "matching_loaded_authentication": false,
+      "source_digest": "d1075bd5fb2f44a822b325cec532db00b9958f5cbd2ea1dce58f8559d48f7a2f",
+      "source_file_count": 66
+    },
+    "scope": "static artifact build only; no DB, authority, archive execution or activation"
+  },
+  "direct_summary_command": [
+    "python",
+    "evidence/matching-artifact-definition-fix-20261211/build_summary.py"
+  ],
+  "direct_first_harness_result": {
+    "argv": [
+      "python",
+      "evidence/matching-artifact-definition-fix-20261211/build_summary.py"
+    ],
+    "head_at_execution": "4c6a09efcafb94d5514b94eeec9d80d38849e1f1",
+    "working_tree_dirty": true,
+    "exit_code": 1,
+    "script_sha256": "a51d5743cc261c910b8ab3406b886fed30c517971e7c37966d63f9635c1a97aa",
+    "stderr_sha256": "39723be3e6da44efc9851978a71e811522de9ceeafe95ad5088fa8674e401bca",
+    "classification": "report harness root-count assertion expected 9; actual credit artifact includes 13 roots because four defining registries are also imported aliases in matching; build/roundtrip/current checks completed before this assertion; not a production artifact failure"
+  },
+  "results": {
+    "new_final_artifact_regression_tests": 6,
+    "existing_credit_artifact_tests": 18,
+    "existing_credit_v2_code_binding_tests": 4,
+    "existing_lease_tag_static_identity_tests": 3,
+    "static_tests_total": 31,
+    "database_created": false,
+    "startup_or_actor_tests": false,
+    "matching_47_rerun_on_this_source": false,
+    "benchmark": false,
+    "financial_permission_granted": false
+  },
+  "content_contract": {
+    "credit_artifact_outer_format": 1,
+    "new_identity_required": true,
+    "guard_roots_fingerprinted_not_live_excluded": true,
+    "property_getters_executed": false,
+    "unknown_custom_descriptors_reject_without_hooks": true,
+    "cycle_depth_limit_retained": 16,
+    "old_artifact_mismatch_rejected": true,
+    "decision_loaded_module_scope_unchanged": 9,
+    "decision_matching_loaded_authentication": false,
+    "python_source_inventory": 66,
+    "complete_runtime_inventory": 67,
+    "note": "outer retained JSON format stays readable; new source/loaded-constant identity does not authorize old artifact/capability/seal reuse"
+  },
+  "runtime_inventory": {
+    "count": 67,
+    "changed_count": 5,
+    "changed": [
+      {
+        "path": "uta/credit_artifact.py",
+        "base_sha256": "7cd909bf0b84716f5bdf376149d7ccfdcb26bece9912112b5b82061bfb910ea9",
+        "new_sha256": "4fbe4c49571dff53d4137319dfcdecba7b31b163a9537c0acbd8d888c7afb04f"
+      },
+      {
+        "path": "uta/decision_audit.py",
+        "base_sha256": "0046dc943ddb1e075841e81e3c58c939c7468cfd8e0c5595c8a4d4d7ac27e514",
+        "new_sha256": "93ce03f5d616b56f975dcb602376ede11da305028a16620bf7f7ddbc560dcd7e"
+      },
+      {
+        "path": "uta/matching.py",
+        "base_sha256": "d94c31a760e17faaaea64da89ba3a181e3c48e44094a5ecf2af126515264786d",
+        "new_sha256": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff"
+      },
+      {
+        "path": "uta/service.py",
+        "base_sha256": "15a927e9feffc05d49991d5191c0aec19b1d2de30f922c13a3cb2b5dd8bc8a48",
+        "new_sha256": "4d585a7513e771270d3e7cbe9611b1d08e5b24ddb39871351eb114b1e580b88d"
+      },
+      {
+        "path": "uta/storage.py",
+        "base_sha256": "0ba11910d2b4896da60024dfad785c68f27b059d1110f2df46b8023bb71b23e3",
+        "new_sha256": "6d697a2a1dd1cff17d11ea6694747f702b86a820a794fe6656bce0ff48969813"
+      }
+    ],
+    "added": [],
+    "removed": [],
+    "complete_private_inventory_sha256": "5c84d26c533f89769f5d550c8cd62703dc8b4afc3c285bfcd17b2355e96bbd75"
+  },
+  "private_artifact_hashes": [
+    {
+      "name": "first-command-before.json",
+      "bytes": 1026,
+      "sha256": "e51a6127b48ad3465646ffee56c2499803b1ee5bb12acd2eeec97933128f8e25"
+    },
+    {
+      "name": "first-command-result.json",
+      "bytes": 1099,
+      "sha256": "a430b3789bf33422bcd1838b5907f3ed8de7ae917ab15a9d668ee2a708f69a57"
+    },
+    {
+      "name": "first-unittest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "first-unittest.stderr",
+      "bytes": 12427,
+      "sha256": "45a177fc53c08f36f5234ab337eda85f8408583099f953307ae11e54856dd679"
+    },
+    {
+      "name": "second-command-before.json",
+      "bytes": 1026,
+      "sha256": "02dc074812dad82804597df92e4ec5b11b5cb77d7f7807bda256197dfa67d6aa"
+    },
+    {
+      "name": "second-command-result.json",
+      "bytes": 1099,
+      "sha256": "961dbb410bbdf093b682a3ffc9e83bed92c1be22f21a0e8783f0fe0a9df8edd0"
+    },
+    {
+      "name": "second-unittest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "second-unittest.stderr",
+      "bytes": 2086,
+      "sha256": "9f872d4c2e4e10b37e9a35c23617789ee9c76d301ac7fe1fc28a98bbb2c57016"
+    },
+    {
+      "name": "third-command-before.json",
+      "bytes": 1238,
+      "sha256": "a7a684b03aeeaee650201cbc5cc4451e84319ca25f00f2c7f97e183cd91301b8"
+    },
+    {
+      "name": "third-command-result.json",
+      "bytes": 1311,
+      "sha256": "31acc58922fc9d35f5879cc51f8c3c2a616d8f0830916660c5b1b8f0d21e4d90"
+    },
+    {
+      "name": "third-unittest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "third-unittest.stderr",
+      "bytes": 1157,
+      "sha256": "c253244936940d0588c2d373c76797c3a7198fba6afbdb042d198b7f9b37f327"
+    },
+    {
+      "name": "fourth-command-before.json",
+      "bytes": 1155,
+      "sha256": "e5141ef01f811e18072ad36c961a181248b977855348adfb7017f155638c913f"
+    },
+    {
+      "name": "fourth-command-result.json",
+      "bytes": 1228,
+      "sha256": "b193b7b425e8239bee5ee00f8890ddcfcc430c95b09bd5b2499859cdf2a4682f"
+    },
+    {
+      "name": "fourth-unittest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fourth-unittest.stderr",
+      "bytes": 1384,
+      "sha256": "0570a5aa917d4d55482c8e784a4a309685e4c987914449d8d5da987b019996ea"
+    },
+    {
+      "name": "verification-result.json",
+      "bytes": 2779,
+      "sha256": "d45e6a769248354df47f904cc4e5662f095ac6cf6b05cdca98b3019a5a71232d"
+    },
+    {
+      "name": "case-0.stderr",
+      "bytes": 3271,
+      "sha256": "8a1c021286ac1dd231610f6d7f54a3b3b664cf9156c0569ace680b73debb4969"
+    },
+    {
+      "name": "case-1.stderr",
+      "bytes": 890,
+      "sha256": "501316e59989f95075539e798b48e3ac81edc56d2cab00da618be6e44b49076f"
+    },
+    {
+      "name": "case-2.stderr",
+      "bytes": 720,
+      "sha256": "5ac92b0d9677912f3cbe790033c82f6c338628a15d85113aab3c79856f64725c"
+    },
+    {
+      "name": "direct-build-summary.stderr",
+      "bytes": 391,
+      "sha256": "39723be3e6da44efc9851978a71e811522de9ceeafe95ad5088fa8674e401bca"
+    },
+    {
+      "name": "direct-build-first-harness-result.json",
+      "bytes": 679,
+      "sha256": "ab93bb9c55044260a73d6c8e59deb32bb6854c5e96e80b4b59175d50df6d24bb"
+    },
+    {
+      "name": "direct-build-second-summary.json",
+      "bytes": 2864,
+      "sha256": "9c5c9b87aed3f63ca6d39676c15ca3d9be9e555cfecf4bf33e3098c9714a26dc"
+    },
+    {
+      "name": "direct-build-second-summary.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime-inventory-67-five-files.json",
+      "bytes": 11636,
+      "sha256": "5c84d26c533f89769f5d550c8cd62703dc8b4afc3c285bfcd17b2355e96bbd75"
+    }
+  ],
+  "independent_review": "pending; earlier matching47/native differential passed on1e41 only and do not substitute artifact verification here"
+}

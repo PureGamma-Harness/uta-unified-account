@@ -1,0 +1,201 @@
+{
+  "after_equal": true,
+  "before_equal": true,
+  "manual_expected_maker_prices": [
+    "101",
+    "101",
+    "101"
+  ],
+  "manual_expected_trade_count": 3,
+  "matching_source_sha256": "0dfb6d87daedc7138803461d8917844469b1127add06f066782f2b07ffd984ff",
+  "passed": true,
+  "production_approved": false,
+  "result_equal": true,
+  "runs": [
+    {
+      "after_sha256": "1fef8a89ee6d969a280e5e3bb40d06957c2ea6926636a2749ef2c5dcba1f80e3",
+      "before_sha256": "df08e1ea4ad54754749f69df7ff59934d7231c24ef4797ecef53eafcac2acb87",
+      "full_book_queries": 4,
+      "name": "scan",
+      "point_queries": 0,
+      "point_query_plan": [
+        {
+          "detail": "SEARCH uta_orders USING INDEX sqlite_autoindex_uta_orders_1 (account_id=? AND order_id=?)",
+          "id": 3,
+          "notused": 39,
+          "parent": 0
+        }
+      ],
+      "reconcile_status": "passed",
+      "result": {
+        "attempts": 3,
+        "batch_exhausted": false,
+        "blocked": [],
+        "cancelled_orders": [],
+        "confirmed_trades": 3,
+        "market_version": 1,
+        "symbol": "BTC-PERP",
+        "trades": [
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483:b",
+            "buy_filled_before": "0",
+            "buy_order_id": "older-bid",
+            "buy_version": 3,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "bob",
+            "sell_fill_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-0",
+            "sell_version": 3,
+            "sequence": 1,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483"
+          },
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4:b",
+            "buy_filled_before": "1",
+            "buy_order_id": "older-bid",
+            "buy_version": 4,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "carol",
+            "sell_fill_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-1",
+            "sell_version": 3,
+            "sequence": 2,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4"
+          },
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22:b",
+            "buy_filled_before": "2",
+            "buy_order_id": "older-bid",
+            "buy_version": 5,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "dave",
+            "sell_fill_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-2",
+            "sell_version": 3,
+            "sequence": 3,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22"
+          }
+        ]
+      },
+      "snapshot_eligible": false,
+      "strict_verify": {
+        "ledger_events": 10,
+        "matches": 3,
+        "paired_fills": 6,
+        "unpaired_fills": 0
+      }
+    },
+    {
+      "after_sha256": "1fef8a89ee6d969a280e5e3bb40d06957c2ea6926636a2749ef2c5dcba1f80e3",
+      "before_sha256": "df08e1ea4ad54754749f69df7ff59934d7231c24ef4797ecef53eafcac2acb87",
+      "full_book_queries": 1,
+      "name": "native",
+      "point_queries": 10,
+      "point_query_plan": [
+        {
+          "detail": "SEARCH uta_orders USING INDEX sqlite_autoindex_uta_orders_1 (account_id=? AND order_id=?)",
+          "id": 3,
+          "notused": 39,
+          "parent": 0
+        }
+      ],
+      "reconcile_status": "passed",
+      "result": {
+        "attempts": 3,
+        "batch_exhausted": false,
+        "blocked": [],
+        "cancelled_orders": [],
+        "confirmed_trades": 3,
+        "market_version": 1,
+        "symbol": "BTC-PERP",
+        "trades": [
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483:b",
+            "buy_filled_before": "0",
+            "buy_order_id": "older-bid",
+            "buy_version": 3,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "bob",
+            "sell_fill_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-0",
+            "sell_version": 3,
+            "sequence": 1,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:06386effb54fc974df26efdbd5143a0254d42aba4e45e09deb0044b90fe54483"
+          },
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4:b",
+            "buy_filled_before": "1",
+            "buy_order_id": "older-bid",
+            "buy_version": 4,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "carol",
+            "sell_fill_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-1",
+            "sell_version": 3,
+            "sequence": 2,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:d69ea55e5fcc21a8d0dc49185a40bdd01bafd0678d3f8c46a55a9dac040223a4"
+          },
+          {
+            "buy_account_id": "alice",
+            "buy_fill_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22:b",
+            "buy_filled_before": "2",
+            "buy_order_id": "older-bid",
+            "buy_version": 5,
+            "created_at": "2026-12-11T00:00:00+00:00",
+            "market_version": 1,
+            "price": "101",
+            "quantity": "1",
+            "sell_account_id": "dave",
+            "sell_fill_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22:s",
+            "sell_filled_before": "0",
+            "sell_order_id": "ask-2",
+            "sell_version": 3,
+            "sequence": 3,
+            "symbol": "BTC-PERP",
+            "trade_id": "match:07d8d29747bde275bc1c256bcde3f379cd197aa097ddd5672c0461d44ff42b22"
+          }
+        ]
+      },
+      "snapshot_eligible": true,
+      "strict_verify": {
+        "ledger_events": 10,
+        "matches": 3,
+        "paired_fills": 6,
+        "unpaired_fills": 0
+      }
+    }
+  ],
+  "scope": "one fixed audited native three-fill temporary synthetic batch; no throughput claim",
+  "source_commit": "1e41bd4fd819010ce7caae2757032858882ba655",
+  "tps_claim": null
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_credit_artifact.py",
+    "-v"
+  ],
+  "cwd": "/workspace/uta-pr76-copy-cache-fix-20261211",
+  "tested_commit": "0c175d48a3b1fa795743864ce3315795a9734efa",
+  "timeout_seconds": 120,
+  "environment_overrides": {
+    "TMPDIR": "/workspace/pr76-copy-cache-forward-20261211/credit-artifact/fresh-fixtures",
+    "PYTHONHASHSEED": "0"
+  },
+  "scope": "One normal regression round on exact PR76-plus-copyfix source. Standard unittest CLI with fresh temporary synthetic fixtures; no fullsuite/native-fault/oldPID/custom probe/CI rerun. Source identity differs from historical authorities; no adoption/reseal."
+}

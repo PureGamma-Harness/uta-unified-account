@@ -1,0 +1,381 @@
+{
+  "artifacts": {
+    "credit-code-artifact.json": {
+      "sha256": "063890fcadc1498794e336985fa7a45672cab740043604046d454a137cdc7848",
+      "source_digest": "6227cc5c5d18dcaf163cfcb7bda7db5aa58dc32abecab6a2a63c14fdffcf4faa"
+    },
+    "decision-code-artifact.json": {
+      "sha256": "bc36817ff85216107e3614783a17896caeaa6f12e746d98ed753ac7a24c1b8c0",
+      "source_digest": "6227cc5c5d18dcaf163cfcb7bda7db5aa58dc32abecab6a2a63c14fdffcf4faa"
+    }
+  },
+  "author_pure_run": {
+    "actual_exit_code": 0,
+    "duration_seconds": 0.9520669590001489,
+    "invocation_sha256": "33637d7f4eaa8fb09e22982ec8d49a7a0ebb66c38345f647630fe404005a1d94",
+    "stderr_sha256": "fa8dfabd5b9bc103feb8aff86cfdf33b54ff0ea087aa7d428dc0d42c72c87ccb",
+    "tests": 10
+  },
+  "causal_diagnostic": {
+    "current_target_script_sha256": "d44e0092db9ede5e19ed56f6bcd83a0c35671188802edbd125338c0db5053c81",
+    "invocation_sha256": "b13860fc2dc6226376605d22db6c7694459c2127ca991fe6cc04af37887259ce",
+    "scope": "Original03d uses object.__new__+stdlibcopy. Review read current diagnostic source and pinned original stdout/exit/runtime. Invocation pins wrapper, not target diagnostic source bytes at execution. Historical fullsuite worker namespaces were not captured.",
+    "stdout_sha256": "8b73ae3b3b6e161773409be9c1ce2c2dfea9ebb96aa55936a6488e7af6a5898a",
+    "wrapper_capture_sha256": "386a3172d4a678b397b6cdfcae2a4d51fde4ae92289f875dd595fe0c7d28e3a6"
+  },
+  "checks": [
+    {
+      "check": "runtime:uta/__init__.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/__main__.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/acceptance.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/admission.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/api.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/bridge.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/configuration.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_artifact.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_audit_v2.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_audit_v2_replay.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_fifo_v2.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_native.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_native_v2.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_policy.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_transition.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/credit_v2_payload_contract.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/cross_decimal_kernel.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/cutover.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/dashboard.html",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/decision_audit.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_batches.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_cli.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_commands.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_gateway.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_liquidation.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_process.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/durable_views.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/examples.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/existing_services.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/failure_diagnostics.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/funding_hold_pure.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/funding_local.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/funding_obligations.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/gateway.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/ledger.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/liquidation.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/market.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/market_cache.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/matching.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/migration.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/models.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/ops.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/perpetual_funding.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/portfolio.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/private_stream_codec.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/products.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/reconciliation.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/request_signing.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/reservations.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/reserve_kernel.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/risk.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/scenario_margin.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/server.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/service.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/shadow_adapter.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/shard_admission.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/sharding.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/simulator.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/spot.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/startup.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/storage.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/store.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/supervisor.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/vertical.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/worker.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime:uta/writer_fence.py",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime67_current_freeze",
+      "result": "PASS"
+    },
+    {
+      "check": "matching_gate_exact_2b",
+      "result": "PASS"
+    },
+    {
+      "check": "definition_cache:ExchangeService",
+      "result": "PASS"
+    },
+    {
+      "check": "definition_cache:DurableLedger",
+      "result": "PASS"
+    },
+    {
+      "check": "03d_stdout_hash_and_exit",
+      "result": "PASS"
+    },
+    {
+      "check": "03d_service_ledger_copy_cause",
+      "result": "PASS"
+    },
+    {
+      "check": "03d_wrapper_pin_only",
+      "result": "PASS"
+    },
+    {
+      "check": "test_copies_exact_path",
+      "result": "PASS"
+    },
+    {
+      "check": "all_old_pure_tests_unchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "added_pure_copy_slots_cases",
+      "result": "PASS"
+    },
+    {
+      "check": "author_minimum_pure10",
+      "result": "PASS"
+    },
+    {
+      "check": "artifact_current_source:decision-code-artifact.json",
+      "result": "PASS"
+    },
+    {
+      "check": "artifact_current_source:credit-code-artifact.json",
+      "result": "PASS"
+    },
+    {
+      "check": "fullsuite_failure_retained",
+      "result": "PASS"
+    }
+  ],
+  "limitations": [
+    "Prior601 staticPASS is not fullsuitePASS; prior2b2369/15F remains failed.",
+    "Rev2 runtime pin stays9b346, current956 source remains unqualified for actual native shared-gate capture. Independentrev3 must remainSOURCE/pureonly with native qualificationPENDING.",
+    "No worker, SIGSTOP,kill,faultprobe,H1/customprobe,SQL,DBactor or fullsuite was executed by this review.",
+    "Exact-type/rawdescriptor checks remain unchanged; subclasses scan. A mutable definition-time list cache is not a Python sandbox.",
+    "Observed author10purePASS does not establish fullsuite,capacity or production acceptance."
+  ],
+  "parent": "2b7800988941f7aeaa6ce51849ab40c3eb27fc17",
+  "prior_fullsuite": {
+    "actual_outer_exit": 1,
+    "errors": 0,
+    "failures": 15,
+    "native_gate_failures": 13,
+    "rev2_source_binding_failures": 2,
+    "skipped": 0,
+    "status": "FAILED_NOT_REWRITTEN",
+    "test_log_sha256": "fb53392ab20cd4d3cca169148ddc8ab2bcd7fb80812b6284f2e94d2c83cc5c89",
+    "tests": 2369
+  },
+  "python_source_digest": "6227cc5c5d18dcaf163cfcb7bda7db5aa58dc32abecab6a2a63c14fdffcf4faa",
+  "review_target_commit": "4cb8feb875324ed6c642ff3485ab977abc3ecd60",
+  "reviewer_first_preparation_error": {
+    "cause": "Reviewer initially treated capture_source_sha256 as target diagnostic hash; capture.py shows it pins the wrapper itself.",
+    "error": "AssertionError: diagnostic_source_pin",
+    "resolution": "Record wrapper pin and current target hash separately; retain historical target-source binding limit, rather than change expected target hash."
+  },
+  "runtime_tree_sha256": "00d8bd43ee36fe8d792b39f13b126c4d3d2573af49b138b5f5c686795252dedf",
+  "schema": 1,
+  "status": "PASS_COPY_CACHE_DELTA_CODE_AND_OBSERVED_PURE_TESTS_ONLY"
+}

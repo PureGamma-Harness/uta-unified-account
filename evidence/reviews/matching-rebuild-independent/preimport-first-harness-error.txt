@@ -1,0 +1,11 @@
+First counterexample harness invocation, candidate c97e74dae74c81e4ab841be34a7a1fec26860e85:
+python evidence/reviews/matching-rebuild-independent/preimport_class_extension.py /workspace/matching-rebuild-independent-first-preimport-20261211 c97e74dae74c81e4ab841be34a7a1fec26860e85
+
+Exit 1 before any UTA import or database creation:
+Traceback (most recent call last):
+  File "/workspace/uta-matching-rebuild-independent-20261211/evidence/reviews/matching-rebuild-independent/preimport_class_extension.py", line 17, in <module>
+    from uta.market import MarketSnapshot
+ModuleNotFoundError: No module named 'uta'
+
+The harness was corrected to add the explicitly selected source root to sys.path.
+This is a harness setup failure, not an observed target behavior or completed differential.
