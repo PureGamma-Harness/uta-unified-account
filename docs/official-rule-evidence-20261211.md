@@ -2,6 +2,16 @@
 
 本批基于 `6f4cdf42efc9cc8cb3593a6c11742599c62a84df`，只更新文档与证据数据。没有修改运行时、本系统政策、产品开关、规则参数或真实人员签字。真实账户、行情与事故数据没有授权；现有本地规则案例继续仅指合成数据，生产状态仍为 **NO_GO**。
 
+## 新授权 scope 已完成，独立 RAW/语义复核待审
+
+修正后的 collector `33b54e2b` 通过[独立 CODE 审查](official-collector-33b54e2b-independent-code-review.md)后，root 授权另建一次公开文档采集范围。新 [GO plan](../evidence/sources/official-20261211-new-scope/request-plan-go.json) 先提交为 `c45c8cd3`，再使用相同 reviewed 源码 hash、相同 8 个 URL 与限额，向全新 private/output 路径执行**一次**；此前首轮与 v2/v3 NO_GO 提案均未改写。
+
+实际 02:26:33.784–02:26:40.133 UTC、外层 6.349279444 秒，10 requests、10 unique URL，8 个终端均 HTTP200。显式 `read1(n)` returned body 总计 **3,799,638B**，两个中间重定向正文显式读取为 0，未出现 Budget poison；collector exit **1**、记录器 exit **0**。这只说明此次应用返回正文计数落在该限额内，不证明 OS/wire/TLS/parser byte cap 或 native 硬时限。实际 argv、UTC/monotonic 与退出码见[原始收据](../evidence/sources/official-20261211-new-scope/run-result.json)，逐页元数据与 hash 见[原始响应](../evidence/sources/official-20261211-new-scope/responses.json)。各页只记录 elapsed，未记录单页绝对 UTC；只主张外层收据的时间窗口。
+
+七个终端 body 完整，但作者本地正文检查仍保留**六项有限文档观察、两项内容 GAP**：Binance PM 仍到达 2MiB，SHA 只标识截断前缀；Binance SPAN 专页仍为无目标 marker 的 HTTP200 泛页面。marker、标题、正文 hash 与窄解读见[作者评估](../evidence/sources/official-20261211-new-scope/assessment.json)，所有外部真实参数仍为 `UNDETERMINED`。八份提取可见正文与首轮一致；CME 两份 raw HTML 各增加 1B，不证明风险规则或参数改变。
+
+新 scope 的 22 个 private 对象均有[独立 size/hash 清单](../evidence/sources/official-20261211-new-scope/raw-object-manifest.json)，raw 和全文不进 Git，目录 0700、文件 0600。公开仅新增短解读和 hash，没有新增第三方引文。[新追溯表](../evidence/sources/official-20261211-new-scope/traceability.csv)绑定同一套本地政策与既有 test ID；本次没有运行金融测试。当前为作者结果，**独立 RAW/语义复核待审**，CODE 审查不代替 RAW 验收。此次一次性 GO 已消费，不能再次调用该计划；没有重试或额外 HTTP。
+
 ## 首轮冻结：预算验收 BLOCKED
 
 恢复后静态复核发现，原 collector 只重写 `redirect_request`，默认 `HTTPRedirectHandler.http_error_302` 随后仍执行无 size 的 **`fp.read()`**，再递归请求下一页。两个中间响应的正文没有进入终端计数；**首轮整体实际读取量为 UNDETERMINED，不能声明满足 2MiB/16MiB 全读取预算，预算验收 BLOCKED**。原 README/计划/receipt 中暗示完整预算受控的文字仅作为原始记录保留，已由本更正取代；旧 README 的复跑命令不得据此执行。
@@ -38,7 +48,7 @@
 
 还须保留组件适用边界：Cross 参考计算器把 `E=MM=0` 判不安全；持久 supervisor 对无仓位、无负债的零账户判 `NORMAL`。两者分别由 `test_maintenance_equality_is_unsafe_even_with_zero_mm` 与 `test_flat_zero_account_is_normal_and_flat_negative_equity_is_bankrupt` 覆盖。`MM=0` 时展示比率为 `null` 不是统一的触发规则，资料刷新不会把这两项既有政策合并或改写。
 
-## 新 collector 提案：NO_GO，没有新 HTTP
+## collector 修正提案与独立 CODE
 
 原 v2 候选 `b033c7f9` 已由[独立审查](official-collector-b033-independent-code-review.md)判 **BLOCKED**：标准库 `read1` 可在 Content-Length 未满足时返回空值，被误判全文；计数契约异常后，共享 Budget 未阻止下一目标继续 open/read。原 v2 源码、NO_GO 计划及 19-PASS 作者日志原样保留，它们未发现这两项问题，不能当作 v2 验收。
 
