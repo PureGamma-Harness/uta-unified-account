@@ -78,6 +78,8 @@ sequenceDiagram
 
 实现依据：[Simulator.execute / _prepare / _transition](../uta/simulator.py)，[Store.apply / _apply / _transaction](../uta/store.py)，[HTTP 错误映射](../uta/server.py)。数据库异常会使本次事务失败，HTTP 返回 503；响应丢失时不能据此判断命令未提交，须用原请求重试。已提交回执的查找先于当前版本比较，所以旧命令可在账户版本继续推进后恢复原结果。业务拒绝不写入成功事件。
 
+HTTP 处理与提交状态须分别判断：[Handler._handle](../uta/server.py) 还为其他未分类异常提供 500 兜底，而响应的序列化和发送发生在存储调用返回之后。500 或连接中断不能证明命令未提交；原请求核对、同 ID 重试及错误正文的边界见 [HTTP 错误与重试](simulator.md)。
+
 ## 批量提交与账户分片
 
 `Simulator` 在 `shards=1` 时使用单个 `Store`；`shards=2..64` 时使用 `ShardedStore`。路由为 `int(SHA256(account_id), 16) % shards`，记录在分片目录的 `manifest.sqlite3` 中。分片数和路由在首次创建后固定；重开必须提供相同配置，不支持在线重新分片。

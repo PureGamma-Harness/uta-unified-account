@@ -91,7 +91,10 @@
 | 408 | 读取请求体时发生套接字超时，错误为 `request body timed out`；此时尚未调用模拟器方法 |
 | 409 | 账户已存在、版本不匹配，或已用命令 ID 与原载荷/预期版本冲突 |
 | 413 / 415 | 请求体超过 64 KiB / Content-Type 不符合要求 |
+| 500 | 未分类的服务端处理异常，标准错误为 `internal simulator error`；命令请求须保留原请求核对结果，不能据此判断命令未提交 |
 | 503 | 活动请求已满或存储不可用；活动请求已满时附 `Retry-After: 1`，存储错误未承诺该响应头 |
+
+[Handler._handle](../uta/server.py) 在调用路由及发送响应期间捕获其他未分类异常，尝试返回 `{"error":"internal simulator error"}` 和 500。它与业务拒绝的 400、版本或载荷冲突的 409、存储错误的 503 分别处理。数据库提交先于 HTTP 响应的序列化与发送；对命令请求，500 不是事务回滚凭据，应按下文的结果不确定规则查询或使用原 ID、版本及载荷重试。`BrokenPipeError`、`ConnectionResetError`、`TimeoutError` 分支只关闭连接，不承诺 JSON 错误正文；客户端也不能把连接中断或无法解析响应当作命令未提交。
 
 上述 POST 路由在来源校验通过后，先由 [Handler._body](../uta/server.py) 按以下顺序读取和校验请求体，通过后才调用模拟器方法：
 
