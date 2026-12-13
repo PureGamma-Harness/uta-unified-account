@@ -1,0 +1,2004 @@
+{
+  "actual_dispatch_performed": false,
+  "all_requests_unchanged": true,
+  "case_count": 16,
+  "cases": [
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-30000000-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 30000000,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "dd6731241f9d7f93722434b2fc5e5c2b47eafe0bb6a8efc888a20b15dcd468f2",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-false",
+        "input": {
+          "records": [
+            {
+              "action": {
+                "allocation_id": "synthetic-root-encumbrance",
+                "scope": {
+                  "account_id": "independent-synthetic-account",
+                  "authority_generation": "synthetic-generation-1",
+                  "authority_id": "independent-synthetic-authority",
+                  "settlement_asset": "USD",
+                  "usd_scale": 2
+                }
+              },
+              "attempts": 1,
+              "deadline_us": 30000000,
+              "default_review": false,
+              "last_dispatch_us": 30000000,
+              "observed_highwater_us": 30000000,
+              "policy": {
+                "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+                "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+                "format": 1,
+                "max_query_attempts": 4,
+                "max_wait_us": 30000000,
+                "min_query_interval_us": 5000000,
+                "policy_id": "independent-synthetic-deadline-30s"
+              },
+              "revision": 1,
+              "started_us": 0
+            }
+          ]
+        },
+        "op": "wait_records",
+        "schema": 3
+      },
+      "request_sha256": "5aa4fc22ebed6c64e439bb5834d0717745c2b16f40e83f0a49a1bc23c51cc61b",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-30000000-true",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 30000000,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "46e6cdba91c7bb71885f984c3f20f15bb652f61105840d88a582726b6623f926",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-true",
+        "input": {
+          "records": [
+            {
+              "action": {
+                "allocation_id": "synthetic-root-encumbrance",
+                "scope": {
+                  "account_id": "independent-synthetic-account",
+                  "authority_generation": "synthetic-generation-1",
+                  "authority_id": "independent-synthetic-authority",
+                  "settlement_asset": "USD",
+                  "usd_scale": 2
+                }
+              },
+              "attempts": 1,
+              "deadline_us": 30000000,
+              "default_review": true,
+              "last_dispatch_us": 30000000,
+              "observed_highwater_us": 30000000,
+              "policy": {
+                "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+                "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+                "format": 1,
+                "max_query_attempts": 4,
+                "max_wait_us": 30000000,
+                "min_query_interval_us": 5000000,
+                "policy_id": "independent-synthetic-deadline-30s"
+              },
+              "revision": 1,
+              "started_us": 0
+            }
+          ]
+        },
+        "op": "wait_records",
+        "schema": 3
+      },
+      "request_sha256": "daeac4e9b9593a03f230a62aa6cc1be0e4c8ea1710ab2b6d624643d4261aad57",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000000-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-30000001-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 30000001,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "dfbf925fe7dc2ce8a80ef6bd84c5baaf05ac56c58996dcf9dec5d6eeec70371a",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-false",
+        "input": {
+          "records": [
+            {
+              "action": {
+                "allocation_id": "synthetic-root-encumbrance",
+                "scope": {
+                  "account_id": "independent-synthetic-account",
+                  "authority_generation": "synthetic-generation-1",
+                  "authority_id": "independent-synthetic-authority",
+                  "settlement_asset": "USD",
+                  "usd_scale": 2
+                }
+              },
+              "attempts": 1,
+              "deadline_us": 30000000,
+              "default_review": false,
+              "last_dispatch_us": 30000001,
+              "observed_highwater_us": 30000001,
+              "policy": {
+                "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+                "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+                "format": 1,
+                "max_query_attempts": 4,
+                "max_wait_us": 30000000,
+                "min_query_interval_us": 5000000,
+                "policy_id": "independent-synthetic-deadline-30s"
+              },
+              "revision": 1,
+              "started_us": 0
+            }
+          ]
+        },
+        "op": "wait_records",
+        "schema": 3
+      },
+      "request_sha256": "e727916ca18146ecc521b37edabb01e3224feee8f42ff6f5a1b3c4bbcf6ea5f6",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-false",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-30000001-true",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 30000001,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "8f0904eff32d962b4e2d561ab4f51327d7a497bc33c9d0ce185206413b9ccc48",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-true",
+        "input": {
+          "records": [
+            {
+              "action": {
+                "allocation_id": "synthetic-root-encumbrance",
+                "scope": {
+                  "account_id": "independent-synthetic-account",
+                  "authority_generation": "synthetic-generation-1",
+                  "authority_id": "independent-synthetic-authority",
+                  "settlement_asset": "USD",
+                  "usd_scale": 2
+                }
+              },
+              "attempts": 1,
+              "deadline_us": 30000000,
+              "default_review": true,
+              "last_dispatch_us": 30000001,
+              "observed_highwater_us": 30000001,
+              "policy": {
+                "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+                "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+                "format": 1,
+                "max_query_attempts": 4,
+                "max_wait_us": 30000000,
+                "min_query_interval_us": 5000000,
+                "policy_id": "independent-synthetic-deadline-30s"
+              },
+              "revision": 1,
+              "started_us": 0
+            }
+          ]
+        },
+        "op": "wait_records",
+        "schema": 3
+      },
+      "request_sha256": "6273bfbc02e208f8e0990cd4a46548283b4886fdb77638a33a417dbc27b5b6e1",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-INVALID-COLLECTION-30000001-true",
+        "diagnostic_code": "REJECTED_INPUT_OR_PRECONDITION",
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "REJECT",
+        "value": null
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 29999999,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "5a6ac3ea21646d14c597e5f0fe0ff53009df293efbdea5e3d50e5c67b5434726",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 2,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "1cc913f7a72cc6ecb8a73c013260c222a74fe08ded6ab48855ebd3b0de7a036e",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-true",
+        "input": {
+          "dispatch_query": true,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 29999999,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "2b99205846aa4eead51eade3228ab02a19b924fcbc91e400b59d78843d6eeb87",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-true",
+        "input": {
+          "dispatch_query": true,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 2,
+          "now_us": 30000000,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "59a62cfd50cd8648db14a5d666cfaf023c87cbf98ec491d61493916f2c446663",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000000-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000000,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 29999999,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "63817b754fea679e41a8f7401d3d95434eda6f9f76e6d40d84df82db1d9a4c3d",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-false",
+        "input": {
+          "dispatch_query": false,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 2,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "1008e698bc720665373d27e85d9bbce410b46f6ab6a7223f762fbc2093567b0f",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-false",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-true",
+        "input": {
+          "dispatch_query": true,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 1,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": false,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 29999999,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 1,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "264a9b52d5f5a320c7409a2d97ef27977f0b5c83fc47d10cf1786d830dba4919",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-LATE-OBSERVATION-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    },
+    {
+      "manual_expected": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "manual_reference_typed_equal": true,
+      "manual_target_typed_equal": true,
+      "reference": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "reference_request_unchanged": true,
+      "reference_target_typed_equal": true,
+      "request": {
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-true",
+        "input": {
+          "dispatch_query": true,
+          "expected_policy_digest": "2d9729d9056d230510fb30d784f92985b05a9c9f670f158cf4e3077e97868267",
+          "expected_revision": 2,
+          "now_us": 30000001,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        },
+        "op": "wait_preview",
+        "schema": 3
+      },
+      "request_sha256": "07dcfd00407eedac40fb2b1c193c8f90a9c4798a41019d0fece39f2b3a021a30",
+      "request_unchanged": true,
+      "target": {
+        "activation_permission": false,
+        "case_id": "INDEPENDENT-VALID-STICKY-30000001-true",
+        "diagnostic_code": null,
+        "hash_wire": "CODE_CONTRACT_IMPLEMENTED_NOT_RUN",
+        "schema": 3,
+        "status": "OK",
+        "value": {
+          "activation_permission": false,
+          "holds_unchanged": true,
+          "outcome": "DEFAULT_REVIEW",
+          "query_counted": false,
+          "record": {
+            "action": {
+              "allocation_id": "synthetic-root-encumbrance",
+              "scope": {
+                "account_id": "independent-synthetic-account",
+                "authority_generation": "synthetic-generation-1",
+                "authority_id": "independent-synthetic-authority",
+                "settlement_asset": "USD",
+                "usd_scale": 2
+              }
+            },
+            "attempts": 1,
+            "deadline_us": 30000000,
+            "default_review": true,
+            "last_dispatch_us": 29999999,
+            "observed_highwater_us": 30000001,
+            "policy": {
+              "clock_policy": "TRUSTED_UTC_PERSISTENT_HIGH_WATERMARK",
+              "expiry_action": "DEFAULT_REVIEW_PRESERVE_DEBT_FREEZE_AND_OUTBOX",
+              "format": 1,
+              "max_query_attempts": 4,
+              "max_wait_us": 30000000,
+              "min_query_interval_us": 5000000,
+              "policy_id": "independent-synthetic-deadline-30s"
+            },
+            "revision": 2,
+            "started_us": 0
+          }
+        }
+      },
+      "target_request_unchanged": true
+    }
+  ],
+  "expectation_basis": "public 2bb wait rule; last_dispatch strictly before first deadline",
+  "manual_reference_matches": 16,
+  "manual_target_matches": 16,
+  "production_approved": false,
+  "reference_target_matches": 16,
+  "scope": "finite pure synthetic supplied-history boundaries only",
+  "source_commit": "9644e62ccb11fcd6fe2ec41851884fbd119021bd",
+  "source_file_sha256": {
+    "docs/funding-hold-d1-contract-v2.md": "9103e84dff6f2d93cf9daf226a57cdb1e274a7d99dfaf0cf3a98b6b0f7f80b96",
+    "tests/funding_hold_target_adapter_v3.py": "5953f9b5ccc1730f1ebb2d57707d73b339376a9a96159f244a1e256241eb6821",
+    "tests/reference_funding_hold_d1_v3.py": "bc8532370fbb32e36ccdc0a5aa254dfa3e442390352c7e362fd25b69f3e3a2fa",
+    "uta/funding_hold_pure.py": "08f9097f0ae3a3c51f3c148d6c283a7012d8461e202478e1bdb7be478340c350"
+  }
+}

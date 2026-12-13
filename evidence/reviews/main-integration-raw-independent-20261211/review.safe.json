@@ -1,0 +1,277 @@
+{
+  "status": "PASS_WITHIN_READ_ONLY_RAW_REVIEW_SCOPE",
+  "tested_source": "8af7584c0a2fb184246a492b1913c17301966bd8",
+  "tested_tree": "b050e7d90935435c8bd0b03e31de7d9b8cab49d7",
+  "final_metadata_source": "e0ea736c083e57764f203c1e0948e15912bd620c",
+  "public_manifest_verified": 94,
+  "same_name_raw_copies_verified": 86,
+  "renamed_sparse_raw_files_verified": 3,
+  "read_budget": {
+    "unique_files": 256,
+    "bytes": 8952105,
+    "largest_file_bytes": 1837421,
+    "max_files": 512,
+    "max_bytes": 67108864,
+    "max_single_file_bytes": 8388608
+  },
+  "scopes": [
+    {
+      "scope": "first-sparse-fullsuite",
+      "summary": {
+        "tests_run": 2321,
+        "failures": 1,
+        "errors": 7,
+        "skipped": 0,
+        "duration_seconds": 364.8096592139999,
+        "worker_exit_code": 1,
+        "passed": false,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "production_approved": false
+      },
+      "native_test_summary": [
+        "2321",
+        "363.596"
+      ],
+      "native_status": "FAILED (failures=1, errors=7)",
+      "outer_elapsed_seconds": 364.96908686899997,
+      "outer_command": [
+        "python",
+        "tools/run_validation.py",
+        "--output",
+        "/workspace/uta-integration-20261211-evidence/final-fullsuite"
+      ],
+      "native_command_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/uta-main-integration-20261211/tools/run_validation.py",
+        "--output",
+        "/workspace/uta-integration-20261211-evidence/final-fullsuite"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PYTHONHASHSEED": null,
+        "PYTHONPATH": null,
+        "PYTHONDONTWRITEBYTECODE": null
+      },
+      "source_manifest_files": 418,
+      "source_manifest_digest": "88683409b81de12c9a7fba2f82c625e9f3c0f44956da965ddd623a2b96263d6b",
+      "test_log_sha256": "cfd0dfbd4ed5db748487bf8a33f67f4dfc4bd44adbcc1fb9904150014063dab3",
+      "error_headers": [
+        "test_unhealthy_cohost_blocks_before_import_mkdir_popen_or_pidfd (test_managed_stability_identity.CohostMetadataTests.test_unhealthy_cohost_blocks_before_import_mkdir_popen_or_pidfd)",
+        "test_blocked_and_pending_profiles_cannot_import_transport_or_start_child (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_blocked_and_pending_profiles_cannot_import_transport_or_start_child)",
+        "test_commands_bind_explicit_new_source_report_and_no_default_763 (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_commands_bind_explicit_new_source_report_and_no_default_763)",
+        "test_existing_frozen_supervisor_worker_and_interval_contract_is_not_relaxed (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_existing_frozen_supervisor_worker_and_interval_contract_is_not_relaxed)",
+        "test_modified_plan_or_target_mismatch_is_rejected (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_modified_plan_or_target_mismatch_is_rejected)",
+        "test_record_path_cannot_escape_observer_output (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_record_path_cannot_escape_observer_output)",
+        "test_root_go_must_match_exact_profile_and_true_literal_gates (test_managed_stability_prepare.ManagedStabilityPrepareTests.test_root_go_must_match_exact_profile_and_true_literal_gates)"
+      ],
+      "failure_headers": [
+        "test_recorded_raw_evidence_hashes_unique_ids_and_result_counts (test_benchmark.BenchmarkTests.test_recorded_raw_evidence_hashes_unique_ids_and_result_counts)"
+      ]
+    },
+    {
+      "scope": "complete-checkout-fullsuite",
+      "summary": {
+        "tests_run": 2321,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds": 359.5170993160002,
+        "worker_exit_code": 0,
+        "passed": true,
+        "source_unchanged": true,
+        "tracked_source_clean_before": true,
+        "tracked_source_clean_after": true,
+        "production_approved": false
+      },
+      "native_test_summary": [
+        "2321",
+        "358.796"
+      ],
+      "native_status": "OK",
+      "outer_elapsed_seconds": 359.65796479200003,
+      "outer_command": [
+        "python",
+        "tools/run_validation.py",
+        "--output",
+        "/workspace/uta-integration-20261211-evidence/complete-checkout-fullsuite"
+      ],
+      "native_command_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/uta-main-integration-20261211/tools/run_validation.py",
+        "--output",
+        "/workspace/uta-integration-20261211-evidence/complete-checkout-fullsuite"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PYTHONHASHSEED": null,
+        "PYTHONPATH": null,
+        "PYTHONDONTWRITEBYTECODE": null
+      },
+      "source_manifest_files": 423,
+      "source_manifest_digest": "1ad70824a69b1657bbeed1e5c9e3b6043ff766c639b5764a9fd9df2fbb6c245a",
+      "test_log_sha256": "04444b77593c88e21641a09c0242e761e7d15acbf5e836a3ccdda692dfc48c2c",
+      "error_headers": [],
+      "failure_headers": []
+    }
+  ],
+  "runtime_files_verified": 67,
+  "runtime_tree_sha256": "6586867dfce973df7340df3d5a9ab93e8149014a3bfe7994b77398b85b064b2c",
+  "first_standard_runner_file_count": 418,
+  "complete_standard_runner_file_count": 423,
+  "new_standard_runner_paths": [
+    "benchmarks/results/20261114-group-writer-profile/profile_wrapper.py",
+    "benchmarks/results/20261116-managed-smoke-final/collect_evidence.py",
+    "benchmarks/results/20261116-managed-smoke/collect_evidence.py",
+    "benchmarks/results/20261117-managed-corrected-7200097/execution-driver.py",
+    "benchmarks/results/20261117-managed-soak-gate/verify_archives.py"
+  ],
+  "tracked_file_count": 8029,
+  "tracked_missing": [],
+  "tracked_inventory_git_metadata_matches": true,
+  "artifact_source_digest": "cb25bfc448d35e55a3c748f6c917cde98363bc230dab5085e7a1fb46632eaff8",
+  "artifact_source_files": 66,
+  "artifact_hashes": {
+    "credit": "19744363f07a563f3a03926d67a01b64a6da7cb5541e0f610287a3d6e51e8d3e",
+    "decision": "115fcd3cb5e5d802c4c6bc88c1bfbde182f3b542c25aab0a8378e459747bb8c9"
+  },
+  "final_metadata_delta_files": 84,
+  "required_ancestors": {
+    "77cda99288dee94223522d10ac117c9aaf2def3b": true,
+    "03741af89c7848e18d29f0b4848f2098d00a7d97": true,
+    "39d0875efbde5dcc614a763ceb0a70a1d3623926": true,
+    "42084c9a3f7c3132d331deda2bfcf713fc5dbd23": true,
+    "8f1054f495219ca2aaefb8b2d0cac0182c828c6b": true
+  },
+  "additional_validation": [
+    {
+      "run": "63-final-demo",
+      "command": [
+        "python",
+        "-m",
+        "uta",
+        "demo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "run": "64-final-scenario",
+      "command": [
+        "python",
+        "-m",
+        "uta",
+        "scenario",
+        "--shards",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "run": "65-final-reservation-formal",
+      "command": [
+        "python",
+        "formal/explore_reservation.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "tool20_exit_layers": {
+    "outer_python_actual_exit": 1,
+    "inner_git_exit_from_retained_stderr": 129,
+    "readme_original_wording_ambiguous_at_b745": true,
+    "closed_by_metadata_commit": "e0ea736c083e57764f203c1e0948e15912bd620c"
+  },
+  "repository_code_executed_by_reviewer": false,
+  "tests_reexecuted_by_reviewer": false,
+  "review_format": 1,
+  "production_approved": false,
+  "final_metadata_review": {
+    "final_metadata_commit": "e0ea736c083e57764f203c1e0948e15912bd620c",
+    "parent": "b7454f674206af7d7b062dff772c3f21076e54d8",
+    "changed_files": [
+      "evidence/integrations/main-20261211/README.md",
+      "evidence/integrations/main-20261211/artifact-manifest.json"
+    ],
+    "manifest_file_set_unchanged": 94,
+    "changed_manifest_entries": [
+      "README.md"
+    ],
+    "raw_changed": false,
+    "tool20_outer_actual_exit": 1,
+    "tool20_inner_git_exit": 129,
+    "frozen_template_preserved_and_qualified": true,
+    "code_review_source": "39d0875efbde5dcc614a763ceb0a70a1d3623926",
+    "code_review_commit": "d226af4c202f0da0433ab89b78f553b54d7ce25d",
+    "first_blocked_report_commit": "9d9c731c34ce5aba1f408204ab5863d4af8d5e80",
+    "code_runtime_tests_unchanged_from_initial": true,
+    "raw_review_does_not_extend_code_scope": true,
+    "final_total_read_budget": {
+      "unique_files": 256,
+      "bytes": 8952105,
+      "largest_file_bytes": 1837421
+    }
+  },
+  "strict_summary_and_canonical_artifact": {
+    "strict_summary_field_types": true,
+    "canonical_artifact_json_sha256": {
+      "credit": "e8d4a41286fd8fde1a6c3a462dcdbe8302968e4f003d3605ae8185b927e6f3f0",
+      "decision": "0019b231d3e0ab2c8785af371be01c7b858b76a23127834c58ecad84e9c6cb01"
+    },
+    "canonical_encoding": "json.dumps(sort_keys=True,separators=(comma,colon)), UTF-8, no trailing newline",
+    "funding_guard_source": "9644e62ccb11fcd6fe2ec41851884fbd119021bd",
+    "funding_guard_ancestor_of_tested_source": true,
+    "runtime_test_delta_after_code_review": [
+      "tests/test_funding_hold_historical_deadline.py",
+      "uta/funding_hold_pure.py"
+    ]
+  },
+  "closed_findings": [
+    {
+      "id": "RAW-METADATA-001",
+      "finding": "Original README conflated outer Python actual exit1 with inner Git child exit129 for capture20.",
+      "original_metadata_commit": "b7454f674206af7d7b062dff772c3f21076e54d8",
+      "fixed_metadata_commit": "e0ea736c083e57764f203c1e0948e15912bd620c",
+      "status": "CLOSED",
+      "raw_outputs_changed": false
+    }
+  ],
+  "open_findings": [],
+  "review_limits": [
+    "Read-only bytes, stdlib JSON/hash/strict summary and Git metadata only; no repository source/script, SQL, archive extraction, PID/process, network or test execution.",
+    "First sparse failure remains a distinct failed input scope; only complete-checkout scope records missing_tracked_paths=[].",
+    "The 418/423 selected standard-runner input hashes are distinct from the complete8029 Git tree inventory.",
+    "Historical CODE review source39d/d226 is narrow and excludes later funding guard delta; this RAW review does not extend its CODE scope.",
+    "Exact frozen candidate only; later matching/ops/clock branches are outside this run.",
+    "No remote multi-Python CI, installed wheel/sdist, HA, replication,10k throughput, long-run, production or real-funds qualification."
+  ],
+  "runtime_snapshot_provenance": {
+    "detailed_snapshot_capture": "34-runtime-environment",
+    "detailed_snapshot_source": "e1a969666263aaa72b87410864890f6c6e455cc4",
+    "fullsuite_runtime_fields": "Preserved individually in each summary and capture; Python3.12.14 SQLite3.53.1."
+  },
+  "private_verification_files": {
+    "verify_raw.py": {
+      "bytes": 12071,
+      "sha256": "d6b8ca4ea12795b1e5f87a2fcc7bdc119e350be797882e26c620b9b53df2d554"
+    },
+    "verified-raw-source-e0ea.json": {
+      "bytes": 7519,
+      "sha256": "7b7a398af6c11cc8802ca05aea5456822b44b87707abac67db9beff2852e3b57"
+    },
+    "read-ledger-final.json": {
+      "bytes": 51231,
+      "sha256": "3d3b9f1448365d57e9c7fdf746d77cc768d87e2face871df5493ef4aad35d1c1"
+    },
+    "final-metadata-review.json": {
+      "bytes": 936,
+      "sha256": "b7f924c70c0c1a585cf6efb31fffa6348d0d1e0e4dda6b14060b57f5f0e4bb0a"
+    },
+    "strict-summary-and-canonical-artifact.json": {
+      "bytes": 611,
+      "sha256": "e846840fc86f4b1e2ad0741933b2ed2afb7ad5913a8295d371763a9e1fbb7350"
+    }
+  }
+}

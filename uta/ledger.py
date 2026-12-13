@@ -40,6 +40,10 @@ class Ledger:
     It is not a substitute for an accounting chart or external reconciliation.
     """
 
+    # The durable exchange ledger and credit codec retain the default 38-digit
+    # contract. Research simulators may independently request a wider journal.
+    _LIMIT = 10 ** 38
+
     def __init__(self, scales: Mapping[str, int], *, unit_digits: int = 38):
         if not scales:
             raise LedgerError("at least one asset scale is required")
@@ -137,10 +141,17 @@ class Ledger:
             return tuple(self._events)
 
     @classmethod
-    def replay(cls, scales: Mapping[str, int], events: Sequence[JournalEvent]) -> Ledger:
-        result = cls(scales)
+    def replay(cls, scales: Mapping[str, int], events: Sequence[JournalEvent], *,
+               unit_digits: int = 38) -> Ledger:
+        """Rebuild a journal using caller-retained scales and unit precision.
+
+        Pass the original unit_digits for journals created with a wider limit.
+        Event amounts do not implicitly enlarge the default 38-digit policy.
+        """
+        result = cls(scales, unit_digits=unit_digits)
         for expected, event in enumerate(events, 1):
-            if not isinstance(event, JournalEvent) or event.sequence != expected:
+            if (not isinstance(event, JournalEvent) or type(event.sequence) is not int
+                    or event.sequence != expected):
                 raise LedgerError("journal sequence is missing or out of order")
             posted = result.post(event.event_id, event.postings)
             if posted.sequence != expected:

@@ -10,7 +10,7 @@
 | `post(event_id, postings)` | 校验并提交一个内存事件；相同 ID 与规范分录重试返回原事件，不再次改变余额 |
 | `balance(account, asset)` | 按资产精度返回精确 `Decimal`；已配置资产的未知账户返回零，未配置资产报 `LedgerError` |
 | `journal()` | 返回已提交 `JournalEvent` 的元组；事件与分录使用 frozen dataclass |
-| `Ledger.replay(scales, events)` | 新建默认 38 位账本，从序号 1 依次重新过账；当前没有 `unit_digits` 参数，限制见下文 |
+| `Ledger.replay(scales, events, *, unit_digits=38)` | 按显式精度新建账本，从序号 1 依次重新过账；省略参数时使用 38 位 |
 
 `Posting(account, asset, amount)` 的金额必须是有限 `Decimal`，不能为零；每个事件至少包含两条分录。账户、资产配置名和事件 ID 须为非空白字符串。资产名由 `scales` 指定，独立账本不使用模拟器的三币产品限制。
 
@@ -62,12 +62,12 @@ print(restored.balance("customer", "USDT"))  # 12.500000
 
 ## 内存回放的当前限制
 
-`replay` 接受 `JournalEvent` 序列，检查序号与预期值相等，并用 `post` 重新核对金额、逐资产平衡和 ID。缺号、乱序或重复 ID 报 `LedgerError`。资产精度仍须由调用方保留；事件本身不携带 `scales` 或原 `unit_digits` 配置，也不是已持久化的检查点。
+`replay` 接受 `JournalEvent` 序列，检查序号为原生整数且与预期值相等，并用 `post` 重新核对金额、逐资产平衡和 ID。缺号、乱序或重复 ID 报 `LedgerError`。资产精度仍须由调用方保留；事件本身不携带 `scales` 或原 `unit_digits` 配置，也不是已持久化的检查点。
 
-| 当前 main 中的限制 | 可复算的触发条件与既有工作 |
+| 当前候选的边界 | 可复算的触发条件与验证 |
 | --- | --- |
-| 回放固定使用默认 38 位上限 | `Ledger({"USD": 0}, unit_digits=60)` 可过账金额为正负 `1e38` 的平衡分录，但其日记簿交给当前 `replay` 会报精度错误。[PR #7](https://github.com/PureGamma-Harness/uta-unified-account/pull/7) 的显式回放精度参数仍待合并，不能作为当前 API 使用 |
-| 序号检查使用值相等，未强制原生整数 | 第一条事件的 `sequence=True` 或 `1.0` 可因等于整数 1 而被接受，不能据此声称类型已校验。[PR #43](https://github.com/PureGamma-Harness/uta-unified-account/pull/43) 的原生整数守卫仍待合并；调用方应保留并校验真实整数序号 |
+| 回放不从事件自动推断配置 | `Ledger({"USD": 0}, unit_digits=60)` 的宽金额历史须用 `Ledger.replay(scales, events, unit_digits=60)`；省略时仍使用默认 38 位并可拒绝宽金额。调用方须保存资产精度与原位数配置，见 [test_ledger.py](../tests/test_ledger.py) |
+| 序号须为原生整数且连续 | `True`、`1.0`、`Decimal(1)`、`Fraction(1)` 和整数子类均在过账前被拒绝；序号断裂或重复事件也拒绝，见 [test_ledger_sequence_integrity.py](../tests/test_ledger_sequence_integrity.py) |
 
 这些限制针对独立 `Ledger.replay`。模拟器的 [命令回放](workflows.md) 重算账户状态与命令回执，不调用该方法。
 

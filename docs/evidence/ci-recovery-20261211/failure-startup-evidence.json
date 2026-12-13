@@ -1,0 +1,117 @@
+{
+  "error": [
+    {
+      "code": "startup_keeper_failed",
+      "message": "owned initialization lost its renewal/verification lifecycle",
+      "sqlite_errorcode": null,
+      "sqlite_errorname": null,
+      "type": "StartupError"
+    },
+    {
+      "code": "lease_expired",
+      "message": "writer lease expired; renew cannot revive it",
+      "sqlite_errorcode": null,
+      "sqlite_errorname": null,
+      "type": "WriterFenceError"
+    }
+  ],
+  "keeper_error": [
+    {
+      "code": "lease_expired",
+      "message": "writer lease expired; renew cannot revive it",
+      "sqlite_errorcode": null,
+      "sqlite_errorname": null,
+      "type": "WriterFenceError"
+    }
+  ],
+  "phases": {
+    "constructed": true,
+    "entered": true,
+    "finished": false,
+    "renewal_requested": true,
+    "writer_held": true
+  },
+  "timeline": {
+    "capacity_reached": false,
+    "collection_failed": false,
+    "events": [
+      {
+        "monotonic_ns": 483473285534,
+        "stage": "enter_before"
+      },
+      {
+        "monotonic_ns": 483475650406,
+        "stage": "renew_request"
+      },
+      {
+        "monotonic_ns": 483476496848,
+        "stage": "enter_return"
+      },
+      {
+        "monotonic_ns": 483476499371,
+        "stage": "construct_before"
+      },
+      {
+        "monotonic_ns": 483480547343,
+        "stage": "renew_return"
+      },
+      {
+        "monotonic_ns": 483512957626,
+        "stage": "construct_return"
+      },
+      {
+        "monotonic_ns": 483512962644,
+        "stage": "writer_before"
+      },
+      {
+        "monotonic_ns": 483514249693,
+        "stage": "writer_body_enter"
+      },
+      {
+        "monotonic_ns": 483514332769,
+        "stage": "writer_held"
+      },
+      {
+        "monotonic_ns": 483609187279,
+        "stage": "renew_request"
+      },
+      {
+        "monotonic_ns": 483609204265,
+        "stage": "held_renewal_requested"
+      },
+      {
+        "monotonic_ns": 483609258647,
+        "stage": "requested_wait_return"
+      },
+      {
+        "monotonic_ns": 483689353830,
+        "stage": "sleep_return"
+      },
+      {
+        "monotonic_ns": 483989782722,
+        "stage": "writer_return_and_held_cleared"
+      },
+      {
+        "monotonic_ns": 483989786007,
+        "stage": "finish_before"
+      },
+      {
+        "error_code": "lease_expired",
+        "error_type": "writer_fence_error",
+        "monotonic_ns": 483991789271,
+        "stage": "renew_raise"
+      },
+      {
+        "error_code": "startup_keeper_failed",
+        "error_type": "startup_error",
+        "monotonic_ns": 483991908091,
+        "stage": "main_raise"
+      }
+    ],
+    "limit": 64,
+    "retention": "bounded tail in append order; capacity means possible truncation",
+    "semantics": "test observation overhead; no exact loss count, lease-clock or commit attestation",
+    "snapshot_failed": false,
+    "truncated": false
+  }
+}

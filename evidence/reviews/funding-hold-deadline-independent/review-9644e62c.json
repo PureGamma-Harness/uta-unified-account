@@ -1,0 +1,63 @@
+{
+  "D2": "BLOCKED",
+  "base_commit": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "base_manual_reference_matches": 16,
+  "base_manual_target_matches": 8,
+  "candidate_commit": "9644e62ccb11fcd6fe2ec41851884fbd119021bd",
+  "candidate_manual_reference_target_matches": 16,
+  "candidate_source_file_sha256": {
+    "docs/funding-historical-dispatch-deadline.md": "a4e7cd0da724dae5e63953feaf814f2a1594fa57fad709eaf18108f48cd9bfa0",
+    "evidence/rules.csv": "9543916ce3a368bb2473af14a481a05c7652ece2e1ce7342db1ad0c9ada3d3e9",
+    "tests/funding_hold_d1_reference_cases_v3.py": "2ad94723458b584c962c01983b4f92995d965561c2bb48e468751e53ed63e582",
+    "tests/funding_hold_target_adapter_v3.py": "5953f9b5ccc1730f1ebb2d57707d73b339376a9a96159f244a1e256241eb6821",
+    "tests/reference_funding_hold_d1_v3.py": "bc8532370fbb32e36ccdc0a5aa254dfa3e442390352c7e362fd25b69f3e3a2fa",
+    "tests/test_funding_hold_full_field_v3.py": "b6c82ad93093c4c67d55ef3945924b779a36cf86b45e6fc5fc28176199f43dd9",
+    "tests/test_funding_hold_historical_deadline.py": "0803591df5825838f8fd6111faf316915614760c641b60e7571de29b504851c1",
+    "uta/funding_hold_pure.py": "08f9097f0ae3a3c51f3c148d6c283a7012d8461e202478e1bdb7be478340c350"
+  },
+  "candidate_tree": "785684e7bb5c67d7a0efb615ac880a8dd19533a6",
+  "financial_capability_activated": false,
+  "full_field_cases": 1024,
+  "limits": [
+    "finite synthetic supplied-history and existing pure funding unittest scope",
+    "no full-repository, cross-runtime, performance, recovery or real-dispatch qualification"
+  ],
+  "manual_boundary_cases": 16,
+  "normal_funding_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run_count": 1,
+    "skipped": 0,
+    "tests_run": 117
+  },
+  "old_base_compliant": false,
+  "parent_first_four_case_artifact_sha256": "890e9677c550232b7beee3281934cfb9b31cb1836fdf2bec5f1bdc2a427d6cd9",
+  "production_approved": false,
+  "prohibitions_performed": {
+    "existing_authority_reseal": false,
+    "lease_startup_fault": false,
+    "network": false,
+    "physical_dispatch": false,
+    "sql": false,
+    "thread_process_probe": false
+  },
+  "reference_generator_adapter_original_driver_unchanged": true,
+  "review_evidence_sha256": {
+    "docs/funding-hold-deadline-fix-independent-review.md": "c6461c2a20ceff87fee614c87d685a38b366d56d61a1e0ef3451f37fd82a8fd7",
+    "docs/funding-hold-deadline-rule-independent-review.md": "045d52703a8974e7066741e2de9056e751af22f6db21cbfeab6628e76f974066",
+    "evidence/reviews/funding-hold-deadline-independent/base-synthetic-result.json": "238ef58e710ed3201a9158a1084a8dda4f6239a301df4e51809096164a59c2c5",
+    "evidence/reviews/funding-hold-deadline-independent/candidate-first-full-field-stream.json": "bea0cf9b0ae9116a4e8383c3c3fdaa6d9a46ed2ef22a33d37fc397bb272293ef",
+    "evidence/reviews/funding-hold-deadline-independent/candidate-first-funding-tests.json": "77d9b3ba13feb4d78481bc67e24e64176734b0ec231d9f744b70305d0391a247",
+    "evidence/reviews/funding-hold-deadline-independent/candidate-first-funding-tests.txt": "f7a17b233fb1bb6db7092b2400f3f279e04236b3ec965e674356db4843c2c18a",
+    "evidence/reviews/funding-hold-deadline-independent/candidate-first-synthetic-result.json": "528983f2bbd190b6456cceca482208967701ed8121fb7ee5d2dd07b60400fda8",
+    "evidence/reviews/funding-hold-deadline-independent/check_synthetic_boundaries.py": "bc6c95096e802f0c1ca54d1898ae8b54f5526af98be5ac3f48151d721ad3115b"
+  },
+  "review_role": "independent rule and source/pure-model review; same reviewer for both dimensions",
+  "rule_review_cherry_pick_commit": "3d7aceef",
+  "rule_review_original_commit": "d5be1ecf",
+  "unresolved_findings_in_reviewed_scope": [],
+  "verdicts": {
+    "rule": "SAFE: reject non-null supplied last_dispatch at or after first deadline",
+    "source_and_finite_pure_tests": "SAFE: minimal constructor guard and 117 passing funding tests"
+  }
+}

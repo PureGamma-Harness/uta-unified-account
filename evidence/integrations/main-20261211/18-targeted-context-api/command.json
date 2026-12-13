@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-11T00:52:34.325758+00:00",
+  "cwd": "/workspace/uta-main-integration-20261211",
+  "command": [
+    "python",
+    "-c",
+    "import sys, unittest; sys.path.insert(0,\"tests\"); names=(\"test_decimal_context\",\"test_risk_boundaries\",\"test_api\",\"test_server\",\"test_reservations\",\"test_ledger_sequence_integrity\"); suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(name) for name in names); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())"
+  ],
+  "sha": "e68175fb5b4c29d12c1ec3468dba62ec11540967",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONHASHSEED": null,
+    "PYTHONPATH": null,
+    "PYTHONDONTWRITEBYTECODE": null
+  },
+  "scope": "fresh local synthetic integration; no existing actor/probe/process access"
+}

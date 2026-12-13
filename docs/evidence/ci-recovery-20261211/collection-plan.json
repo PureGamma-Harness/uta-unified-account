@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-11T00:47:18.961607+00:00",
+  "purpose": "New bounded recovery of PR 65 first-attempt GitHub CI evidence, without rerun/cancel/push.",
+  "namespace": "ci-recovery-20261211",
+  "max_total_bytes": 134217728,
+  "max_files": 256,
+  "max_metadata_response_bytes": 8388608,
+  "max_job_log_bytes": 33554432,
+  "max_outer_zip_bytes": 67108864,
+  "max_small_zip_expanded_bytes": 8388608,
+  "rules": [
+    "Read via GitHub connector first.",
+    "Download only exact connector-returned FileService URL via urllib; do not print signed URL.",
+    "Do not read inner wheels or raw tar archives.",
+    "Do not rerun, cancel, or push.",
+    "Missing or expired evidence is recorded without retry-to-green.",
+    "Hashes refer only to files newly acquired in this namespace; no original local evidence was preserved on this restored machine."
+  ],
+  "repo": "PureGamma-Harness/uta-unified-account",
+  "pr65_head_expected": "03741af89c7848e18d29f0b4848f2098d00a7d97",
+  "pr65_runs_expected": {
+    "push": 44629996781,
+    "pull_request": 44630006363
+  },
+  "own_worktree": "/workspace/uta-ci-recovery-20261211"
+}

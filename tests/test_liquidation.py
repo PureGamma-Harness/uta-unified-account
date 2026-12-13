@@ -6,7 +6,7 @@ from decimal import (Inexact, MIN_EMIN, ROUND_DOWN, ROUND_UP, Rounded,
                      Subnormal, Underflow, localcontext)
 
 from uta.liquidation import (ActionType, LiquidationController, Phase,
-                             PositionReduction, TimedRisk)
+                             PositionReduction, TimedRisk, _above_recovery_threshold)
 
 
 @dataclass(frozen=True)
@@ -120,26 +120,49 @@ class LiquidationTests(unittest.TestCase):
                     self.assertEqual((ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax,
                                       dict(ctx.traps), dict(ctx.flags)), before)
 
-    def test_recovery_threshold_below_context_exponent_range(self):
+    def test_controller_rejects_below_supported_exponent_range(self):
         c = self.controller
         cancel = c.next_action(self.snap(), now=self.now)
         c.acknowledge(cancel.action_id, success=True, now=self.now)
         t = self.now + timedelta(seconds=1)
-
         exponent = MIN_EMIN - 10
         margin = D((0, (1,), exponent))
-        below_threshold = D((0, (1, 0, 9), exponent - 2))
-        exact_threshold = D((0, (1, 1), exponent - 1))
-        above_threshold = D((0, (1, 1, 1), exponent - 2))
-
-        for equity in (margin, below_threshold, exact_threshold):
+        for digits, offset in (((1,), 0), ((1, 0, 9), -2),
+                               ((1, 1), -1), ((1, 1, 1), -2)):
+            equity = D((0, digits, exponent + offset))
             with self.subTest(equity=equity):
                 self.assertIsNone(c.next_action(self.snap(equity, margin, at=t), now=t))
-                self.assertEqual(c.phase, Phase.REDUCE_EXPOSURE)
+                self.assertEqual(c.phase, Phase.BLOCKED)
                 self.assertFalse(c.trading_allowed)
-        self.assertIsNone(c.next_action(self.snap(above_threshold, margin, at=t), now=t))
+                self.assertEqual(c._last_observed_at, self.now)
+        # Rejected snapshots cannot advance the accepted observation time.
+        self.assertIsNone(c.next_action(self.snap("120", at=t), now=t))
         self.assertEqual(c.phase, Phase.RECOVERED)
         self.assertTrue(c.trading_allowed)
+
+    def test_comparison_kernel_below_context_exponent_range(self):
+        exponent = MIN_EMIN - 10
+        margin = D((0, (1,), exponent))
+        for digits, offset, recovered in (((1,), 0, False),
+                                          ((1, 0, 9), -2, False),
+                                          ((1, 1), -1, False),
+                                          ((1, 1, 1), -2, True)):
+            equity = D((0, digits, exponent + offset))
+            with self.subTest(equity=equity):
+                self.assertEqual(_above_recovery_threshold(equity, margin, D("1.10")),
+                                 recovered)
+
+    def test_recovery_comparison_matches_exact_rational_reference(self):
+        from fractions import Fraction
+
+        values = ("-1", "0", "1e-100", "1.000000000000000000000000000000000000001",
+                  "92", "101.19", "101.2", "101.201", "9.999999999999999999e99")
+        for equity in map(D, values):
+            for margin in map(D, values[1:]):
+                for buffer in map(D, ("1", "1.10", "1.00000000000000000000000001", "1e100")):
+                    with self.subTest(equity=equity, margin=margin, buffer=buffer):
+                        expected = Fraction(equity) > Fraction(margin) * Fraction(buffer)
+                        self.assertEqual(_above_recovery_threshold(equity, margin, buffer), expected)
 
     def test_stale_data_does_not_discard_pending_action(self):
         c = self.controller

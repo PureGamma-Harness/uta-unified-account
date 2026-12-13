@@ -1,0 +1,11 @@
+error: unknown option `no-cone'
+usage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)
+
+    --skip-checks         skip some sanity checks on the given paths that might give false positives
+    --[no-]stdin          read patterns from standard in
+
+Traceback (most recent call last):
+  File "<stdin>", line 39, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'sparse-checkout', 'add', '--no-cone', '--stdin']' returned non-zero exit status 129.
