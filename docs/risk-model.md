@@ -31,7 +31,13 @@ flowchart LR
     Base --> Margin["IM 取底线与 L 的较大值<br/>MM 取底线与 0.8L 的较大值"]
     Loss --> Margin
     Margin --> Available["权益减 IM 再减挂单预占"]
+    Margin --> Zero{"MM 为零？"}
+    Zero -->|是| None["margin_ratio = None"]
+    Zero -->|否| Ratio["展示权益 / MM<br/>34 位有效数字、ROUND_HALF_EVEN"]
+    Base -->|权益| Ratio
 ```
+
+图按数据依赖展示 [calculate_portfolio](../uta/portfolio.py) 的结果；权益、IM、MM 和可用保证金保持精确金额，比率是单独舍入的展示值，不参与这些金额或接单阈值的计算。
 
 ### 场景集
 
@@ -76,6 +82,10 @@ flowchart LR
 - 示例保证金比率涉及除法，作为展示值使用 **34 位有效数字、ROUND_HALF_EVEN（最近值，平局取偶）**舍入；维持保证金为零时该值为 `None`。与金额精确运算不同，展示比率可能被舍入。
 - 这些数值边界与舍入规则是此原型的工程选择，不代表任何交易所的精度、结算规则或风险率定义。生产系统还需要按目标资产与产品配置最小单位、分阶段舍入和溢出策略。
 
+[_ratio](../uta/risk.py) 为比率计算完整指定 Decimal 上下文：精度 34、`ROUND_HALF_EVEN`、指数范围 −999999 至 999999、`capitals=1`、`clamp=0`、空初始标志，并只启用 `DivisionByZero`、`InvalidOperation`、`Overflow` 陷阱。预期的非精确比率允许舍入；计算不继承当前线程或可变 `DefaultContext` 的未指定设置，也不改写二者。指数范围是计算环境，不扩大上面的输入边界。
+
+例如权益 1、MM 3 的展示值为 `0.3333333333333333333333333333333333`；改变 `DefaultContext` 的陷阱或指数范围，不应使这个合法计算抛错、减为 33 位或变成零。相同 helper 也用于 [模拟成交的平均入场价展示](../uta/simulator.py)；FIFO 成本仍保存在精确的 `entry_notional` 中，未用展示均价替代。上下文、半偶舍入边界、极端比率及持久回执重开/重试/回放回归见 [test_risk_context.py](../tests/test_risk_context.py)。
+
 对于资产余额，正余额按 `数量 × 价格 × 抵押品折扣系数` 计算，负余额按 `数量 × 价格` 全额计入。可通过单独的 liabilities 提供同币种总借款和利息；不得对同一币种同时提供负余额和正的显式负债，以免重复计入。同币种的正资产和负债不能先净额化，因为抵押系数仅适用于正资产。未提供 `entry_notional` 时，合约未实现盈亏为 `有符号持仓数量 × (标记价格 − 入场价格)`；提供时直接扣除该精确有符号入场成本。
 
 - 折扣后权益 = 折扣后的正资产价值 + 负余额价值 − 显式负债价值 + 所有持仓未实现盈亏。
@@ -85,14 +95,6 @@ flowchart LR
 - 本模型保证金比率 = 折扣后权益 ÷ 维持保证金；维持保证金为零时没有比率值。
 
 该比率定义仅供本项目使用，不应与任何交易所的风险率、MMR 或 UniMMR 直接比较。这里没有跨资产风险抵消、压力情景或期权定价，不能称为经过验证的交易所 PM 计算。
-
-### 展示计算的默认上下文边界
-
-当前 [_ratio](../uta/risk.py) 只在新建的 `Context` 中显式指定精度 34 与 `ROUND_HALF_EVEN`；指数范围、陷阱等未指定设置仍来自可变的 `decimal.DefaultContext`。仅改变当前线程精度的测试不能证明该默认模板已隔离。
-
-例如，启用 `DefaultContext.traps[Inexact]` 后，权益 1、MM 3 的合法比率会因非精确除法抛出 `Inexact`。将默认指数范围缩窄且关闭相关陷阱，也可能使本来有限的比率溢出为 Infinity 或下溢为零。金额的精确有理数运算仍按上文执行，但完整报告还须完成展示值计算：[calculate_risk / check_order](../uta/risk.py)、[calculate_portfolio](../uta/portfolio.py) 和 [模拟成交的 FIFO 平均入场价](../uta/simulator.py) 均会经过该助手，不能据此保证这些调用不受默认模板影响。模拟器保存的精确成本仍是 `entry_notional`。
-
-现有 [test_ratio_rounding_is_fixed_at_34_significant_digits](../tests/test_reference_validation.py) 只将当前上下文精度设为 2，没有修改 `DefaultContext`。完整上下文隔离及严格/宽松陷阱、窄指数范围和成交回执回归位于 [PR #81](https://github.com/PureGamma-Harness/uta-unified-account/pull/81)，尚未合并；本节描述当前主分支的限制。
 
 ### 独立下单检查
 
