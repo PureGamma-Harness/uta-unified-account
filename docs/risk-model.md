@@ -86,6 +86,14 @@ flowchart LR
 
 该比率定义仅供本项目使用，不应与任何交易所的风险率、MMR 或 UniMMR 直接比较。这里没有跨资产风险抵消、压力情景或期权定价，不能称为经过验证的交易所 PM 计算。
 
+### 展示计算的默认上下文边界
+
+当前 [_ratio](../uta/risk.py) 只在新建的 `Context` 中显式指定精度 34 与 `ROUND_HALF_EVEN`；指数范围、陷阱等未指定设置仍来自可变的 `decimal.DefaultContext`。仅改变当前线程精度的测试不能证明该默认模板已隔离。
+
+例如，启用 `DefaultContext.traps[Inexact]` 后，权益 1、MM 3 的合法比率会因非精确除法抛出 `Inexact`。将默认指数范围缩窄且关闭相关陷阱，也可能使本来有限的比率溢出为 Infinity 或下溢为零。金额的精确有理数运算仍按上文执行，但完整报告还须完成展示值计算：[calculate_risk / check_order](../uta/risk.py)、[calculate_portfolio](../uta/portfolio.py) 和 [模拟成交的 FIFO 平均入场价](../uta/simulator.py) 均会经过该助手，不能据此保证这些调用不受默认模板影响。模拟器保存的精确成本仍是 `entry_notional`。
+
+现有 [test_ratio_rounding_is_fixed_at_34_significant_digits](../tests/test_reference_validation.py) 只将当前上下文精度设为 2，没有修改 `DefaultContext`。完整上下文隔离及严格/宽松陷阱、窄指数范围和成交回执回归位于 [PR #81](https://github.com/PureGamma-Harness/uta-unified-account/pull/81)，尚未合并；本节描述当前主分支的限制。
+
 ### 独立下单检查
 
 检查函数假设订单按给定成交价格**立即全部成交**。它以成交后净仓更新该合约的初始保证金，并将成交价格与标记价格之间的差额及估计手续费计入权益。若计算出的成交后可用保证金大于等于零，则通过该模拟检查。
