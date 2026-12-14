@@ -1,0 +1,46 @@
+{
+  "now_ms": 1200,
+  "max_age_ms": 200,
+  "before": {
+    "account_key": "synthetic-A",
+    "/papi/v1/account": {
+      "captured_ms": 1000,
+      "complete": true,
+      "body": {
+        "accountEquity": "90.00",
+        "actualEquity": "100.00",
+        "uniMMR": "1.25"
+      }
+    },
+    "/papi/v1/cm/algo/openAlgoOrders": {
+      "params": {},
+      "complete": true,
+      "captured_ms": 1001,
+      "body": [
+        {
+          "symbol": "BTCUSD_PERP",
+          "algoId": 101,
+          "algoStatus": "NEW"
+        }
+      ]
+    }
+  },
+  "after": {
+    "account_key": "synthetic-A",
+    "/papi/v1/account": {
+      "captured_ms": 1100,
+      "complete": true,
+      "body": {
+        "accountEquity": "90.00",
+        "actualEquity": "100.00",
+        "uniMMR": "1.25"
+      }
+    },
+    "/papi/v1/cm/algo/openAlgoOrders": {
+      "params": {},
+      "complete": true,
+      "captured_ms": 1101,
+      "body": []
+    }
+  }
+}
