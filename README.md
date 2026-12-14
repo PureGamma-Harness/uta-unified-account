@@ -12,6 +12,7 @@
 | [关键业务流程](docs/workflows.md) | 经典账户如何导入，下单和清算如何推进，重启后如何回放 |
 | [本地运行与 API](docs/simulator.md) | 命令格式、状态、错误码与重试方式 |
 | [风险模型](docs/risk-model.md) | 六场景 PM、订单预占及旧版固定费率公式的适用范围 |
+| [Binance PM 离线核对](docs/pm-monitor.md) | 独立比较账户权益与币本位 Algo 挂单，区分数据缺失与空列表 |
 | [独立清算控制器](docs/liquidation-controller.md) | 内存动作提议、布尔标志校验、确认后的新快照与精确恢复边界 |
 | [内存账本与成交分录](docs/ledger.md) | 逐资产平衡、过账幂等、账本序号、回放限制及 SQLite 保存边界 |
 | [验证与证据](docs/verification.md) | 可复算案例、测试覆盖和未验证的边界 |
